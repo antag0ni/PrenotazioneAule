@@ -11,5 +11,6 @@ package it.unisa.diem.ingsoft.prenotazioneaule.persone;
  */
 public class Docente {
     public String name;
+    //PROVA
     
 }
