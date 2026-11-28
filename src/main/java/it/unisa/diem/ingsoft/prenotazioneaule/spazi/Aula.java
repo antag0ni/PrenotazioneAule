@@ -48,7 +48,7 @@ public class Aula {
             throw new IllegalArgumentException("La capienza dell'aula deve essere maggiore di zero.");
         }
         
-        this.codice = codice.trim().toLowerCase();
+        this.codice = codice.trim().toUpperCase();
         this.capienza = capienza;
         this.edificio = edificio.trim();
         this.piano = piano;
@@ -118,6 +118,14 @@ public class Aula {
         this.piano = piano;
     }
 
+    /**
+     * @brief Confronta questa aula con un altro oggetto per verificarne l'uguaglianza.
+     *
+     * Due aule sono considerate uguali se hanno lo stesso codice identificativo univoco.
+     *
+     * @param[in] o Oggetto da confrontare con questa aula.
+     * @return true se gli oggetti rappresentano la stessa aula (stesso codice), false altrimenti.
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -127,6 +135,14 @@ public class Aula {
         
     }
 
+    /**
+     * @brief Restituisce il codice hash dell'aula.
+     *
+     * Il valore e' calcolato esclusivamente a partire dal codice univoco dell'aula,
+     * coerentemente con il metodo equals(Object).
+     *
+     * @return Valore hash intero dell'aula.
+     */
     @Override
     public int hashCode() {
         return Objects.hash(codice);
