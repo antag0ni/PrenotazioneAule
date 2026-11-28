@@ -6,6 +6,7 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * @author Vincenzo
@@ -36,9 +37,9 @@ public class Docente implements Serializable{
      */
     public Docente(String nome, String cognome, String email) {
         if(nome==null||cognome==null||email==null||
-           nome.isEmpty()||cognome.isEmpty()||email.isEmpty()) 
+           nome.trim().isEmpty()||cognome.trim().isEmpty()||email.trim().isEmpty()) 
             throw new IllegalArgumentException("I dati del docente non possono essere vuoti.");
-        if(!controllaEmail(email))throw new IllegalArgumentException("L'Email inserita non è valida.");
+        if(!controllaEmail(email.trim()))throw new IllegalArgumentException("L'Email inserita non è valida.");
         this.nome = nome.trim();
         this.cognome = cognome.trim();
         this.email = email.trim().toLowerCase();
@@ -50,8 +51,8 @@ public class Docente implements Serializable{
      * @param[in] nome Nuovo nome del docente.
      */
     public void setNome(String nome) { 
-            if (nome == null || nome.isEmpty()) throw new IllegalArgumentException("Il nome del docente non puo' essere vuoto.");
-            this.nome = nome;
+            if (nome == null || nome.trim().isEmpty()) throw new IllegalArgumentException("Il nome del docente non puo' essere vuoto.");
+            this.nome = nome.trim();
     }
 
     /**
@@ -59,8 +60,8 @@ public class Docente implements Serializable{
      * @param[in] cognome Nuovo cognome del docente.
      */
     public void setCognome(String cognome) {
-        if (cognome == null || cognome.isEmpty()) throw new IllegalArgumentException("Il cognome del docente non puo' essere vuoto.");
-        this.cognome = cognome; 
+        if (cognome == null || cognome.trim().isEmpty()) throw new IllegalArgumentException("Il cognome del docente non puo' essere vuoto.");
+        this.cognome = cognome.trim(); 
     }
 
     /**
@@ -68,8 +69,8 @@ public class Docente implements Serializable{
      * @param[in] email Nuova email del docente.
      */
     public void setEmail(String email) { 
-        if(!controllaEmail(email)) throw new IllegalArgumentException("L'Email inserita non è valida.");
-        this.email = email;     
+        if(email==null||!controllaEmail(email.trim())||email.trim().isEmpty()) throw new IllegalArgumentException("L'Email inserita non è valida.");
+        this.email = email.trim().toLowerCase();     
     }
     
     /**
@@ -101,7 +102,7 @@ public class Docente implements Serializable{
      * @return True se la mail è valida. False altrimenti
      */
     public static boolean controllaEmail(String email){
-        if(email==null) return false;
+        if(email==null||email.trim().isEmpty()) return false;
         return email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");  
     }
     /**
@@ -113,5 +114,17 @@ public class Docente implements Serializable{
         StringBuilder sb=new StringBuilder();
         sb.append("Docente: "+nome+" "+cognome+" Email docente: "+email+"\n");
         return sb.toString();
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Docente altro = (Docente) obj;
+        return Objects.equals(email, altro.email);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(email);
     }
 }
