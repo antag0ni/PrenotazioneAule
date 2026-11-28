@@ -27,7 +27,6 @@ public class ElencoDocenti {
     
     /**
      * @brief Costruttore della classe ElencoDocenti.
-     * @param[in] Nessuno.
      * @return Un oggetto di classe ElencoDocenti che incapsula una collection di docenti come HashMap.
      */
     public ElencoDocenti(){
@@ -36,7 +35,7 @@ public class ElencoDocenti {
     
     /**
      * @brief Inserisce un docente in elenco.
-     * @param[in] Il docente da inserire.
+     * @param[in] docente Il docente da inserire.
      */
     //nota: tutti i controlli sulla validità di docente sono nella classe docente.
     public void aggiungiDocente(Docente docente){
@@ -46,7 +45,7 @@ public class ElencoDocenti {
     
     /**
      * @brief Costruisce a runtime la collection Docenti.
-     * @param[in] Nome del file con cui popolare la collection.
+     * @param[in] nomefile Nome del file con cui popolare la collection.
      */
     public void PopolaDocenti(String nomefile){
         if(nomefile==null) return;
