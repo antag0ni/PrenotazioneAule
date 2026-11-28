@@ -25,3 +25,20 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Doxygen generated output (lascia tracciato solo il Doxyfile!)
+output/
+docs/output/
+doxygen/output/
+
+# File di dati generati durante i test locali dell'app
+*.bin
+*.dat
+*.ser
+
+# File locali degli IDE (NetBeans / IntelliJ / VS Code)
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+.DS_Store
