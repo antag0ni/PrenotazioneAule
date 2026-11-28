@@ -99,14 +99,14 @@ public class Docente implements Serializable{
     /**
      * @brief Controlla che la mail del docente sia valida mediante il metodo matches e un'espressione regolare.
      * @param[in] La email da controllare.
-     * @return True se la mail è valida. False altrimenti
+     * @return True se la mail è valida. False altrimenti.
      */
     public static boolean controllaEmail(String email){
         if(email==null||email.trim().isEmpty()) return false;
         return email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");  
     }
     /**
-     * @brief Sovrascrittura della funzione toString per la classe docente.
+     * @brief Sovrascrittura del metodo toString() per la classe Docente.
      * @return Una stringa descrittiva.
      */
     @Override
@@ -115,6 +115,12 @@ public class Docente implements Serializable{
         sb.append("Docente: "+nome+" "+cognome+" Email docente: "+email+"\n");
         return sb.toString();
     }
+    
+    /**
+     * @brief Sovrascrittura del metodo equals() per la classe Docente.
+     * @param obj da confrontare
+     * @return True se obj è di classe Docente e verifica la relazione di uguaglianza, false altrimenti.
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -122,7 +128,10 @@ public class Docente implements Serializable{
         Docente altro = (Docente) obj;
         return Objects.equals(email, altro.email);
     }
-
+    /**
+     * @brief Sovrascrittura del metodo hashCode() per la classe Docente (sull'attributo email).
+     * @return Il codice di hash.
+     */
     @Override
     public int hashCode() {
         return Objects.hash(email);
