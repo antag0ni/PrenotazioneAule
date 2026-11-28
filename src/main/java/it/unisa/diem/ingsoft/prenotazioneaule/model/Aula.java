@@ -1,4 +1,4 @@
-package it.unisa.diem.ingsoft.prenotazioneaule.spazi;
+package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
 import java.util.Objects;
 

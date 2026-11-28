@@ -3,8 +3,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package it.unisa.diem.ingsoft.prenotazioneaule.spazi;
+package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
+import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
 import java.util.Map;
 import java.util.HashMap;

@@ -2,10 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package it.unisa.diem.ingsoft.prenotazioneaule.prenotazioni;
-import it.unisa.diem.ingsoft.prenotazioneaule.persone.Docente;
+package it.unisa.diem.ingsoft.prenotazioneaule.model;
 import java.time.LocalDate;
-import it.unisa.diem.ingsoft.prenotazioneaule.spazi.Aula;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
 
 /**
  *
