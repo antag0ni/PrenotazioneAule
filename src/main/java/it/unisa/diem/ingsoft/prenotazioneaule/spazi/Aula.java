@@ -1,89 +1,143 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.ingsoft.prenotazioneaule.spazi;
 
-/**
- *
- * @author Vincenzo
- */
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package it.unisa.diem.ingsoft.prenotazioneaule.persone;
+import java.util.Objects;
 
 /**
+ * @file Aula.java
+ * @brief Definisce la classe Aula del sistema di prenotazione aule.
+ */
+
+/**
+ * @brief Rappresenta un'aula prenotabile.
  *
- * @author Vincenzo
+ * Un'aula è identificata da un codice univoco e descritta dalla sua capienza,
+ * dall'edificio in cui si trova e dal piano.
+ *
+ * @author Gionatan
  * 
- * 
- * @brief Rappresenta un'aula dell'archivio, identificata univocamente da capienza, edificio e piano.
  */
 public class Aula {
-    private String nome;
+
+    /** @brief Codice identificativo univoco dell'aula. */
+    private final String codice;
+
+    /** @brief Numero massimo di posti disponibili. */
     private int capienza;
-    private int piano;
+
+    /** @brief Nome dell'edificio che ospita l'aula. */
     private String edificio;
-    
-    
+
+    /** @brief Piano dell'edificio in cui si trova l'aula. */
+    private int piano;
+
     /**
      * @brief Costruisce una nuova aula.
-     * @param[in] nome    Nome dell'aula.
-     * @param[in] capienza Capienza dell'aula.
-     * @param[in] piano   Nome del piano.
+     *
+     * @param[in] codice   Codice identificativo univoco dell'aula.
+     * @param[in] capienza Numero massimo di posti.
      * @param[in] edificio Nome dell'edificio.
+     * @param[in] piano    Piano in cui si trova l'aula.
+     * @throws IllegalArgumentException Se nome o edificio sono vuoti, oppure se la capienza e' minore o uguale a zero.
      */
-    public Aula(String nome,int capienza, int piano, String edificio){
-        this.nome=nome;
-        this.capienza=capienza;
-        this.piano=piano;
-        this.edificio=edificio;
+    public Aula(String codice, int capienza, String edificio, int piano) {
+        
+        if (codice == null || codice.trim().isEmpty() || edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("Codice ed edificio dell'aula non possono essere vuoti.");
+        }
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere maggiore di zero.");
+        }
+        
+        this.codice = codice.trim().toLowerCase();
+        this.capienza = capienza;
+        this.edificio = edificio.trim();
+        this.piano = piano;
+    }
+
+    /**
+     * @brief Restituisce il codice dell'aula.
+     * @return Il codice identificativo univoco.
+     */
+    public String getCodice() {
+        return codice;
+    }
+
+    /**
+     * @brief Restituisce la capienza dell'aula.
+     * @return Il numero massimo di posti.
+     */
+    public int getCapienza() {
+        return capienza;
+    }
+
+    /**
+     * @brief Restituisce l'edificio dell'aula.
+     * @return Il nome dell'edificio.
+     */
+    public String getEdificio() {
+        return edificio;
+    }
+
+    /**
+     * @brief Restituisce il piano dell'aula.
+     * @return Il piano in cui si trova l'aula.
+     */
+    public int getPiano() {
+        return piano;
+    }
+
+    /**
+     * @brief Imposta la capienza dell'aula.
+     * @param[in] capienza Il nuovo numero massimo di posti.
+     * @throws IllegalArgumentException Se la capienza e' minore o uguale a zero.
+     */
+    public void setCapienza(int capienza) {
+        if (capienza <= 0 ) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere maggiore di zero.");
+        }
+        this.capienza = capienza;
+    }
+
+    /**
+     * @brief Imposta l'edificio dell'aula.
+     * @param[in] edificio Il nuovo nome dell'edificio.
+     * @throws IllegalArgumentException Se l'edificio e' nullo o vuoto.
+     */
+    public void setEdificio(String edificio) {
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio non può essere vuoto");
+        }
+        this.edificio = edificio;
+    }
+
+    /**
+     * @brief Imposta il piano dell'aula.
+     * @param[in] piano Il nuovo piano.
+     */
+    public void setPiano(int piano) {
+        this.piano = piano;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (this == null || !(o instanceof Aula)) return false;
+        Aula aula = (Aula) o;
+        return Objects.equals(codice, aula.codice);
+        
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(codice);
     }
     
     /**
-     * @brief Imposta il nome dell'aula.
-     * @param[in] nome Nuovo nome dell'aula.
+     * @brief Restituisce una rappresentazione testuale dell'aula.
+     * @return Stringa nel formato "AULA codice: {capienza, edificio, piano}".
      */
-    public void setNome(String nome){this.nome=nome;}
-    /**
-     * @brief Imposta la capienza dell'aula.
-     * @param[in] capienza Nuova capienza dell'aula.
-     */
-    public void setCapienza(int capienza){this.capienza=capienza;}
-    /**
-     * @brief Imposta il piano dell'aula.
-     * @param[in] piano Nuovo piano dell'aula.
-     */
-    public void setPiano(int piano){this.piano=piano;}
-    /**
-     * @brief Imposta l'edificio dell'aula.
-     * @param[in] edificio Nuovo piano dell'aula.
-     */
-    public void setEdificio(String edificio){this.edificio=edificio;}
-    /**
-     * @brief Restituisce il nome dell'aula.
-     * @return Il nome dell'aula di interesse.
-     */
-    public String getNome(){return nome;}
-    /**
-     * @brief Restituisce la capienza dell'aula.
-     * @return La capienza dell'aula di interesse.
-     */
-    public int getCapienza(){return capienza;}
-    /**
-     * @brief Restituisce il piano ove è ubicata l'aula.
-     * @return Il piano dell'aula di interesse.
-     */
-    public int getPiano(){return piano;}
-    /**
-     * @brief Restituisce l'edificio ove è ubicata l'aula.
-     * @return L'edificio dell'aula di interesse.
-     */
-    public String getEdificio(){return edificio;}
-    
+    @Override
+    public String toString() {
+        return String.format("AULA %s: {capienza: %d,  edificio: %s, piano: %d}", codice, capienza, edificio, piano);
+    }
 }
-
