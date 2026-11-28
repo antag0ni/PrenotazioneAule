@@ -14,10 +14,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 /**
- *
  * @author Vincenzo
+ * @brief Gestisce l'archivio dei docenti, garantendone l'univocità tramite e-mail e supportando ricerche, ordinamento e persistenza.
  */
-
 public class ElencoDocenti {
     
     /**
@@ -27,7 +26,6 @@ public class ElencoDocenti {
     
     /**
      * @brief Costruttore della classe ElencoDocenti.
-     * @return Un oggetto di classe ElencoDocenti che incapsula una collection di docenti come HashMap.
      */
     public ElencoDocenti(){
         this.elenco=new HashMap<>();
@@ -47,7 +45,7 @@ public class ElencoDocenti {
      * @brief Costruisce a runtime la collection Docenti.
      * @param[in] nomefile Nome del file con cui popolare la collection.
      */
-    public void PopolaDocenti(String nomefile){
+    public void popolaDocenti(String nomefile){
         if(nomefile==null) return;
         try(ObjectInputStream ois=new ObjectInputStream(new FileInputStream(nomefile))){
             while(true){

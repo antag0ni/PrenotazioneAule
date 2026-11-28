@@ -98,7 +98,7 @@ public class Docente implements Serializable{
     }
     /**
      * @brief Controlla che la mail del docente sia valida mediante il metodo matches e un'espressione regolare.
-     * @param[in] La email da controllare.
+     * @param[in] email La email da controllare.
      * @return True se la mail è valida. False altrimenti.
      */
     public static boolean controllaEmail(String email){
@@ -118,7 +118,7 @@ public class Docente implements Serializable{
     
     /**
      * @brief Sovrascrittura del metodo equals() per la classe Docente.
-     * @param obj da confrontare
+     * @param[in] obj L'oggetto da confrontare con questo docente.
      * @return True se obj è di classe Docente e verifica la relazione di uguaglianza, false altrimenti.
      */
     @Override
