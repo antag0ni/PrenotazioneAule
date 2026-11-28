@@ -1,81 +1,75 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
 import java.util.ArrayList;
 
 /**
- *
- * @author andre
+ * @brief Classe che rappresenta un elenco di prenotazioni.
  */
 public class ElencoPrenotazioni {
+
     /**
-     * @brief struttura dati contente un elenco prenotazioni
+     * @brief Elenco delle prenotazioni memorizzate.
      */
     private final ArrayList<Prenotazione> elencoPrenotazioni;
-    
+
     /**
-     * @brief costruisce un nuovo elenco di prenotazioni
+     * @brief Costruisce un nuovo elenco di prenotazioni vuoto.
      */
-    public ElencoPrenotazioni(){
-        this.elencoPrenotazioni= new ArrayList<>();
+    public ElencoPrenotazioni() {
+        this.elencoPrenotazioni = new ArrayList<>();
     }
-    
+
     /**
-     * @brief imposta un ArrayList ottenuto in input da utilizzare come elenco prenotazioni
-     * @param[in] elencoPrenotazioni Nuovo elenco prenotazioni.
+     * @brief Restituisce una copia dell'elenco delle prenotazioni.
+     * @return Copia dell'elenco delle prenotazioni.
      */
-    public ArrayList getElencoPrenotazioni(ArrayList<Prenotazione> elencoPrenotazioni){
-        return elencoPrenotazioni;
+    public ArrayList<Prenotazione> getElencoPrenotazioni() {
+        return new ArrayList<>(elencoPrenotazioni);
     }
-    
+
     /**
-     * @brief restituisce l'ArrayList contenente l'elenco delle prenotazioni
-     * @return Elenco prenotazioni
+     * @brief Aggiunge una prenotazione all'elenco.
+     * @param[in] prenotazione Prenotazione da aggiungere.
+     * @return true se l'inserimento ha avuto successo, false altrimenti.
      */
-    public ArrayList getElencoPrenotazioni(){
-        return elencoPrenotazioni;
-    }
-    
-    /**
-     * @brief aggiunge una nuova prenotazione ricevuta da parametro e ritorna l'esito dell'operazione
-     * @param[in] prenotazione Nuova da inserire
-     * @return esito operazione di inserimento
-     */
-    public boolean aggiungiPrenotazione(Prenotazione prenotazione){
+    public boolean aggiungiPrenotazione(Prenotazione prenotazione) {
+        if (prenotazione == null) {
+            return false;
+        }
         return elencoPrenotazioni.add(prenotazione);
     }
-    
+
     /**
-     * @brief rimuove un aula ricevuta da parametro e ritorna l'esito dell'operazione
-     * @param[in] prenotazione Da rimuovere
-     * @return esito operazione di rimozione
+     * @brief Rimuove una prenotazione dall'elenco.
+     * @param[in] prenotazione Prenotazione da rimuovere.
+     * @return true se la rimozione ha avuto successo, false altrimenti.
      */
-    public boolean rimuoviPrenotazione(Prenotazione prenotazione){
+    public boolean rimuoviPrenotazione(Prenotazione prenotazione) {
         return elencoPrenotazioni.remove(prenotazione);
     }
-    
+
     /**
-     * @brief ritorna il numero di prenotazioni presenti in elenco
-     * @return size di elencoPrenotazioni
+     * @brief Restituisce il numero di prenotazioni presenti nell'elenco.
+     * @return Numero di prenotazioni.
      */
-    public int getNumeroPrenotazioni(){
+    public int getNumeroPrenotazioni() {
         return elencoPrenotazioni.size();
     }
-    
+
     /**
-     * @brief Restituisce una rappresentazione testuale dell'intero elenco prenotazioni.
-     * @return Stringa contenente la descrizione di tutte le prenotazioni presenti, una per riga.
+     * @brief Restituisce una rappresentazione testuale dell'elenco.
+     * @return Stringa contenente la descrizione delle prenotazioni,
+     *         ciascuna su una riga separata.
      */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
+
         for (Prenotazione p : elencoPrenotazioni) {
-            sb.append(p.toString()).append(System.lineSeparator());
+            sb.append(p).append(System.lineSeparator());
         }
+
         return sb.toString();
     }
-    
 }
