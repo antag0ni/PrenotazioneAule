@@ -1,14 +1,13 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
-import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.TreeMap;
 
 /**
  * @file ElencoAule.java
@@ -23,7 +22,10 @@ import java.util.HashMap;
  *
  * @author Gionatan
  */
-public class ElencoAule {
+public class ElencoAule implements Serializable {
+    
+    /** @brief Versione di serializzazione della classe. */
+    private static final long serialVersionUID = 1L;
     
     /** @brief Mappa delle aule indicizzata per codice identificativo univoco. */
     private final Map<String, Aula> aule;
@@ -32,7 +34,7 @@ public class ElencoAule {
      * @brief Costruisce un elenco aule vuoto.
      */
     public ElencoAule() {
-        aule = new HashMap<>();
+        aule = new TreeMap<>();
     }
     
     /**
@@ -46,21 +48,80 @@ public class ElencoAule {
         if (a == null) {
             throw new IllegalArgumentException("L'aula non puo' essere null.");
         }
-        String chiave = a.getCodice().trim().toUpperCase();
+        String chiave = a.getCodice();
         if (aule.containsKey(chiave)) {
-            throw new ElementoDuplicatoException("Esiste gia' un'aula con codice: " + a.getCodice());
+            throw new ElementoDuplicatoException("Esiste gia' un'aula con codice: " + chiave);
         }
-        aule.put(a.getCodice(), a);
+        aule.put(chiave, a);
     }
     
     /**
+     * @brief Aggiorna i dati modificabili (nome, edificio, piano, capienza) di un'aula esistente.
+     *
+     * Il codice identificativo univoco dell'aula rimane invariato.
+     *
+     * @param[in] codice         Codice univoco dell'aula da modificare.
+     * @param[in] nuovoNome      Nuovo nome dell'aula.
+     * @param[in] nuovoEdificio  Nuovo edificio dell'aula.
+     * @param[in] nuovoPiano     Nuovo piano dell'aula.
+     * @param[in] nuovaCapienza  Nuova capienza massima dell'aula.
+     * @throws ElementoNonTrovatoException Se non esiste alcuna aula con il codice indicato.
+     * @throws IllegalArgumentException Se i nuovi valori non sono validi.
+     */
+    public void modificaAula(String codice, String nuovoNome, String nuovoEdificio, int nuovoPiano, int nuovaCapienza) 
+            throws ElementoNonTrovatoException {
+        Aula trovata = cercaPerCodice(codice);
+        if (trovata == null) {
+            throw new ElementoNonTrovatoException("Nessuna aula trovata con codice: " + codice);
+        }
+        if (nuovoNome == null || nuovoNome.trim().isEmpty() || nuovoEdificio == null || nuovoEdificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome ed edificio dell'aula non possono essere vuoti.");
+        }
+        if (nuovaCapienza <= 0) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere maggiore di zero.");
+        }
+        trovata.setNome(nuovoNome.trim());
+        trovata.setEdificio(nuovoEdificio.trim());
+        trovata.setPiano(nuovoPiano);
+        trovata.setCapienza(nuovaCapienza);
+    }
+  
+    /**
      * @brief Rimuove un'aula dall'elenco dato il suo codice identificativo.
      *
-     * @param[in] codice Codice univoco dell'aula da rimuovere.
-     * @return L'aula rimossa, oppure null se non era presente nell'elenco.
+     * @param[in] codice Codice univoco dell'aula da rimuovere (non sensibile a spazi e maiuscole).
+     * @return L'aula rimossa.
+     * @throws ElementoNonTrovatoException Se non esiste alcuna aula con il codice indicato.
      */
-    public Aula rimuoviAula(String codice) {
-        return aule.remove(codice);
+    public Aula rimuoviAula(String codice) throws ElementoNonTrovatoException {
+        Aula trovata = cercaPerCodice(codice);
+        if (trovata == null) {
+            throw new ElementoNonTrovatoException("Nessuna aula trovata con codice: " + codice);
+        }
+        aule.remove(normalizzaCodice(codice));
+        return trovata;
+    }
+    
+    /**
+     * @brief Cerca un'aula tramite il suo codice identificativo univoco.
+     *
+     * @param[in] codice Codice univoco dell'aula.
+     * @return L'istanza di Aula corrispondente, oppure null se non trovata.
+     */
+    public Aula cercaPerCodice(String codice) {
+        if (codice == null || normalizzaCodice(codice).isEmpty()) {
+            return null;
+        }
+        return aule.get(normalizzaCodice(codice));
+    }
+    
+    /**
+     * @brief Restituisce la lista completa delle aule registrate nell'elenco.
+     *
+     * @return Copia della lista contenente tutte le aule presenti.
+     */
+    public List<Aula> getAule() {
+        return new ArrayList<>(aule.values());
     }
     
     /**
@@ -70,6 +131,16 @@ public class ElencoAule {
      */
     public int getNumeroAule() {
         return aule.size();
+    }
+    
+    /**
+     * @brief Normalizza il codice dell'aula rimuovendo spazi superflui e convertendo in maiuscolo.
+     *
+     * @param[in] codice Codice da normalizzare.
+     * @return Codice normalizzato.
+     */
+    private String normalizzaCodice(String codice) {
+        return codice.trim().toUpperCase(Locale.ROOT);
     }
     
     /**
