@@ -35,12 +35,19 @@ public class ElencoDocenti {
      * @brief Inserisce un docente in elenco.
      * @param[in] docente Il docente da inserire.
      */
-    //nota: tutti i controlli sulla validità di docente sono nella classe docente.
+    //nota: tutti i controlli sulla validità di docente sono nella classe Docente.
     public void aggiungiDocente(Docente docente){
         if(docente==null) return;
         elenco.put(docente.getEmail(), docente);
     }
-    
+    /**
+     * @brief Rimuove un docente dall'elenco
+     * @param[in] docente Il docente da rimuovere
+     */
+    public void rimuoviDocente(Docente docente){
+        if(docente==null) return;
+        elenco.remove(docente.getEmail());
+    }
     /**
      * @brief Costruisce a runtime la collection Docenti.
      * @param[in] nomefile Nome del file con cui popolare la collection.
