@@ -4,10 +4,10 @@ import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoExcept
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
 import java.util.Locale;
-import java.util.TreeMap;
 
 /**
  * @file ElencoAule.java
@@ -34,7 +34,7 @@ public class ElencoAule implements Serializable {
      * @brief Costruisce un elenco aule vuoto.
      */
     public ElencoAule() {
-        aule = new TreeMap<>();
+        aule = new LinkedHashMap<>();
     }
     
     /**
