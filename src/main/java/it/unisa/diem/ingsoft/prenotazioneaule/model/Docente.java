@@ -36,6 +36,7 @@ public class Docente implements Serializable{
      * @param[in] email   E-mail istituzionale univoca.
      */
     public Docente(String nome, String cognome, String email) {
+        
         if(nome==null||cognome==null||email==null||
            nome.trim().isEmpty()||cognome.trim().isEmpty()||email.trim().isEmpty()) 
             throw new IllegalArgumentException("I dati del docente non possono essere vuoti.");
