@@ -4,6 +4,7 @@
  * and open the template in the editor.
  */
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import java.io.BufferedReader;
 import java.io.EOFException;
@@ -13,6 +14,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -24,7 +26,7 @@ import java.util.TreeMap;
  * @author Vincenzo
  * @brief Gestisce l'archivio dei docenti, garantendone l'univocità tramite e-mail e supportando ricerche, ordinamento e persistenza.
  */
-public class ElencoDocenti {
+public class ElencoDocenti implements Serializable {
     
     /**
      * @brief Collection docenti.
@@ -39,15 +41,23 @@ public class ElencoDocenti {
     }
     
     /**
+     * @brief Getter per l'attributo elenco.
+     * @return La hashmap elenco,
+     */
+    public HashMap getElenco(){
+        return (HashMap) elenco;//return a = new HashMap(elenco);
+    }
+    
+    /**
      * @brief Inserisce un docente in elenco.
      * @param[in] docente Il docente da inserire.
      */
     //nota: tutti i controlli sulla validità di docente sono nella classe Docente.
-    public void aggiungiDocente(Docente docente){
+    public void inserisciDocente(Docente docente) throws ElementoDuplicatoException{
         if(docente==null) return;
+        if(elenco.containsKey(docente.getEmail())) throw new ElementoDuplicatoException();
         elenco.put(docente.getEmail(), docente);
     }
-    
     /**
      * @brief Rimuove un docente dall'elenco
      * @param[in] docente Il docente da rimuovere
@@ -72,30 +82,7 @@ public class ElencoDocenti {
         elenco.clear();
     }
     
-    /**
-     * @brief Costruisce a runtime la collection elenco a partire da un file.
-     * @param[in] nomefile Nome del file con cui popolare la collection.
-     */
-    public void popolaDocenti(String nomefile){
-        if(nomefile==null) return;
-        try(ObjectInputStream ois=new ObjectInputStream(new FileInputStream(nomefile))){
-            while(true){
-                try{
-                    Docente d=(Docente)ois.readObject();
-                    elenco.put(d.getEmail(),d);
-                
-                } catch(EOFException e){
-                    //se trovo una eccezione di end of file smetto di leggere
-                    break;
-                }
-            
-            }
-        }catch(ClassNotFoundException e){
-            System.err.println("Classe Docente " + e.getMessage());
-        }catch(IOException e){
-            System.err.println("Errore di I/O: "+e.getMessage());
-        }
-    }
+    
     
     /**
      * @brief Salva la collection incapsulata su un file.
@@ -113,13 +100,7 @@ public class ElencoDocenti {
         }
     }
     
-    /**
-     * @brief Restituisce una vista non modificabile dell'elenco Docenti incapsulato.
-     * @return La suddetta vista.
-     */
-    public Collection<Docente> getElenco(){
-        return Collections.unmodifiableCollection(elenco.values());
-    }
+    
     
     //Funzionalità di ricerca per i Docenti dell'elenco
     
@@ -167,6 +148,18 @@ public class ElencoDocenti {
         return docentiRichiesti;
     }
     
-    //Gestione Import/Export csv?
+    /**
+     * @brief Restituisce una rappresentazione testuale dell'intero elenco Docenti.
+     *
+     * @return Stringa contenente la descrizione di tutte i docenti presenti, uno per riga.
+     */
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (Docente d : elenco.values()) {
+            sb.append(d.toString()).append(System.lineSeparator());
+        }
+        return sb.toString();
+    }
    
 }
