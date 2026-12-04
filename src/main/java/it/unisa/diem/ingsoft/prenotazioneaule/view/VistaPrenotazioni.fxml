@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10.0" prefWidth="1100.0" prefHeight="680.0"
+      xmlns="http://javafx.com/javafx/8.0.441" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="it.unisa.aulaflow.gui.VistaPrenotazioni">
+    <padding><Insets top="12.0" right="12.0" bottom="12.0" left="12.0" /></padding>
+    <children>
+        <HBox spacing="8.0">
+            <children>
+                <Label text="Aula" />
+                <ComboBox fx:id="filtroAula" id="filtro-aula" promptText="Tutte le aule" onAction="#aggiornaElenco" />
+                <Label text="Docente" />
+                <ComboBox fx:id="filtroDocente" id="filtro-docente" promptText="Tutti i docenti" onAction="#aggiornaElenco" />
+                <Button text="Rimuovi filtri" onAction="#rimuoviFiltri" />
+            </children>
+        </HBox>
+        <TableView fx:id="tabella" id="tabella-prenotazioni" VBox.vgrow="ALWAYS">
+            <columns>
+<TableColumn fx:id="inizioClm" text="Inizio" prefWidth="145.0" sortable="false" />
+<TableColumn fx:id="fineClm" text="Fine" prefWidth="145.0" sortable="false" />
+<TableColumn fx:id="aulaClm" text="Aula" prefWidth="90.0" sortable="false" />
+<TableColumn fx:id="docenteClm" text="Docente" prefWidth="150.0" sortable="false" />
+<TableColumn text="Tipo" prefWidth="100.0" sortable="false">
+    <cellValueFactory><PropertyValueFactory property="tipo" /></cellValueFactory>
+</TableColumn>
+<TableColumn text="Attività" prefWidth="180.0" sortable="false">
+    <cellValueFactory><PropertyValueFactory property="titolo" /></cellValueFactory>
+</TableColumn>
+<TableColumn text="Termine serie" prefWidth="110.0" sortable="false">
+    <cellValueFactory><PropertyValueFactory property="termineSerie" /></cellValueFactory>
+</TableColumn>
+            </columns>
+            <placeholder><Label text="Nessuna prenotazione trovata." /></placeholder>
+        </TableView>
+        <HBox spacing="8.0">
+            <children>
+                <Button id="cancella-singola" text="Cancella selezionata" onAction="#cancellaSingola" />
+                <Button fx:id="future" id="cancella-future" text="Cancella future della serie" disable="true" onAction="#cancellaFuture" />
+            </children>
+        </HBox>
+        <Label text="Nuova prenotazione" />
+        <GridPane hgap="10.0" vgap="8.0">
+            <children>
+                <Label text="Aula" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <ComboBox fx:id="aula" id="prenotazione-aula" prefWidth="260.0" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                <Label text="Docente" GridPane.rowIndex="0" GridPane.columnIndex="2" />
+                <ComboBox fx:id="docente" id="prenotazione-docente" prefWidth="320.0" GridPane.rowIndex="0" GridPane.columnIndex="3" />
+                <Label text="Tipo attività" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="tipo" id="prenotazione-tipo" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                <Label text="Denominazione" GridPane.rowIndex="1" GridPane.columnIndex="2" />
+                <TextField fx:id="titolo" id="prenotazione-titolo" GridPane.rowIndex="1" GridPane.columnIndex="3" />
+                <Label text="Data inizio" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <DatePicker fx:id="dataInizio" id="data-inizio" editable="false" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                <Label text="Ora HH:mm" GridPane.rowIndex="2" GridPane.columnIndex="2" />
+                <TextField fx:id="oraInizio" id="ora-inizio" text="09:00" GridPane.rowIndex="2" GridPane.columnIndex="3" />
+                <Label text="Data fine" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                <DatePicker fx:id="dataFine" id="data-fine" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                <Label text="Ora HH:mm" GridPane.rowIndex="3" GridPane.columnIndex="2" />
+                <TextField fx:id="oraFine" id="ora-fine" text="10:00" GridPane.rowIndex="3" GridPane.columnIndex="3" />
+                <CheckBox fx:id="settimanale" id="settimanale" text="Ripeti ogni settimana" onAction="#cambiaRicorrenza" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                <Label text="Termine incluso" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+                <DatePicker fx:id="termine" id="termine-serie" editable="false" disable="true" GridPane.rowIndex="4" GridPane.columnIndex="2" />
+            </children>
+        </GridPane>
+        <HBox spacing="8.0">
+            <children>
+                <Button id="salva-prenotazione" text="Prenota" onAction="#salva" />
+                <Button id="annulla-prenotazione" text="Annulla dati" onAction="#pulisci" />
+                <Button id="cerca-disponibilita" text="Cerca disponibilità" onAction="#disponibilita" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
