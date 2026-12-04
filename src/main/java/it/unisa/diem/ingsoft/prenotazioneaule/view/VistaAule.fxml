@@ -7,7 +7,7 @@
 
 <VBox spacing="10.0" prefWidth="1100.0" prefHeight="680.0"
       xmlns="http://javafx.com/javafx/8.0.441" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="it.unisa.aulaflow.gui.VistaAule">
+      fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.VistaAule">
     <padding><Insets top="12.0" right="12.0" bottom="12.0" left="12.0" /></padding>
     <children>
         <Label text="Ricerca aule" />
