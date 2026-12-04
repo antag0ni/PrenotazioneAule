@@ -1,37 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.cell.PropertyValueFactory?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox spacing="10.0" prefWidth="1100.0" prefHeight="680.0"
-      xmlns="http://javafx.com/javafx/8.0.441" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="it.unisa.aulaflow.gui.VistaDocenti">
-    <padding><Insets top="12.0" right="12.0" bottom="12.0" left="12.0" /></padding>
+<VBox prefHeight="680.0" prefWidth="1100.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.aulaflow.gui.VistaDocenti">
+    <padding><Insets bottom="12.0" left="12.0" right="12.0" top="12.0" /></padding>
     <children>
         <Label text="Ricerca docenti" />
         <HBox spacing="8.0">
             <children>
                 <Label text="Cognome" /><TextField fx:id="cercaCognome" />
-                <Label text="Codice o e-mail" /><TextField fx:id="identificativo" />
-                <Button text="Cerca" onAction="#cerca" />
-                <Button text="Mostra tutti" onAction="#mostraTutti" />
+                <Label text="E-mail" /><TextField fx:id="identificativo" />
+                <Button onAction="#cerca" text="Cerca" />
+                <Button onAction="#mostraTutti" text="Mostra tutti" />
             </children>
         </HBox>
-        <TableView fx:id="tabella" id="tabella-docenti" VBox.vgrow="ALWAYS">
+        <TableView id="tabella-docenti" fx:id="tabella" VBox.vgrow="ALWAYS">
             <columns>
-<TableColumn text="Codice automatico" prefWidth="140.0" sortable="false">
-    <cellValueFactory><PropertyValueFactory property="id" /></cellValueFactory>
+<TableColumn prefWidth="300.0" sortable="false" text="E-mail">
+    <cellValueFactory><PropertyValueFactory property="email" /></cellValueFactory>
 </TableColumn>
-<TableColumn text="Cognome" prefWidth="180.0" sortable="false">
+<TableColumn prefWidth="180.0" sortable="false" text="Cognome">
     <cellValueFactory><PropertyValueFactory property="cognome" /></cellValueFactory>
 </TableColumn>
-<TableColumn text="Nome" prefWidth="180.0" sortable="false">
+<TableColumn prefWidth="180.0" sortable="false" text="Nome">
     <cellValueFactory><PropertyValueFactory property="nome" /></cellValueFactory>
-</TableColumn>
-<TableColumn text="E-mail" prefWidth="300.0" sortable="false">
-    <cellValueFactory><PropertyValueFactory property="email" /></cellValueFactory>
 </TableColumn>
             </columns>
             <placeholder><Label text="Nessun docente trovato." /></placeholder>
@@ -39,19 +42,29 @@
         <Label text="Dati docente: seleziona una riga per modificarli" />
         <GridPane hgap="10.0" vgap="8.0">
             <children>
-                <Label text="Nome" GridPane.rowIndex="0" GridPane.columnIndex="0" />
-                <TextField fx:id="nome" id="docente-nome" GridPane.rowIndex="0" GridPane.columnIndex="1" />
-                <Label text="Cognome" GridPane.rowIndex="0" GridPane.columnIndex="2" />
-                <TextField fx:id="cognome" id="docente-cognome" GridPane.rowIndex="0" GridPane.columnIndex="3" />
-                <Label text="E-mail" GridPane.rowIndex="1" GridPane.columnIndex="0" />
-                <TextField fx:id="email" id="docente-email" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                <Label text="Nome" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField id="docente-nome" fx:id="nome" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Cognome" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField id="docente-cognome" fx:id="cognome" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                <Label text="E-mail" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField id="docente-email" fx:id="email" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             </children>
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
         </GridPane>
         <HBox spacing="8.0">
             <children>
-                <Button id="nuovo-docente" text="Nuovo / annulla" onAction="#nuovo" />
-                <Button id="salva-docente" text="Salva" onAction="#salva" />
-                <Button id="elimina-docente" text="Elimina selezionato" onAction="#elimina" />
+                <Button id="nuovo-docente" onAction="#nuovo" text="Nuovo / annulla" />
+                <Button id="salva-docente" onAction="#salva" text="Salva" />
+                <Button id="elimina-docente" onAction="#elimina" text="Elimina selezionato" />
             </children>
         </HBox>
     </children>
