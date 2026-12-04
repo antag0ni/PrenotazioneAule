@@ -47,7 +47,7 @@ public class Prenotazione {
     private String denominazioneAttivita;
 
     /**
-     * @brief Costruisce un nuovo docente.
+     * @brief Inizializza una nuova prenotazione.
      * @param[in] dataInizio data inizio prenotazione.
      * @param[in] dataFine data fine prenotazione.
      * @param[in] ricorrente ricorrenza prenotazione.
@@ -235,7 +235,7 @@ public class Prenotazione {
 
     /**
      * @brief Verifica sovrapposizione della prenotazione.
-     * @return True se le prenotazioni non si sovrappongono, false altrimenti.
+     * @return True se le prenotazioni si sovrappongono, false altrimenti.
      */
     public boolean sovrappone(Prenotazione p) {
         //TO-DO
