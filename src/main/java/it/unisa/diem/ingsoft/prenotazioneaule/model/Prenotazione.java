@@ -212,7 +212,7 @@ public class Prenotazione {
      * @brief Imposta la descrizione dell'attività.
      * @param[in] denominazioneAttivita Nuova descrizione del tipo di attività.
      */
-    public void setDenominazioneAttivita(String denominazioneoAttivita) {
+    public void setDenominazioneAttivita(String denominazioneAttivita) {
         // TO-DO
     }
 
