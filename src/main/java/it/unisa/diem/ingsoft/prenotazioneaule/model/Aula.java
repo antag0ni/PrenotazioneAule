@@ -164,7 +164,6 @@ public class Aula implements Serializable {
         if (!(o instanceof Aula)) return false;
         Aula aula = (Aula) o;
         return Objects.equals(codice, aula.codice);
-        
     }
 
     /**

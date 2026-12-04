@@ -4,7 +4,7 @@ import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoExcept
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
 import java.util.Locale;
@@ -34,7 +34,7 @@ public class ElencoAule implements Serializable {
      * @brief Costruisce un elenco aule vuoto.
      */
     public ElencoAule() {
-        aule = new LinkedHashMap<>();
+        aule = new HashMap<>();
     }
     
     /**
@@ -113,6 +113,28 @@ public class ElencoAule implements Serializable {
             return null;
         }
         return aule.get(normalizzaCodice(codice));
+    }
+    
+    /**
+     * @brief Cerca un'aula tramite il suo nome.
+     *
+     * @param[in] nome Nome dell'aula.
+     * @return L'istanza dell' Aula corrispondente, oppure null se non trovata.
+     */
+    public Aula cercaPerNome(String nome) {
+        // TO DO
+        return null;
+    }
+    
+    /**
+     * @brief Cerca le aule con la capienza maggiore o uguale di una capienza minima.
+     *
+     * @param[in] capienzaMinima Capienza minima dell'aula richiesta.
+     * @return List delle aule con capienza maggiore o uguale a capienzaMinima, oppure null se non trovata.
+     */
+    public List<Aula> cercaPerCapienzaMinima(int capienzaMinima) {
+        // TO DO
+        return null;
     }
     
     /**
