@@ -1,14 +1,23 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.UUID;
 
 /**
  *
  * @author andre
  */
-public class Prenotazione {
-
+public class Prenotazione implements Serializable{
+    
+    private static final long serialVersionUID = 1L;
+    
+    /**
+     * @brief identificativo prenotazione.
+     */
+    private String serieID;
+    
     /**
      * @brief data inizio prenotazione.
      */
@@ -106,6 +115,7 @@ public class Prenotazione {
         this.docente = docente;
         this.tipoAttivita = tipoAttivita.trim();
         this.denominazioneAttivita = denominazioneAttivita.trim();
+        this.serieID=UUID.randomUUID().toString();
     }
 
     /**
