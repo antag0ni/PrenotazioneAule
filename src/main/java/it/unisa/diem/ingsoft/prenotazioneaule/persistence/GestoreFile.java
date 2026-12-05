@@ -21,77 +21,62 @@ import java.io.ObjectInputStream;
  * @author Vincenzo
  */
 public class GestoreFile {
-    /**
-     * @brief Elenco delle prenotazioni.
-     */
-    private ElencoPrenotazioni prenotazioni;
-    /**
-     * @brief Elenco dei docenti.
-     */
-    private ElencoDocenti docenti;
-    /**
-     * @brief Elenco delle aule.
-     */
-    private ElencoAule aule;
-    
+   
     /**
      * @brief Costruttore della classe GestoreFile.
      * @return Un oggetto GestoreFile.
      */
     public GestoreFile(){
-        this.aule=new ElencoAule();
-        this.prenotazioni=new ElencoPrenotazioni();
-        this.docenti=new ElencoDocenti();
     }
     
     /**
-     * @brief Costruisce a runtime la collection incapsulata di ElencoDocenti a partire da un file.
+     * @brief Costruisce una collection ElencoDocenti a partire da un file.
      * @param[in] nomefile Nome del file con cui popolare la collection.
      */
-    public void popolaDocenti(String nomefile){
-        if(nomefile==null) return;
-        try(ObjectInputStream ois=new ObjectInputStream(new FileInputStream(nomefile))){
-            while(true){
-                try{
-                    Docente d=(Docente)ois.readObject();
-                    docenti.inserisciDocente(d);
-                
-                } catch(ElementoDuplicatoException|EOFException e){
-                    //se trovo una eccezione di end of file smetto di leggere
-                    break;
-                }
-            
-            }
-        }catch(ClassNotFoundException e){
-            System.err.println("Classe Docente " + e.getMessage());
-        }catch(IOException e){
-            System.err.println("Errore di I/O: "+e.getMessage());
-        }
+    public static ElencoDocenti leggiDocenti(String nomefile){
+        //todo
     }
     
     /**
-     * @brief Costruisce a runtime la collection incapsulata di ElencoAule a partire da un file.
+     * @brief Costruisce una collection ElencoAule a partire da un file.
      * @param[in] nomefile Nome del file con cui popolare la collection.
      */
-    public void popolaAule(String nomefile){
-        if(nomefile==null) return;
-        try(ObjectInputStream ois=new ObjectInputStream(new FileInputStream(nomefile))){
-            while(true){
-                try{
-                    Aula a=(Aula)ois.readObject();
-                    aule.inserisciAula(a);
-                
-                } catch(ElementoDuplicatoException | EOFException e){
-                    //se trovo una eccezione di end of file smetto di leggere
-                    break;
-                }
-            
-            }
-        }catch(ClassNotFoundException e){
-            System.err.println("Classe Aula " + e.getMessage());
-        }catch(IOException e){
-            System.err.println("Errore di I/O: "+e.getMessage());
-        }
+    public static ElencoAule leggiAule(String nomefile){
+        //todo
     }
     
+     /**
+     * @brief Costruisce una collection incapsulata ElencoPrenoazioni a partire da un file.
+     * @param[in] nomefile Nome del file con cui popolare la collection.
+     */
+    public static ElencoPrenotazioni leggiPrenotazioni(String nomefile){
+        //todo
+    }
+    
+    /**
+     * @brief Salva su file una collection ELencoDocenti.
+     * @param docenti Una collection ElencoDocenti.
+     * @param nomefile Il nome del file su cui salvare la collezione.
+     */
+    public static void salvaDocenti(ElencoDocenti docenti, String nomefile){
+        //todo
+    }
+    
+    /**
+     * @brief Salva su file una collection ELencoAule.
+     * @param aule Una collection ElencoAule.
+     * @param nomefile Il nome del file su cui salvare la collezione.
+     */
+    public static void salvaAule(ElencoAule aule, String nomefile){
+        //todo
+    }
+    
+    /**
+     * @brief Salva su file una collection ELencoPrenotazioni.
+     * @param prenotazioni Una collection ElencoPrenotazioni.
+     * @param nomefile Il nome del file su cui salvare la collezione.
+     */
+    public static void salvaPrenotazioni(ElencoPrenotazioni prenotazioni, String nomefile){
+        //todo
+    }
 }
