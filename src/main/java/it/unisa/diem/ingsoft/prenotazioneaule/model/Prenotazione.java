@@ -62,11 +62,11 @@ public class Prenotazione implements Serializable{
      * @param[in] dataFine Data di fine della prenotazione.
      * @param[in] oraInizio Ora di inizio della prenotazione.
      * @param[in] oraFine Ora di fine della prenotazione.
-     * @param[in] ricorrente Indica se la prenotazione è ricorrente.
      * @param[in] aula Aula prenotata.
      * @param[in] docente Docente prenotato.
      * @param[in] tipoAttivita Tipo di attività della prenotazione.
      * @param[in] denominazioneAttivita Denominazione descrittiva dell'attività.
+     * @param[in] ricorrente Indica se la prenotazione è ricorrente.
      *
      * @throws IllegalArgumentException Se una data è null, se dataInizio è
      * successiva a dataFine, se un orario è null, se oraInizio è successiva a
@@ -75,8 +75,8 @@ public class Prenotazione implements Serializable{
      */
     public Prenotazione(LocalDate dataInizio, LocalDate dataFine,
             LocalTime oraInizio, LocalTime oraFine,
-            boolean ricorrente, Aula aula, Docente docente,
-            String tipoAttivita, String denominazioneAttivita) {
+             Aula aula, Docente docente,
+            String tipoAttivita, String denominazioneAttivita,boolean ricorrente) {
 
         if (dataInizio == null || dataFine == null) {
             throw new IllegalArgumentException("Le date non possono essere null");
@@ -117,7 +117,43 @@ public class Prenotazione implements Serializable{
         this.denominazioneAttivita = denominazioneAttivita.trim();
         this.serieID=UUID.randomUUID().toString();
     }
-
+    /**
+     * @brief Costruisce una nuova prenotazione, copiando l'id seriale.
+     *
+     * @param[in] dataInizio Data di inizio della prenotazione.
+     * @param[in] dataFine Data di fine della prenotazione.
+     * @param[in] oraInizio Ora di inizio della prenotazione.
+     * @param[in] oraFine Ora di fine della prenotazione.
+     * @param[in] aula Aula prenotata.
+     * @param[in] docente Docente prenotato.
+     * @param[in] tipoAttivita Tipo di attività della prenotazione.
+     * @param[in] denominazioneAttivita Denominazione descrittiva dell'attività.
+     * @param[in] serieID identificativo della serie prenotazioni.
+     *
+     * @throws IllegalArgumentException Se una data è null, se dataInizio è
+     * successiva a dataFine, se un orario è null, se oraInizio è successiva a
+     * oraFine, se aula o docente sono null, oppure se tipoAttivita o
+     * denominazioneAttivita o serieID sono vuoti.
+     */
+     public Prenotazione(LocalDate dataInizio, LocalDate dataFine,
+            LocalTime oraInizio, LocalTime oraFine,
+            Aula aula, Docente docente,
+            String tipoAttivita, String denominazioneAttivita, String serieID) {
+         this(dataInizio, dataFine,oraInizio,oraFine,aula,docente,tipoAttivita,denominazioneAttivita,true);
+         if(serieID==null){
+             throw new IllegalArgumentException("ID serie non valido.");
+         }
+         this.serieID=serieID;
+         
+     }
+    /**
+     * @brief Restituisce il codice univoco della prenotazione, univoco per le prenotazioni appartenenti alla stessa serie ricorrente.
+     * @return il codice univoco della prenotazione.
+     */
+    public String getSerieID(){
+        return serieID;
+    }
+    
     /**
      * @brief Restituisce la data di inizio della prenotazione.
      * @return La data di inizio della prenotazione.
