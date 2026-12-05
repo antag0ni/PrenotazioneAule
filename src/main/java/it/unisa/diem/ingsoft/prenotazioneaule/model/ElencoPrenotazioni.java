@@ -96,7 +96,7 @@ public class ElencoPrenotazioni implements Serializable {
      * esiste.
      */
     public void rimuoviPrenotazione(Prenotazione prenotazione) throws ElementoNonTrovatoException {
-        elencoPrenotazioni.remove(prenotazione);
+        //todo
     }
 
     /**
