@@ -3,6 +3,7 @@ package it.unisa.diem.ingsoft.prenotazioneaule.model;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.SovrapposizioneException;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -11,8 +12,8 @@ import java.util.List;
 /**
  * @brief Classe che rappresenta un elenco di prenotazioni.
  */
-public class ElencoPrenotazioni {
-
+public class ElencoPrenotazioni implements Serializable {
+    private static final long serialVersionUID = 1L;
     /**
      * @brief Elenco delle prenotazioni memorizzate.
      */
@@ -93,10 +94,9 @@ public class ElencoPrenotazioni {
      * @param[in] prenotazione Prenotazione da rimuovere.
      * @throws ElementoNonTrovatoException Se la prenotazione indicata non
      * esiste.
-     * @return true se la rimozione ha avuto successo, false altrimenti.
      */
-    public boolean rimuoviPrenotazione(Prenotazione prenotazione) throws ElementoNonTrovatoException {
-        return elencoPrenotazioni.remove(prenotazione);
+    public void rimuoviPrenotazione(Prenotazione prenotazione) throws ElementoNonTrovatoException {
+        elencoPrenotazioni.remove(prenotazione);
     }
 
     /**
@@ -141,19 +141,16 @@ public class ElencoPrenotazioni {
     public List<Prenotazione> cercaPerDocente(Docente docente)
             throws ElementoNonTrovatoException {
         // TO-DO
-        if(docente==null||docente.controllaEmail(docente.getEmail())){
+        if(docente==null||!docente.controllaEmail(docente.getEmail())){
             throw new IllegalArgumentException();
         }
-        ArrayList<Prenotazione> prenotazioni=new ArrayList<>();
-        boolean flag=false;
+        List<Prenotazione> prenotazioni=new ArrayList<>();
         for(Prenotazione p: elencoPrenotazioni){
             if(p.getDocente().equals(docente)){ 
                 prenotazioni.add(p);
-                flag=true;
             }
         }
-        if(flag)return prenotazioni;
-        throw new ElementoNonTrovatoException();
+        return prenotazioni;
     }
 
     /**
