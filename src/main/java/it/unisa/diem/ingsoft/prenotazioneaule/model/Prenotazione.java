@@ -47,21 +47,42 @@ public class Prenotazione {
     private String denominazioneAttivita;
 
     /**
-     * @brief Inizializza una nuova prenotazione.
-     * @param[in] dataInizio data inizio prenotazione.
-     * @param[in] dataFine data fine prenotazione.
-     * @param[in] ricorrente ricorrenza prenotazione.
-     * @param[in] aula aula prenotata.
-     * @param[in] docente docente prenotato.
-     * @param[in] tipoAttivita tipo attività prenotazione.
+     * @brief Costruisce una nuova prenotazione.
+     *
+     * @param[in] dataInizio Data di inizio della prenotazione.
+     * @param[in] dataFine Data di fine della prenotazione.
+     * @param[in] oraInizio Ora di inizio della prenotazione.
+     * @param[in] oraFine Ora di fine della prenotazione.
+     * @param[in] ricorrente Indica se la prenotazione è ricorrente.
+     * @param[in] aula Aula prenotata.
+     * @param[in] docente Docente prenotato.
+     * @param[in] tipoAttivita Tipo di attività della prenotazione.
+     * @param[in] denominazioneAttivita Denominazione descrittiva dell'attività.
+     *
+     * @throws IllegalArgumentException Se una data è null, se dataInizio è
+     * successiva a dataFine, se un orario è null, se oraInizio è successiva a
+     * oraFine, se aula o docente sono null, oppure se tipoAttivita o
+     * denominazioneAttivita sono vuoti.
      */
-    public Prenotazione(LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente, Aula aula, Docente docente, String tipoAttivita) {
+    public Prenotazione(LocalDate dataInizio, LocalDate dataFine,
+            LocalTime oraInizio, LocalTime oraFine,
+            boolean ricorrente, Aula aula, Docente docente,
+            String tipoAttivita, String denominazioneAttivita) {
+
         if (dataInizio == null || dataFine == null) {
             throw new IllegalArgumentException("Le date non possono essere null");
         }
 
         if (dataInizio.isAfter(dataFine)) {
             throw new IllegalArgumentException("La data iniziale deve precedere quella finale");
+        }
+
+        if (oraInizio == null || oraFine == null) {
+            throw new IllegalArgumentException("Gli orari non possono essere null");
+        }
+
+        if (oraInizio.isAfter(oraFine)) {
+            throw new IllegalArgumentException("L'ora iniziale deve precedere quella finale");
         }
 
         if (aula == null || docente == null) {
@@ -72,14 +93,19 @@ public class Prenotazione {
             throw new IllegalArgumentException("Il tipo di attività non può essere vuoto");
         }
 
+        if (denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty()) {
+            throw new IllegalArgumentException("La denominazione attività non può essere vuota");
+        }
+
         this.dataInizio = dataInizio;
         this.dataFine = dataFine;
+        this.oraInizio = oraInizio;
+        this.oraFine = oraFine;
         this.ricorrente = ricorrente;
         this.aula = aula;
         this.docente = docente;
         this.tipoAttivita = tipoAttivita.trim();
-
-        // AGGIUNGERE ORA INIZIO E ORA FINE
+        this.denominazioneAttivita = denominazioneAttivita.trim();
     }
 
     /**
@@ -212,7 +238,7 @@ public class Prenotazione {
      * @brief Imposta la descrizione dell'attività.
      * @param[in] denominazioneAttivita Nuova descrizione del tipo di attività.
      */
-    public void setDenominazioneAttivita(String denominazioneAttivita) {
+    public void setDenominazioneAttivita(String denominazioneoAttivita) {
         // TO-DO
     }
 
@@ -235,7 +261,7 @@ public class Prenotazione {
 
     /**
      * @brief Verifica sovrapposizione della prenotazione.
-     * @return True se le prenotazioni si sovrappongono, false altrimenti.
+     * @return True se le prenotazioni non si sovrappongono, false altrimenti.
      */
     public boolean sovrappone(Prenotazione p) {
         //TO-DO
@@ -249,6 +275,9 @@ public class Prenotazione {
      */
     @Override
     public String toString() {
-        return String.format("PRENOTAZIONE %s: {data inizio: %s,  data fine: %s, ricorrente: %b, aula: %s, docente: %s, tipo attivita: %s}", dataInizio, dataFine, ricorrente, aula.toString(), docente.toString(), tipoAttivita);
+        return String.format(
+                "PRENOTAZIONE: {data inizio: %s, data fine: %s, ora inizio: %s, ora fine: %s, ricorrente: %b, aula: %s, docente: %s, tipo attivita: %s, denominazione attivita: %s}",
+                dataInizio, dataFine, oraInizio, oraFine, ricorrente, aula, docente, tipoAttivita, denominazioneAttivita
+        );
     }
 }
