@@ -149,6 +149,16 @@ public class Aula implements Serializable {
     public void setPiano(int piano) {
         this.piano = piano;
     }
+    
+    /**
+     * @brief Normalizza il codice dell'aula rimuovendo spazi superflui e convertendo in maiuscolo.
+     *
+     * @param[in] codice Codice da normalizzare.
+     * @return Codice normalizzato.
+     */
+    static String normalizzaCodice(String codice) {
+        return codice.trim().toUpperCase(Locale.ROOT);
+    }
 
     /**
      * @brief Confronta questa aula con un altro oggetto per verificarne l'uguaglianza.
