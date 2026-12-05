@@ -153,8 +153,6 @@ public class Docente implements Serializable {
      */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Docente: " + nome + " " + cognome + " Email docente: " + email + "\n");
-        return sb.toString();
+        return "Docente: " + nome + " " + cognome + " Email docente: " + email;
     }
 }
