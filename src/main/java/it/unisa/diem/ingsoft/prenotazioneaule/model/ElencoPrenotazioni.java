@@ -113,6 +113,7 @@ public class ElencoPrenotazioni {
             LocalTime oraInizio)
             throws ElementoNonTrovatoException {
         // TO-DO
+        
         return null;
     }
 
@@ -128,7 +129,19 @@ public class ElencoPrenotazioni {
     public List<Prenotazione> cercaPerDocente(Docente docente)
             throws ElementoNonTrovatoException {
         // TO-DO
-        return null;
+        if(docente==null||docente.controllaEmail(docente.getEmail())){
+            throw new IllegalArgumentException();
+        }
+        ArrayList<Prenotazione> prenotazioni=new ArrayList<>();
+        boolean flag=false;
+        for(Prenotazione p: elencoPrenotazioni){
+            if(p.getDocente().equals(docente)){ 
+                prenotazioni.add(p);
+                flag=true;
+            }
+        }
+        if(flag)return prenotazioni;
+        throw new ElementoNonTrovatoException();
     }
 
     /**
