@@ -2,6 +2,7 @@ package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.SovrapposizioneException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -36,13 +37,24 @@ public class ElencoPrenotazioni {
      * @brief Aggiunge una prenotazione all'elenco.
      * @param[in] prenotazione Prenotazione da aggiungere.
      * @throws ElementoDuplicatoException Se esiste gia' una prenotazione.
-     * @return true se l'inserimento ha avuto successo, false altrimenti.
+     * @throws SovrapposizioneException Se esiste gia' una prenotazione nella fascia oraria di una delle occorrenze.
      */
-    public boolean inserisciPrenotazione(Prenotazione prenotazione) throws ElementoDuplicatoException {
-        if (prenotazione == null) {
-            return false;
-        }
-        return elencoPrenotazioni.add(prenotazione);
+    public void inserisciPrenotazione(Prenotazione prenotazione) throws 
+            ElementoDuplicatoException, SovrapposizioneException {
+        //TODO
+        
+    }
+    
+    /**
+     * @brief Aggiunge una serie di prenotazioni all'elenco.
+     * @param[in] prenotazione Prenotazione da aggiungere.
+     * @param[in] numeroRicorrenze Numero di occorrenze della prenotazione ricorrente.
+     * @throws SovrapposizioneException Se esiste gia' una prenotazione nella fascia oraria di una delle occorrenze.
+     * @throws ElementoDuplicatoException Se esiste gia' una prenotazione identica nella fascia oraria di una delle occorrenze.
+     */
+    public void inserisciPrenotazione(Prenotazione prenotazione, int numeroRicorrenze) throws
+            ElementoDuplicatoException, SovrapposizioneException{
+        //TODO: overload di inserisci prenotazione
     }
 
     /**
@@ -66,13 +78,13 @@ public class ElencoPrenotazioni {
      * @throws IllegalArgumentException Se i nuovi valori non sono validi (ad
      * esempio dataFine precedente a dataInizio, oraFine precedente a oraInizio,
      * oppure valori null o tipo di attività vuoto).
+     * @throws SovrapposizioneException Se esiste gia' una prenotazione nella fascia oraria.
      */
     public void modificaPrenotazione(Prenotazione prenotazione,
             LocalDate nuovaDataInizio, LocalDate nuovaDataFine,
-            LocalTime nuovaOraInizio, LocalTime nuovaOraFine,
-            boolean nuovaRicorrente, Aula nuovaAula, Docente nuovoDocente,
+            LocalTime nuovaOraInizio, LocalTime nuovaOraFine, Aula nuovaAula, Docente nuovoDocente,
             String nuovoTipoAttivita)
-            throws ElementoNonTrovatoException {
+            throws ElementoDuplicatoException, SovrapposizioneException {
         // TO-DO
     }
 
