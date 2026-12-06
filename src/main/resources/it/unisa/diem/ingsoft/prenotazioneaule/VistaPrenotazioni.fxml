@@ -15,196 +15,241 @@
     </padding>
 
     <children>
-        <HBox spacing="8.0">
+
+        <!-- Elenco prenotazioni -->
+        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="0.0" right="0.0" bottom="0.0" left="0.0" />
+            </padding>
             <children>
-                <Label text="Aula" />
-                <ComboBox fx:id="filtroAula" id="filtro-aula"
-                          promptText="Tutte le aule"
-                          onAction="#aggiornaElenco" />
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Aula" />
+                        <ComboBox fx:id="filtroAula" id="filtro-aula"
+                                  promptText="Tutte le aule"
+                                  prefWidth="220.0"
+                                  onAction="#aggiornaElenco" />
 
-                <Label text="Docente" />
-                <ComboBox fx:id="filtroDocente" id="filtro-docente"
-                          promptText="Tutti i docenti"
-                          onAction="#aggiornaElenco" />
+                        <Label text="Docente" />
+                        <ComboBox fx:id="filtroDocente" id="filtro-docente"
+                                  promptText="Tutti i docenti"
+                                  prefWidth="280.0"
+                                  onAction="#aggiornaElenco" />
 
-                <Button text="Rimuovi filtri" onAction="#rimuoviFiltri" />
+                        <Button text="Rimuovi filtri" onAction="#rimuoviFiltri" />
+                    </children>
+                </HBox>
+
+                <TableView fx:id="tabella" id="tabella-prenotazioni"
+                           VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="dataClm" text="Data"
+                                     prefWidth="110.0" sortable="false">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="data" />
+                            </cellValueFactory>
+                        </TableColumn>
+
+                        <TableColumn text="Ora inizio"
+                                     prefWidth="80.0" sortable="false">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="oraInizio" />
+                            </cellValueFactory>
+                        </TableColumn>
+
+                        <TableColumn text="Ora fine"
+                                     prefWidth="80.0" sortable="false">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="oraFine" />
+                            </cellValueFactory>
+                        </TableColumn>
+
+                        <TableColumn fx:id="aulaClm" text="Aula"
+                                     prefWidth="90.0" sortable="false">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="aula" />
+                            </cellValueFactory>
+                        </TableColumn>
+
+                        <TableColumn fx:id="docenteClm" text="Docente"
+                                     prefWidth="170.0" sortable="false">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="docente" />
+                            </cellValueFactory>
+                        </TableColumn>
+
+                        <TableColumn text="Tipo"
+                                     prefWidth="100.0" sortable="false">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="tipoAttivita" />
+                            </cellValueFactory>
+                        </TableColumn>
+
+                        <TableColumn text="Attività"
+                                     prefWidth="180.0" sortable="false">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="denominazioneAttivita" />
+                            </cellValueFactory>
+                        </TableColumn>
+
+                        <TableColumn text="Ricorrente"
+                                     prefWidth="85.0" sortable="false">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="ricorrente" />
+                            </cellValueFactory>
+                        </TableColumn>
+                    </columns>
+
+                    <placeholder>
+                        <Label text="Nessuna prenotazione trovata." />
+                    </placeholder>
+                </TableView>
+
+                <HBox spacing="8.0">
+                    <children>
+                        <Button id="cancella-singola"
+                                text="Cancella selezionata"
+                                styleClass="danger"
+                                onAction="#cancellaSingola" />
+
+                        <Button fx:id="future" id="cancella-future"
+                                text="Cancella future della serie"
+                                styleClass="danger"
+                                disable="true"
+                                onAction="#cancellaFuture">
+                            <tooltip><Tooltip text="Attivo solo per prenotazioni ricorrenti" /></tooltip>
+                        </Button>
+                    </children>
+                </HBox>
             </children>
-        </HBox>
+        </VBox>
 
-        <TableView fx:id="tabella" id="tabella-prenotazioni"
-                   VBox.vgrow="ALWAYS">
-            <columns>
-                <TableColumn fx:id="dataClm" text="Data"
-                             prefWidth="110.0" sortable="false">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="data" />
-                    </cellValueFactory>
-                </TableColumn>
+        <Separator />
 
-                <TableColumn text="Ora inizio"
-                             prefWidth="80.0" sortable="false">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="oraInizio" />
-                    </cellValueFactory>
-                </TableColumn>
-
-                <TableColumn text="Ora fine"
-                             prefWidth="80.0" sortable="false">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="oraFine" />
-                    </cellValueFactory>
-                </TableColumn>
-
-                <TableColumn fx:id="aulaClm" text="Aula"
-                             prefWidth="90.0" sortable="false">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="aula" />
-                    </cellValueFactory>
-                </TableColumn>
-
-                <TableColumn fx:id="docenteClm" text="Docente"
-                             prefWidth="170.0" sortable="false">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="docente" />
-                    </cellValueFactory>
-                </TableColumn>
-
-                <TableColumn text="Tipo"
-                             prefWidth="100.0" sortable="false">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="tipoAttivita" />
-                    </cellValueFactory>
-                </TableColumn>
-
-                <TableColumn text="Attività"
-                             prefWidth="180.0" sortable="false">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="denominazioneAttivita" />
-                    </cellValueFactory>
-                </TableColumn>
-
-                <TableColumn text="Ricorrente"
-                             prefWidth="85.0" sortable="false">
-                    <cellValueFactory>
-                        <PropertyValueFactory property="ricorrente" />
-                    </cellValueFactory>
-                </TableColumn>
-            </columns>
-
-            <placeholder>
-                <Label text="Nessuna prenotazione trovata." />
-            </placeholder>
-        </TableView>
-
-        <HBox spacing="8.0">
+        <!-- Modulo nuova prenotazione -->
+        <VBox spacing="10.0">
+            <padding>
+                <Insets top="0.0" right="0.0" bottom="0.0" left="0.0" />
+            </padding>
             <children>
-                <Button id="cancella-singola"
-                        text="Cancella selezionata"
-                        onAction="#cancellaSingola" />
+                <Label text="Nuova prenotazione" styleClass="section-title" />
 
-                <Button fx:id="future" id="cancella-future"
-                        text="Cancella future della serie"
-                        disable="true"
-                        onAction="#cancellaFuture" />
+                <GridPane hgap="10.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="140.0" />
+                        <ColumnConstraints minWidth="100.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="140.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Aula"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="0" />
+
+                        <ComboBox fx:id="aula" id="prenotazione-aula"
+                                  promptText="Seleziona un'aula"
+                                  maxWidth="Infinity"
+                                  GridPane.rowIndex="0"
+                                  GridPane.columnIndex="1" />
+
+                        <Label text="Docente"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="2" />
+
+                        <ComboBox fx:id="docente" id="prenotazione-docente"
+                                  promptText="Seleziona un docente"
+                                  maxWidth="Infinity"
+                                  GridPane.rowIndex="0"
+                                  GridPane.columnIndex="3" />
+
+                        <Label text="Tipo attività"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="0" />
+
+                        <TextField fx:id="tipo" id="prenotazione-tipo"
+                                   promptText="es. Lezione, Esame"
+                                   GridPane.rowIndex="1"
+                                   GridPane.columnIndex="1" />
+
+                        <Label text="Denominazione"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="2" />
+
+                        <TextField fx:id="titolo" id="prenotazione-titolo"
+                                   promptText="Nome dell'attività"
+                                   GridPane.rowIndex="1"
+                                   GridPane.columnIndex="3" />
+
+                        <Label text="Data"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="0" />
+
+                        <DatePicker fx:id="data" id="data-prenotazione"
+                                    editable="false"
+                                    maxWidth="Infinity"
+                                    GridPane.rowIndex="2"
+                                    GridPane.columnIndex="1" />
+
+                        <Label text="Ora inizio"
+                               GridPane.rowIndex="3"
+                               GridPane.columnIndex="0" />
+
+                        <TextField fx:id="oraInizio" id="ora-inizio"
+                                   text="09:00"
+                                   promptText="HH:mm"
+                                   GridPane.rowIndex="3"
+                                   GridPane.columnIndex="1" />
+
+                        <Label text="Ora fine"
+                               GridPane.rowIndex="3"
+                               GridPane.columnIndex="2" />
+
+                        <TextField fx:id="oraFine" id="ora-fine"
+                                   text="10:00"
+                                   promptText="HH:mm"
+                                   GridPane.rowIndex="3"
+                                   GridPane.columnIndex="3" />
+
+                        <CheckBox fx:id="settimanale" id="settimanale"
+                                  text="Ripeti ogni settimana"
+                                  onAction="#cambiaRicorrenza"
+                                  GridPane.rowIndex="4"
+                                  GridPane.columnIndex="0"
+                                  GridPane.columnSpan="2">
+                            <tooltip><Tooltip text="Crea una prenotazione per ogni settimana fino alla data di termine" /></tooltip>
+                        </CheckBox>
+
+                        <Label text="Termine incluso"
+                               GridPane.rowIndex="4"
+                               GridPane.columnIndex="2" />
+
+                        <DatePicker fx:id="termine" id="termine-serie"
+                                    editable="false" disable="true"
+                                    maxWidth="Infinity"
+                                    GridPane.rowIndex="4"
+                                    GridPane.columnIndex="3" />
+                    </children>
+                </GridPane>
+
+                <HBox spacing="8.0">
+                    <children>
+                        <Button id="salva-prenotazione"
+                                text="Prenota"
+                                styleClass="primary"
+                                onAction="#salva" />
+
+                        <Button id="annulla-prenotazione"
+                                text="Annulla dati"
+                                onAction="#pulisci" />
+
+                        <Button id="cerca-disponibilita"
+                                text="Cerca disponibilità aule"
+                                onAction="#disponibilita" />
+                    </children>
+                </HBox>
             </children>
-        </HBox>
+        </VBox>
 
-        <Label text="Nuova prenotazione" />
-
-        <GridPane hgap="10.0" vgap="8.0">
-            <children>
-                <Label text="Aula"
-                       GridPane.rowIndex="0"
-                       GridPane.columnIndex="0" />
-
-                <ComboBox fx:id="aula" id="prenotazione-aula"
-                          prefWidth="260.0"
-                          GridPane.rowIndex="0"
-                          GridPane.columnIndex="1" />
-
-                <Label text="Docente"
-                       GridPane.rowIndex="0"
-                       GridPane.columnIndex="2" />
-
-                <ComboBox fx:id="docente" id="prenotazione-docente"
-                          prefWidth="320.0"
-                          GridPane.rowIndex="0"
-                          GridPane.columnIndex="3" />
-
-                <Label text="Tipo attività"
-                       GridPane.rowIndex="1"
-                       GridPane.columnIndex="0" />
-
-                <TextField fx:id="tipo" id="prenotazione-tipo"
-                           GridPane.rowIndex="1"
-                           GridPane.columnIndex="1" />
-
-                <Label text="Denominazione"
-                       GridPane.rowIndex="1"
-                       GridPane.columnIndex="2" />
-
-                <TextField fx:id="titolo" id="prenotazione-titolo"
-                           GridPane.rowIndex="1"
-                           GridPane.columnIndex="3" />
-
-                <Label text="Data"
-                       GridPane.rowIndex="2"
-                       GridPane.columnIndex="0" />
-
-                <DatePicker fx:id="data" id="data-prenotazione"
-                            editable="false"
-                            GridPane.rowIndex="2"
-                            GridPane.columnIndex="1" />
-
-                <Label text="Ora inizio HH:mm"
-                       GridPane.rowIndex="3"
-                       GridPane.columnIndex="0" />
-
-                <TextField fx:id="oraInizio" id="ora-inizio"
-                           text="09:00"
-                           GridPane.rowIndex="3"
-                           GridPane.columnIndex="1" />
-
-                <Label text="Ora fine HH:mm"
-                       GridPane.rowIndex="3"
-                       GridPane.columnIndex="2" />
-
-                <TextField fx:id="oraFine" id="ora-fine"
-                           text="10:00"
-                           GridPane.rowIndex="3"
-                           GridPane.columnIndex="3" />
-
-                <CheckBox fx:id="settimanale" id="settimanale"
-                          text="Ripeti ogni settimana"
-                          onAction="#cambiaRicorrenza"
-                          GridPane.rowIndex="4"
-                          GridPane.columnIndex="0" />
-
-                <Label text="Termine incluso"
-                       GridPane.rowIndex="4"
-                       GridPane.columnIndex="1" />
-
-                <DatePicker fx:id="termine" id="termine-serie"
-                            editable="false" disable="true"
-                            GridPane.rowIndex="4"
-                            GridPane.columnIndex="2" />
-            </children>
-        </GridPane>
-
-        <HBox spacing="8.0">
-            <children>
-                <Button id="salva-prenotazione"
-                        text="Prenota"
-                        onAction="#salva" />
-
-                <Button id="annulla-prenotazione"
-                        text="Annulla dati"
-                        onAction="#pulisci" />
-
-                <Button id="cerca-disponibilita"
-                        text="Cerca disponibilità aule"
-                        onAction="#disponibilita" />
-            </children>
-        </HBox>
     </children>
 </VBox>

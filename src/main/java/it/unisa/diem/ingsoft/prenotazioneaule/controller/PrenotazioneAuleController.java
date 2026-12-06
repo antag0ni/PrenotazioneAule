@@ -1,22 +1,29 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
  */
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.Tab;
 
 /**
  * FXML Controller class
  *
- * @author andre
+ * @author Gionatan
  */
 public class PrenotazioneAuleController implements Initializable {
 
+    @FXML
+    private MenuItem salvaArchivio;
+    @FXML
+    private MenuItem esci;
     @FXML
     private Tab schedaAule;
     @FXML
@@ -31,5 +38,14 @@ public class PrenotazioneAuleController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    @FXML
+    private void onSalva(ActionEvent event) {
+    }
+
+    @FXML
+    private void onEsci(ActionEvent event) {
+    }
+
     
 }

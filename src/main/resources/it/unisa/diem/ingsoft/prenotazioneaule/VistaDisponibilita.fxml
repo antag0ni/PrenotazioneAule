@@ -5,11 +5,14 @@
 <?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.*?>
 
-<!-- Layout per una finestra secondaria.
+<!-- Layout per una finestra secondaria (modale).
      VistaPrenotazioniController.disponibilita deve caricare questo file,
-     aprire lo Stage e collegare i comandi alla ricerca nel modello. -->
+     aprire lo Stage con initModality(Modality.APPLICATION_MODAL) e
+     collegare i comandi alla ricerca nel modello.
+     Il foglio di stile e' dichiarato qui perche' la finestra ha una Scene propria. -->
 
 <VBox spacing="10.0" prefWidth="1000.0" prefHeight="660.0"
+      stylesheets="@style.css"
       xmlns="http://javafx.com/javafx/8.0.441"
       xmlns:fx="http://javafx.com/fxml/1">
 
@@ -18,34 +21,40 @@
     </padding>
 
     <children>
-        <Label text="Ricerca aule disponibili"
-               style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        <Label text="Ricerca aule disponibili" styleClass="section-title" />
 
-        <Label text="Indica data e fascia oraria per verificare le aule libere." />
+        <Label text="Indica data e fascia oraria per verificare le aule libere." styleClass="hint" />
 
         <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="140.0" />
+                <ColumnConstraints minWidth="80.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="140.0" />
+            </columnConstraints>
             <children>
                 <Label text="Data"
                        GridPane.rowIndex="0"
                        GridPane.columnIndex="0" />
 
                 <DatePicker fx:id="data" editable="false"
+                            maxWidth="Infinity"
                             GridPane.rowIndex="0"
                             GridPane.columnIndex="1" />
 
-                <Label text="Ora inizio HH:mm"
+                <Label text="Ora inizio"
                        GridPane.rowIndex="1"
                        GridPane.columnIndex="0" />
 
-                <TextField fx:id="oraInizio" text="09:00"
+                <TextField fx:id="oraInizio" text="09:00" promptText="HH:mm"
                            GridPane.rowIndex="1"
                            GridPane.columnIndex="1" />
 
-                <Label text="Ora fine HH:mm"
+                <Label text="Ora fine"
                        GridPane.rowIndex="1"
                        GridPane.columnIndex="2" />
 
-                <TextField fx:id="oraFine" text="10:00"
+                <TextField fx:id="oraFine" text="10:00" promptText="HH:mm"
                            GridPane.rowIndex="1"
                            GridPane.columnIndex="3" />
 
@@ -53,7 +62,7 @@
                        GridPane.rowIndex="2"
                        GridPane.columnIndex="0" />
 
-                <TextField fx:id="capienzaMinima" text="0"
+                <TextField fx:id="capienzaMinima" text="0" promptText="Numero di posti"
                            GridPane.rowIndex="2"
                            GridPane.columnIndex="1" />
             </children>
@@ -64,6 +73,7 @@
                 <!-- Da abilitare dopo il collegamento al controller. -->
                 <Button fx:id="cercaDisponibili"
                         text="Cerca aule disponibili"
+                        styleClass="primary"
                         disable="true" />
 
                 <Button fx:id="pulisciCriteri"
@@ -72,9 +82,12 @@
             </children>
         </HBox>
 
-        <Label fx:id="conteggio" text="Aule disponibili" />
+        <Separator />
+
+        <Label fx:id="conteggio" text="Aule disponibili" styleClass="section-title" />
 
         <TableView fx:id="tabella" VBox.vgrow="ALWAYS">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
             <columns>
                 <TableColumn text="Codice"
                              prefWidth="120.0" sortable="false">

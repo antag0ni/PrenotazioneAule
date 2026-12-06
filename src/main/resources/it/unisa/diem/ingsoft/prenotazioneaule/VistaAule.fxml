@@ -10,38 +10,54 @@
       fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.VistaAuleController">
     <padding><Insets top="12.0" right="12.0" bottom="12.0" left="12.0" /></padding>
     <children>
-        <Label text="Ricerca aule" />
-        <HBox spacing="8.0">
+        <Label text="Ricerca aule" styleClass="section-title" />
+        <HBox spacing="8.0" alignment="CENTER_LEFT">
             <children>
-                <Label text="Nome" /><TextField fx:id="cercaNome" prefColumnCount="10" />
-                <Label text="Codice" /><TextField fx:id="cercaCodice" prefColumnCount="7" />
-                <Label text="Posti minimi" /><TextField fx:id="minimo" text="0" prefColumnCount="4" />
-                <Button text="Cerca" onAction="#cerca" />
+                <Label text="Nome" />
+                <TextField fx:id="cercaNome" promptText="Parte del nome" prefColumnCount="12" onAction="#cerca" />
+                <Label text="Codice" />
+                <TextField fx:id="cercaCodice" promptText="Codice" prefColumnCount="8" onAction="#cerca" />
+                <Label text="Posti minimi" />
+                <TextField fx:id="minimo" text="0" prefColumnCount="4" onAction="#cerca" />
+                <Button text="Cerca" onAction="#cerca" styleClass="primary">
+                    <tooltip><Tooltip text="Cerca le aule che rispettano i criteri (Invio nei campi)" /></tooltip>
+                </Button>
                 <Button text="Mostra tutte" onAction="#mostraTutte" />
             </children>
         </HBox>
+
         <TableView fx:id="tabella" id="tabella-aule" VBox.vgrow="ALWAYS">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
             <columns>
-<TableColumn text="Codice" prefWidth="100.0" sortable="false">
-    <cellValueFactory><PropertyValueFactory property="codice" /></cellValueFactory>
-</TableColumn>
-<TableColumn text="Nome" prefWidth="230.0" sortable="false">
-    <cellValueFactory><PropertyValueFactory property="nome" /></cellValueFactory>
-</TableColumn>
-<TableColumn text="Edificio" prefWidth="170.0" sortable="false">
-    <cellValueFactory><PropertyValueFactory property="edificio" /></cellValueFactory>
-</TableColumn>
-<TableColumn text="Piano" prefWidth="80.0" sortable="false">
-    <cellValueFactory><PropertyValueFactory property="piano" /></cellValueFactory>
-</TableColumn>
-<TableColumn text="Capienza" prefWidth="90.0" sortable="false">
-    <cellValueFactory><PropertyValueFactory property="capienza" /></cellValueFactory>
-</TableColumn>
+                <TableColumn text="Codice" prefWidth="100.0" sortable="false">
+                    <cellValueFactory><PropertyValueFactory property="codice" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Nome" prefWidth="230.0" sortable="false">
+                    <cellValueFactory><PropertyValueFactory property="nome" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Edificio" prefWidth="170.0" sortable="false">
+                    <cellValueFactory><PropertyValueFactory property="edificio" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Piano" prefWidth="80.0" sortable="false">
+                    <cellValueFactory><PropertyValueFactory property="piano" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Capienza" prefWidth="90.0" sortable="false">
+                    <cellValueFactory><PropertyValueFactory property="capienza" /></cellValueFactory>
+                </TableColumn>
             </columns>
             <placeholder><Label text="Nessuna aula trovata." /></placeholder>
         </TableView>
-        <Label text="Dati aula: seleziona una riga per modificarla" />
+
+        <Separator />
+        <Label text="Dati aula" styleClass="section-title" />
+        <Label text="Seleziona una riga per modificarla, oppure compila i campi per aggiungere una nuova aula." styleClass="hint" />
         <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="70.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                <ColumnConstraints minWidth="70.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+            </columnConstraints>
             <children>
                 <Label text="Codice" GridPane.rowIndex="0" GridPane.columnIndex="0" />
                 <TextField fx:id="codice" id="aula-codice" GridPane.rowIndex="0" GridPane.columnIndex="1" />
@@ -52,14 +68,16 @@
                 <Label text="Piano" GridPane.rowIndex="1" GridPane.columnIndex="2" />
                 <TextField fx:id="piano" id="aula-piano" GridPane.rowIndex="1" GridPane.columnIndex="3" />
                 <Label text="Capienza" GridPane.rowIndex="2" GridPane.columnIndex="0" />
-                <TextField fx:id="capienza" id="aula-capienza" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                <TextField fx:id="capienza" id="aula-capienza" promptText="Numero di posti" GridPane.rowIndex="2" GridPane.columnIndex="1" />
             </children>
         </GridPane>
         <HBox spacing="8.0">
             <children>
-                <Button id="nuova-aula" text="Nuova / annulla" onAction="#nuova" />
-                <Button id="salva-aula" text="Aggiungi" onAction="#salva" />
-                <Button id="elimina-aula" text="Elimina selezionata" onAction="#elimina" />
+                <Button id="nuova-aula" text="Nuova / annulla" onAction="#nuova">
+                    <tooltip><Tooltip text="Svuota il modulo e deseleziona la riga" /></tooltip>
+                </Button>
+                <Button id="salva-aula" text="Aggiungi" onAction="#salva" styleClass="primary" />
+                <Button id="elimina-aula" text="Elimina selezionata" onAction="#elimina" styleClass="danger" />
             </children>
         </HBox>
     </children>
