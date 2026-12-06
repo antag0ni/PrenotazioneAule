@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<!-- Layout per una finestra secondaria.
+     VistaPrenotazioniController.disponibilita deve caricare questo file,
+     aprire lo Stage e collegare i comandi alla ricerca nel modello. -->
+
+<VBox spacing="10.0" prefWidth="1000.0" prefHeight="660.0"
+      xmlns="http://javafx.com/javafx/8.0.441"
+      xmlns:fx="http://javafx.com/fxml/1">
+
+    <padding>
+        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0" />
+    </padding>
+
+    <children>
+        <Label text="Ricerca aule disponibili"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+        <Label text="Indica data e fascia oraria per verificare le aule libere." />
+
+        <GridPane hgap="10.0" vgap="8.0">
+            <children>
+                <Label text="Data"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0" />
+
+                <DatePicker fx:id="data" editable="false"
+                            GridPane.rowIndex="0"
+                            GridPane.columnIndex="1" />
+
+                <Label text="Ora inizio HH:mm"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0" />
+
+                <TextField fx:id="oraInizio" text="09:00"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1" />
+
+                <Label text="Ora fine HH:mm"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="2" />
+
+                <TextField fx:id="oraFine" text="10:00"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="3" />
+
+                <Label text="Capienza minima"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0" />
+
+                <TextField fx:id="capienzaMinima" text="0"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1" />
+            </children>
+        </GridPane>
+
+        <HBox spacing="8.0">
+            <children>
+                <!-- Da abilitare dopo il collegamento al controller. -->
+                <Button fx:id="cercaDisponibili"
+                        text="Cerca aule disponibili"
+                        disable="true" />
+
+                <Button fx:id="pulisciCriteri"
+                        text="Annulla / pulisci"
+                        disable="true" />
+            </children>
+        </HBox>
+
+        <Label fx:id="conteggio" text="Aule disponibili" />
+
+        <TableView fx:id="tabella" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn text="Codice"
+                             prefWidth="120.0" sortable="false">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="codice" />
+                    </cellValueFactory>
+                </TableColumn>
+
+                <TableColumn text="Nome"
+                             prefWidth="250.0" sortable="false">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="nome" />
+                    </cellValueFactory>
+                </TableColumn>
+
+                <TableColumn text="Edificio"
+                             prefWidth="200.0" sortable="false">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="edificio" />
+                    </cellValueFactory>
+                </TableColumn>
+
+                <TableColumn text="Piano"
+                             prefWidth="90.0" sortable="false">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="piano" />
+                    </cellValueFactory>
+                </TableColumn>
+
+                <TableColumn text="Capienza"
+                             prefWidth="120.0" sortable="false">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="capienza" />
+                    </cellValueFactory>
+                </TableColumn>
+            </columns>
+
+            <placeholder>
+                <Label text="Imposta i criteri ed esegui una ricerca." />
+            </placeholder>
+        </TableView>
+
+        <HBox alignment="CENTER_RIGHT">
+            <children>
+                <Button fx:id="chiudi"
+                        text="Chiudi"
+                        disable="true" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

@@ -58,7 +58,7 @@
         <HBox spacing="8.0">
             <children>
                 <Button id="nuova-aula" text="Nuova / annulla" onAction="#nuova" />
-                <Button id="salva-aula" text="Salva" onAction="#salva" />
+                <Button id="salva-aula" text="Aggiungi" onAction="#salva" />
                 <Button id="elimina-aula" text="Elimina selezionata" onAction="#elimina" />
             </children>
         </HBox>

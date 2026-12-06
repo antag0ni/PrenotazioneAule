@@ -31,9 +31,7 @@ public class VistaPrenotazioniController implements Initializable {
     @FXML
     private TableView<?> tabella;
     @FXML
-    private TableColumn<?, ?> inizioClm;
-    @FXML
-    private TableColumn<?, ?> fineClm;
+    private TableColumn<?, ?> dataClm;
     @FXML
     private TableColumn<?, ?> aulaClm;
     @FXML
@@ -49,11 +47,9 @@ public class VistaPrenotazioniController implements Initializable {
     @FXML
     private TextField titolo;
     @FXML
-    private DatePicker dataInizio;
+    private DatePicker data;
     @FXML
     private TextField oraInizio;
-    @FXML
-    private DatePicker dataFine;
     @FXML
     private TextField oraFine;
     @FXML
@@ -67,7 +63,7 @@ public class VistaPrenotazioniController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-    }    
+    }
 
     @FXML
     private void aggiornaElenco(ActionEvent event) {
@@ -100,5 +96,4 @@ public class VistaPrenotazioniController implements Initializable {
     @FXML
     private void disponibilita(ActionEvent event) {
     }
-    
 }

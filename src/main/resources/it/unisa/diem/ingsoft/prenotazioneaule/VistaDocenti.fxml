@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="680.0" prefWidth="1100.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.VistaDocentiController">
+<VBox prefHeight="680.0" prefWidth="1100.0" spacing="10.0" xmlns="http://javafx.com/javafx/8.0.441" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.VistaDocentiController">
     <padding><Insets bottom="12.0" left="12.0" right="12.0" top="12.0" /></padding>
     <children>
         <Label text="Ricerca docenti" />
@@ -63,7 +63,7 @@
         <HBox spacing="8.0">
             <children>
                 <Button id="nuovo-docente" onAction="#nuovo" text="Nuovo / annulla" />
-                <Button id="salva-docente" onAction="#salva" text="Salva" />
+                <Button id="salva-docente" onAction="#salva" text="Aggiungi" />
                 <Button id="elimina-docente" onAction="#elimina" text="Elimina selezionato" />
             </children>
         </HBox>

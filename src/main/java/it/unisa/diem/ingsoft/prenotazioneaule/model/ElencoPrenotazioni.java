@@ -65,24 +65,20 @@ public class ElencoPrenotazioni implements Serializable {
      * passato. Tutti i suoi attributi vengono sostituiti con i nuovi valori.
      *
      * @param[in] prenotazione Prenotazione esistente da modificare.
-     * @param[in] nuovaDataInizio Nuova data di inizio della prenotazione.
-     * @param[in] nuovaDataFine Nuova data di fine della prenotazione.
+     * @param[in] nuovaData Nuova data di svolgimento della prenotazione.
      * @param[in] nuovaOraInizio Nuovo orario di inizio.
      * @param[in] nuovaOraFine Nuovo orario di fine.
-     * @param[in] nuovaRicorrente true se la prenotazione è ricorrente, false
-     * altrimenti.
      * @param[in] nuovaAula Nuova aula associata alla prenotazione.
      * @param[in] nuovoDocente Nuovo docente associato alla prenotazione.
      * @param[in] nuovoTipoAttivita Nuovo tipo di attività svolta.
      * @throws ElementoNonTrovatoException Se la prenotazione indicata non
      * esiste.
-     * @throws IllegalArgumentException Se i nuovi valori non sono validi (ad
-     * esempio dataFine precedente a dataInizio, oraFine precedente a oraInizio,
-     * oppure valori null o tipo di attività vuoto).
+     * @throws IllegalArgumentException Se mancano dati obbligatori,
+     * l'ora finale non segue quella iniziale o il tipo di attività è vuoto.
      * @throws SovrapposizioneException Se esiste gia' una prenotazione nella fascia oraria.
      */
     public void modificaPrenotazione(Prenotazione prenotazione,
-            LocalDate nuovaDataInizio, LocalDate nuovaDataFine,
+            LocalDate nuovaData,
             LocalTime nuovaOraInizio, LocalTime nuovaOraFine, Aula nuovaAula, Docente nuovoDocente,
             String nuovoTipoAttivita)
             throws ElementoDuplicatoException, SovrapposizioneException {
