@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<TabPane prefWidth="1100.0" prefHeight="720.0" tabClosingPolicy="UNAVAILABLE"
+         xmlns="http://javafx.com/javafx/8.0.441" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.PrenotazioneAuleController">
+    <tabs>
+        <Tab fx:id="schedaAule" text="Aule" closable="false">
+            <content><fx:include fx:id="aule" source="VistaAule.fxml" /></content>
+        </Tab>
+        <Tab fx:id="schedaDocenti" text="Docenti" closable="false">
+            <content><fx:include fx:id="docenti" source="VistaDocenti.fxml" /></content>
+        </Tab>
+        <Tab fx:id="schedaPrenotazioni" text="Prenotazioni" closable="false">
+            <content><fx:include fx:id="prenotazioni" source="VistaPrenotazioni.fxml" /></content>
+        </Tab>
+    </tabs>
+</TabPane>
