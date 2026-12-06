@@ -42,3 +42,4 @@ nbproject/private/
 *.iml
 .vscode/
 .DS_Store
+/src/main/java/MainTest.java
