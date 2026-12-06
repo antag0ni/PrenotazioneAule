@@ -1,0 +1,84 @@
+/* Stile condiviso per PrenotazioneAule (JavaFX 8, base Modena) */
+
+.root {
+    -fx-font-size: 16px;
+    -fx-accent: #2563eb;
+    -fx-focus-color: #2563eb;
+    -fx-faint-focus-color: #2563eb22;
+}
+
+/* Titoli di sezione (Ricerca aule, Dati aula, Nuova prenotazione...) */
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+
+/* Testi di aiuto / descrizioni secondarie */
+.hint {
+    -fx-text-fill: #6b7280;
+}
+
+/* Tabelle */
+.table-view {
+    -fx-border-color: #d0d5dd;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #6b7280;
+    -fx-font-style: italic;
+}
+
+/* Pulsanti */
+.button {
+    -fx-cursor: hand;
+    -fx-padding: 6 14 6 14;
+}
+
+.button:disabled {
+    -fx-cursor: default;
+}
+
+.button.primary {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button.primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.button.primary:pressed {
+    -fx-background-color: #1e40af;
+}
+
+.button.danger {
+    -fx-text-fill: #b42318;
+}
+
+.button.danger:hover {
+    -fx-background-color: #fee4e2;
+}
+
+/* Campi non validi (da attivare dal controller con getStyleClass().add("error")) */
+.text-field.error,
+.combo-box.error,
+.date-picker.error {
+    -fx-border-color: #d92d20;
+    -fx-border-radius: 3;
+}
+
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Barra dei menu */
+.menu-bar {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: transparent transparent #d0d5dd transparent;
+}

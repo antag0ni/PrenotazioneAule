@@ -1,6 +1,7 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
  */
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
@@ -15,7 +16,7 @@ import javafx.scene.control.TextField;
 /**
  * FXML Controller class
  *
- * @author andre
+ * @author Gionatan
  */
 public class VistaAuleController implements Initializable {
 
@@ -54,9 +55,6 @@ public class VistaAuleController implements Initializable {
     private void mostraTutte(ActionEvent event) {
     }
 
-    @FXML
-    private void nuova(ActionEvent event) {
-    }
 
     @FXML
     private void salva(ActionEvent event) {
@@ -64,6 +62,10 @@ public class VistaAuleController implements Initializable {
 
     @FXML
     private void elimina(ActionEvent event) {
+    }
+
+    @FXML
+    private void annulla(ActionEvent event) {
     }
     
 }

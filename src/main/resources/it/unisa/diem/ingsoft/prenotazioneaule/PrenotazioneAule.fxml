@@ -1,21 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.control.cell.PropertyValueFactory?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.input.KeyCodeCombination?>
+<?import javafx.scene.layout.BorderPane?>
 
-<TabPane prefWidth="1100.0" prefHeight="720.0" tabClosingPolicy="UNAVAILABLE"
-         xmlns="http://javafx.com/javafx/8.0.441" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.PrenotazioneAuleController">
-    <tabs>
-        <Tab fx:id="schedaAule" text="Aule" closable="false">
-            <content><fx:include fx:id="aule" source="VistaAule.fxml" /></content>
-        </Tab>
-        <Tab fx:id="schedaDocenti" text="Docenti" closable="false">
-            <content><fx:include fx:id="docenti" source="VistaDocenti.fxml" /></content>
-        </Tab>
-        <Tab fx:id="schedaPrenotazioni" text="Prenotazioni" closable="false">
-            <content><fx:include fx:id="prenotazioni" source="VistaPrenotazioni.fxml" /></content>
-        </Tab>
-    </tabs>
-</TabPane>
+<BorderPane prefHeight="800.0" prefWidth="1280.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.PrenotazioneAuleController">
+    <top>
+        <MenuBar useSystemMenuBar="false">
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem fx:id="salvaArchivio" onAction="#onSalva" text="Salva">
+                            <accelerator>
+                                <KeyCodeCombination alt="UP" code="S" control="UP" meta="UP" shift="UP" shortcut="DOWN" />
+                            </accelerator>
+                        </MenuItem>
+                        <SeparatorMenuItem />
+                        <MenuItem fx:id="esci" onAction="#onEsci" text="Esci" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="schedaAule" closable="false" text="Aule">
+                    <content><fx:include fx:id="aule" source="VistaAule.fxml" /></content>
+                </Tab>
+                <Tab fx:id="schedaDocenti" closable="false" text="Docenti">
+                    <content><fx:include fx:id="docenti" source="VistaDocenti.fxml" /></content>
+                </Tab>
+                <Tab fx:id="schedaPrenotazioni" closable="false" text="Prenotazioni">
+                    <content><fx:include fx:id="prenotazioni" source="VistaPrenotazioni.fxml" /></content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
