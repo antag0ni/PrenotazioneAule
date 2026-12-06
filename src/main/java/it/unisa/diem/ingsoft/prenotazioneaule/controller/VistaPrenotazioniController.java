@@ -90,12 +90,13 @@ public class VistaPrenotazioniController implements Initializable {
     private void salva(ActionEvent event) {
     }
 
-    @FXML
-    private void pulisci(ActionEvent event) {
-    }
 
     @FXML
     private void disponibilita(ActionEvent event) {
+    }
+
+    @FXML
+    private void annulla(ActionEvent event) {
     }
     
 }

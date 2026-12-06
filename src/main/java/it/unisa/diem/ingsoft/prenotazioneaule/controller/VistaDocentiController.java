@@ -49,9 +49,6 @@ public class VistaDocentiController implements Initializable {
     private void mostraTutti(ActionEvent event) {
     }
 
-    @FXML
-    private void nuovo(ActionEvent event) {
-    }
 
     @FXML
     private void salva(ActionEvent event) {
@@ -59,6 +56,10 @@ public class VistaDocentiController implements Initializable {
 
     @FXML
     private void elimina(ActionEvent event) {
+    }
+
+    @FXML
+    private void annulla(ActionEvent event) {
     }
     
 }

@@ -1,23 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.control.cell.PropertyValueFactory?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="680.0" prefWidth="1100.0" spacing="10.0"
-      xmlns="http://javafx.com/javafx/8.0.441" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.VistaDocentiController">
+<VBox prefHeight="680.0" prefWidth="1100.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.VistaDocentiController">
     <padding><Insets bottom="12.0" left="12.0" right="12.0" top="12.0" /></padding>
     <children>
-        <Label text="Ricerca docenti" styleClass="section-title" />
-        <HBox spacing="8.0" alignment="CENTER_LEFT">
+        <Label styleClass="section-title" text="Ricerca docenti" />
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
             <children>
                 <Label text="Cognome" />
-                <TextField fx:id="cercaCognome" promptText="Cognome" prefColumnCount="14" onAction="#cerca" />
+                <TextField fx:id="cercaCognome" onAction="#cerca" prefColumnCount="14" promptText="Cognome" />
                 <Label text="E-mail" />
-                <TextField fx:id="identificativo" promptText="nome.cognome@unisa.it" prefColumnCount="22" onAction="#cerca" />
-                <Button onAction="#cerca" text="Cerca" styleClass="primary">
+                <TextField fx:id="identificativo" onAction="#cerca" prefColumnCount="22" promptText="nome.cognome@unisa.it" />
+                <Button onAction="#cerca" styleClass="primary" text="Cerca">
                     <tooltip><Tooltip text="Cerca i docenti che rispettano i criteri (Invio nei campi)" /></tooltip>
                 </Button>
                 <Button onAction="#mostraTutti" text="Mostra tutti" />
@@ -41,8 +49,8 @@
         </TableView>
 
         <Separator />
-        <Label text="Dati docente" styleClass="section-title" />
-        <Label text="Seleziona una riga per modificarla, oppure compila i campi per aggiungere un nuovo docente." styleClass="hint" />
+        <Label styleClass="section-title" text="Dati docente" />
+        <Label styleClass="hint" text="Seleziona una riga per modificarla, oppure compila i campi per aggiungere un nuovo docente." />
         <GridPane hgap="10.0" vgap="8.0">
             <columnConstraints>
                 <ColumnConstraints minWidth="70.0" />
@@ -65,11 +73,13 @@
         </GridPane>
         <HBox spacing="8.0">
             <children>
-                <Button id="nuovo-docente" onAction="#nuovo" text="Nuovo / annulla">
-                    <tooltip><Tooltip text="Svuota il modulo e deseleziona la riga" /></tooltip>
+                <Button id="salva-docente" onAction="#salva" styleClass="primary" text="Aggiungi" />
+                <Button id="nuovo-docente" onAction="#annulla" text="Annulla">
+                    <tooltip>
+                  <Tooltip text="Svuota il modulo e deseleziona la riga" />
+               </tooltip>
                 </Button>
-                <Button id="salva-docente" onAction="#salva" text="Aggiungi" styleClass="primary" />
-                <Button id="elimina-docente" onAction="#elimina" text="Elimina selezionato" styleClass="danger" />
+                <Button id="elimina-docente" onAction="#elimina" styleClass="danger" text="Elimina selezionato" />
             </children>
         </HBox>
     </children>
