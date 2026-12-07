@@ -3,6 +3,7 @@ package it.unisa.diem.ingsoft.prenotazioneaule.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -232,7 +233,26 @@ public class Prenotazione implements Serializable {
         // TO-DO
         return false;
     }
-
+    
+    @Override
+    public boolean equals(Object obj){
+        if(this == obj) return true;
+        
+        if(obj == null || getClass() != obj.getClass()) return false;
+        
+        Prenotazione p = (Prenotazione) obj;
+        
+        return ricorrente == p.ricorrente &&
+               Objects.equals(serieID, p.serieID) &&
+               Objects.equals(data, p.data) &&
+               Objects.equals(oraInizio, p.oraInizio) &&
+               Objects.equals(oraFine, p.oraFine) &&
+               Objects.equals(aula, p.aula) &&
+               Objects.equals(docente, p.docente) &&
+               Objects.equals(tipoAttivita, p.tipoAttivita) &&
+               Objects.equals(denominazioneAttivita, p.denominazioneAttivita);
+    }
+    
     /** @return Una descrizione della prenotazione. */
     @Override
     public String toString() {
