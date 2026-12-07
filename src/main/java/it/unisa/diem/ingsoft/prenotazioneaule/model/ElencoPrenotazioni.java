@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @brief Classe che rappresenta un elenco di prenotazioni.
@@ -27,11 +28,11 @@ public class ElencoPrenotazioni implements Serializable {
     }
 
     /**
-     * @brief Restituisce una copia dell'elenco delle prenotazioni.
+     * @brief Restituisce un riferimento dell'elenco delle prenotazioni.
      * @return Copia dell'elenco delle prenotazioni.
      */
     public ArrayList<Prenotazione> getElencoPrenotazioni() {
-        return new ArrayList<>(elencoPrenotazioni);
+        return elencoPrenotazioni;
     }
 
     /**
@@ -42,8 +43,39 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public void inserisciPrenotazione(Prenotazione prenotazione) throws 
             ElementoDuplicatoException, SovrapposizioneException {
-        //TODO
         
+        // #CONTROLLO IAExc
+        if(prenotazione == null) 
+            throw new IllegalArgumentException(
+                "La prenotazione non può essere null!"
+            );
+        
+        // #CONTROLLO DUPLICATO
+        if(elencoPrenotazioni.contains(prenotazione))
+            throw new ElementoDuplicatoException(
+                "Prenotazione già esistente!"
+            );
+        
+        // #CONTROLLO SOVRAPPOSIZIONE
+        if(esisteSovrapposizione(prenotazione))
+            throw new SovrapposizioneException(
+                "Esiste già una prenotazione in questo intervallo orario!"
+            );
+        
+        // CONTROLLI PASSATI, SI PROSEGUE ALL'AGGIUNTA
+        elencoPrenotazioni.add(prenotazione);
+        //JUNIT DA IMPLEMENTARE!!
+    }
+    
+    /**
+     * @brief Verifica la sovrapposizione oraria di una prenotazione rispetto a una prenotazione presente in elenco
+     * @param[in] prenotazione Prenotazione da verificare
+     * @return true se c'è una sovrapposizione, false altrimenti
+     */
+    private boolean esisteSovrapposizione(Prenotazione prenotazione){
+        
+        return elencoPrenotazioni.stream().anyMatch(p -> p.getData().equals(prenotazione.getData()) && prenotazione.getOraInizio().isBefore(p.getOraFine()) && prenotazione.getOraFine().isAfter(p.getOraInizio()));
+        //JUNIT DA IMPLEMENTARE!
     }
     
     /**
