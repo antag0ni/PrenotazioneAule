@@ -7,6 +7,8 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.io.InputStream;
+import javafx.scene.image.Image;
 
 /**
  * JavaFX App
@@ -17,10 +19,21 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        scene = new Scene(loadFXML("PrenotazioneAule"), 1280, 800);
+        
+        stage.setTitle("PrenotazioneAule");
+        
+        // Carica e imposta l'icona dell'applicazione sullo Stage
+        InputStream iconStream = App.class.getResourceAsStream("images/icon.png");
+        if (iconStream != null) {
+            stage.getIcons().add(new Image(iconStream));
+        }
+        
         stage.setScene(scene);
         stage.show();
     }
+    
+    
 
     static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));

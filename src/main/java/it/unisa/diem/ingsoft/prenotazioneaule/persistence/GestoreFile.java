@@ -35,6 +35,7 @@ public class GestoreFile {
      */
     public static ElencoDocenti leggiDocenti(String nomefile){
         //todo
+        return null;
     }
     
     /**
@@ -43,6 +44,7 @@ public class GestoreFile {
      */
     public static ElencoAule leggiAule(String nomefile){
         //todo
+        return null;
     }
     
      /**
@@ -51,6 +53,7 @@ public class GestoreFile {
      */
     public static ElencoPrenotazioni leggiPrenotazioni(String nomefile){
         //todo
+        return null;
     }
     
     /**

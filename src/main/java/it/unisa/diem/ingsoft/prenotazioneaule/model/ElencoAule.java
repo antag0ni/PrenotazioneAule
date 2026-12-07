@@ -98,7 +98,7 @@ public class ElencoAule implements Serializable {
         if (trovata == null) {
             throw new ElementoNonTrovatoException("Nessuna aula trovata con codice: " + codice);
         }
-        aule.remove(normalizzaCodice(codice));
+        aule.remove(Aula.normalizzaCodice(codice));
         return trovata;
     }
     
@@ -109,10 +109,10 @@ public class ElencoAule implements Serializable {
      * @return L'istanza di Aula corrispondente, oppure null se non trovata.
      */
     public Aula cercaPerCodice(String codice) {
-        if (codice == null || normalizzaCodice(codice).isEmpty()) {
+        if (codice == null || Aula.normalizzaCodice(codice).isEmpty()) {
             return null;
         }
-        return aule.get(normalizzaCodice(codice));
+        return aule.get(Aula.normalizzaCodice(codice));
     }
     
     /**
@@ -153,16 +153,6 @@ public class ElencoAule implements Serializable {
      */
     public int getNumeroAule() {
         return aule.size();
-    }
-    
-    /**
-     * @brief Normalizza il codice dell'aula rimuovendo spazi superflui e convertendo in maiuscolo.
-     *
-     * @param[in] codice Codice da normalizzare.
-     * @return Codice normalizzato.
-     */
-    private String normalizzaCodice(String codice) {
-        return codice.trim().toUpperCase(Locale.ROOT);
     }
     
     /**
