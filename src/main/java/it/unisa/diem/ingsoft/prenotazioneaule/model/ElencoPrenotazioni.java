@@ -29,7 +29,7 @@ public class ElencoPrenotazioni implements Serializable {
 
     /**
      * @brief Restituisce un riferimento dell'elenco delle prenotazioni.
-     * @return Copia dell'elenco delle prenotazioni.
+     * @return Riferimento elenco prenotazioni.
      */
     public ArrayList<Prenotazione> getElencoPrenotazioni() {
         return elencoPrenotazioni;
@@ -74,7 +74,7 @@ public class ElencoPrenotazioni implements Serializable {
      */
     private boolean esisteSovrapposizione(Prenotazione prenotazione){
         
-        return elencoPrenotazioni.stream().anyMatch(p -> p.getData().equals(prenotazione.getData()) && prenotazione.getOraInizio().isBefore(p.getOraFine()) && prenotazione.getOraFine().isAfter(p.getOraInizio()));
+        return elencoPrenotazioni.stream().anyMatch(p -> p.getAula().equals(prenotazione.getAula()) && p.getData().equals(prenotazione.getData()) && prenotazione.getOraInizio().isBefore(p.getOraFine()) && prenotazione.getOraFine().isAfter(p.getOraInizio()));
         //JUNIT DA IMPLEMENTARE!
     }
     
