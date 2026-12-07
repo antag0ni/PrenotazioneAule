@@ -5,11 +5,17 @@
  */
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -17,6 +23,8 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -93,6 +101,27 @@ public class VistaPrenotazioniController implements Initializable {
 
     @FXML
     private void disponibilita(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/it/unisa/diem/ingsoft/prenotazioneaule/VistaDisponibilita.fxml"));
+            Parent root = loader.load();
+
+            Stage finestra = new Stage();
+            finestra.setTitle("Ricerca aule disponibili");
+            Stage owner = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            finestra.initOwner(owner);
+            finestra.getIcons().addAll(owner.getIcons());
+            finestra.initModality(Modality.APPLICATION_MODAL);
+            finestra.setScene(new Scene(root));
+            finestra.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();   
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Errore");
+            alert.setHeaderText("Impossibile aprire la ricerca disponibilità");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
     }
 
     @FXML
