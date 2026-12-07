@@ -26,7 +26,7 @@
                 <Label text="Codice" />
                 <TextField fx:id="cercaCodice" onAction="#cerca" prefColumnCount="8" promptText="Codice" />
                 <Label text="Posti minimi" />
-                <TextField fx:id="minimo" onAction="#cerca" prefColumnCount="4" text="0" />
+                <TextField fx:id="minimo" onAction="#cerca" prefColumnCount="4" promptText="0" />
                 <Button onAction="#cerca" styleClass="primary" text="Cerca">
                     <tooltip><Tooltip text="Cerca le aule che rispettano i criteri (Invio nei campi)" /></tooltip>
                 </Button>
