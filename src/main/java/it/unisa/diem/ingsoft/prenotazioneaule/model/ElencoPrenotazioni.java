@@ -71,6 +71,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @param[in] nuovaAula Nuova aula associata alla prenotazione.
      * @param[in] nuovoDocente Nuovo docente associato alla prenotazione.
      * @param[in] nuovoTipoAttivita Nuovo tipo di attività svolta.
+     * @param[in] descrizioneAttivita Nuova descrizione attivita
      * @throws ElementoNonTrovatoException Se la prenotazione indicata non
      * esiste.
      * @throws IllegalArgumentException Se mancano dati obbligatori,
@@ -80,7 +81,7 @@ public class ElencoPrenotazioni implements Serializable {
     public void modificaPrenotazione(Prenotazione prenotazione,
             LocalDate nuovaData,
             LocalTime nuovaOraInizio, LocalTime nuovaOraFine, Aula nuovaAula, Docente nuovoDocente,
-            String nuovoTipoAttivita)
+            String nuovoTipoAttivita, String descrizioneAttivita)
             throws ElementoDuplicatoException, SovrapposizioneException {
         // TO-DO
     }
