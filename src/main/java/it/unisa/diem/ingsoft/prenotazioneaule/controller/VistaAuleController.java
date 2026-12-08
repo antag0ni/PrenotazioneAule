@@ -5,11 +5,21 @@
  */
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
@@ -27,8 +37,6 @@ public class VistaAuleController implements Initializable {
     @FXML
     private TextField minimo;
     @FXML
-    private TableView<?> tabella;
-    @FXML
     private TextField codice;
     @FXML
     private TextField nome;
@@ -38,34 +46,146 @@ public class VistaAuleController implements Initializable {
     private TextField piano;
     @FXML
     private TextField capienza;
-
+    @FXML
+    private Button cercaBtn;
+    @FXML
+    private Button mostraTutteBtn;
+    @FXML
+    private Button aggiungiBtn;
+    @FXML
+    private Button annullaBtn;
+    @FXML
+    private Button eliminaBtn;
+    @FXML
+    private TableView<Aula> tabella;
+    @FXML
+    private TableColumn<Aula, String> codiceClm;
+    @FXML
+    private TableColumn<Aula, String> nomeClm;
+    @FXML
+    private TableColumn<Aula, String> edificioClm;
+    @FXML
+    private TableColumn<Aula, Integer> pianoClm;
+    @FXML
+    private TableColumn<Aula, Integer> capienzaClm;
+    
+    // DA MODIFICARE CON GESTORE ELENCHI
+    private final ElencoAule elencoAule = new ElencoAule();
+    
+    private ObservableList<Aula> elencoAuleOsservabile = FXCollections.observableArrayList();
+    
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        tabella.setItems(elencoAuleOsservabile);
+        // DA MODIFICARE CON GESTORE ELENCHI
+        aggiornaTabella(elencoAule.getAule());
     }    
+    
+    private void aggiornaTabella(List<Aula> aule) {
+        elencoAuleOsservabile.setAll(aule);
+    }
+    
+    private void mostraErrore(String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+    
+    private void clearFields() {
+        codice.clear();
+        nome.clear();
+        capienza.clear();
+        edificio.clear();
+        piano.clear();
+        codice.requestFocus();
+    }
 
     @FXML
     private void cerca(ActionEvent event) {
+        String testoCapienza = minimo.getText().trim();
+        Integer capienzaMinima = null;
+
+        if (!testoCapienza.isEmpty()) {
+            try {
+                capienzaMinima = Integer.valueOf(testoCapienza);
+            } catch (NumberFormatException ex) {
+                mostraErrore("La capienza minima deve essere un numero intero.");
+                minimo.requestFocus();
+                return;
+            }
+
+            if (capienzaMinima <= 0) {
+                mostraErrore("La capienza minima deve essere maggiore di zero.");
+                minimo.requestFocus();
+                return;
+            }
+        }
+        aggiornaTabella(elencoAule.cerca(cercaCodice.getText(), cercaNome.getText(), capienzaMinima));
     }
 
     @FXML
     private void mostraTutte(ActionEvent event) {
+        cercaNome.clear();
+        cercaCodice.clear();
+        minimo.clear();
+        aggiornaTabella(elencoAule.getAule());
     }
 
-
     @FXML
-    private void salva(ActionEvent event) {
+    private void aggiungi(ActionEvent event) {
+        try {
+            int cap = Integer.parseInt(capienza.getText().trim());
+            int pi = Integer.parseInt(piano.getText().trim());
+            // DA MODIFICARE CON GESTORE ELENCHI
+            elencoAule.inserisciAula(new Aula(codice.getText(), nome.getText(), cap, edificio.getText(), pi));
+            aggiornaTabella(elencoAule.getAule());
+            clearFields();
+        } catch (NumberFormatException ex) {
+            mostraErrore("Piano e capienza devono essere numeri interi.");
+        } catch (ElementoDuplicatoException | IllegalArgumentException ex) {
+            mostraErrore(ex.getMessage());
+        }
     }
 
     @FXML
     private void elimina(ActionEvent event) {
+        Aula a = tabella.getSelectionModel().getSelectedItem();
+        if (a == null) {
+            mostraErrore("Seleziona un'aula da eliminare.");
+            return;
+        }
+        try {
+            elencoAule.rimuoviAula(a.getCodice());
+            elencoAuleOsservabile.remove(a);   // mantiene il filtro di ricerca attivo
+        } catch (ElementoNonTrovatoException ex) {
+            mostraErrore(ex.getMessage());
+        }
     }
 
     @FXML
     private void annulla(ActionEvent event) {
+        tabella.getSelectionModel().clearSelection();
+        clearFields();
+    }
+
+    @FXML
+    private void aggiornaNome(TableColumn.CellEditEvent<Aula, String> event) {
+    }
+
+    @FXML
+    private void aggiornaEdificio(TableColumn.CellEditEvent<Aula, String> event) {
+    }
+
+    @FXML
+    private void aggiornaPiano(TableColumn.CellEditEvent<Aula, Integer> event) {
+    }
+
+    @FXML
+    private void aggiornaCapienza(TableColumn.CellEditEvent<Aula, Integer> event) {
     }
     
 }
