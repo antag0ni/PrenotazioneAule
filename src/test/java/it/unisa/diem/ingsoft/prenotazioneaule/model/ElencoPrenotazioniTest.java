@@ -182,20 +182,6 @@ public class ElencoPrenotazioniTest {
     }
 
     /**
-     * Test of getElencoPrenotazioni method, of class ElencoPrenotazioni.
-     */
-    @Test
-    public void testGetElencoPrenotazioni() {
-        System.out.println("getElencoPrenotazioni");
-        ElencoPrenotazioni instance = new ElencoPrenotazioni();
-        ArrayList<Prenotazione> expResult = null;
-        ArrayList<Prenotazione> result = instance.getElencoPrenotazioni();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
      * Test of inserisciPrenotazione method, of class ElencoPrenotazioni.
      */
     @Test
@@ -446,19 +432,6 @@ public class ElencoPrenotazioniTest {
         assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
     }
 
-    /**
-     * Test of getNumeroPrenotazioni method, of class ElencoPrenotazioni.
-     */
-    @Test
-    public void testGetNumeroPrenotazioni() {
-        System.out.println("getNumeroPrenotazioni");
-        ElencoPrenotazioni instance = new ElencoPrenotazioni();
-        int expResult = 0;
-        int result = instance.getNumeroPrenotazioni();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
 
     /**
      * Test of cercaPrenotazione method, of class ElencoPrenotazioni.
@@ -502,20 +475,6 @@ public class ElencoPrenotazioniTest {
         ElencoPrenotazioni instance = new ElencoPrenotazioni();
         List<Prenotazione> expResult = null;
         List<Prenotazione> result = instance.cercaPerAula(aula);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of toString method, of class ElencoPrenotazioni.
-     */
-    @Test
-    public void testToString() {
-        System.out.println("toString");
-        ElencoPrenotazioni instance = new ElencoPrenotazioni();
-        String expResult = "";
-        String result = instance.toString();
         assertEquals(expResult, result);
         // TODO review the generated test code and remove the default call to fail.
         fail("The test case is a prototype.");
