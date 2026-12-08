@@ -195,6 +195,6 @@ public class Aula implements Serializable {
      */
     @Override
     public String toString() {
-        return String.format("AULA %s: {nome: %s, capienza: %d, edificio: %s, piano: %d}", codice, nome, capienza, edificio, piano);
+        return String.format("AULA : {codice: %s, nome: %s, capienza: %d, edificio: %s, piano: %d}", codice, nome, capienza, edificio, piano);
     }
 }
