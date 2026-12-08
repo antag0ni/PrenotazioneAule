@@ -1,10 +1,8 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
-import org.junit.Test;
-import static org.junit.Assert.*;
-/**
- * @author Vincenzo
- */
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
 public class DocenteTest {
 
     @Test
@@ -12,22 +10,28 @@ public class DocenteTest {
         Docente d = new Docente("  Mario ", " Rossi ", "MARIO.ROSSI@UNISA.IT ");
         assertEquals("Mario", d.getNome());
         assertEquals("Rossi", d.getCognome());
-        assertEquals("mario.rossi@unisa.it", d.getEmail()); // L'email deve essere convertita in minuscolo e formattata
+        assertEquals("mario.rossi@unisa.it", d.getEmail());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testCostruttoreNomeNull() {
-        new Docente(null, "Rossi", "mario.rossi@unisa.it");
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Docente(null, "Rossi", "mario.rossi@unisa.it");
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testCostruttoreCognomeVuoto() {
-        new Docente("Mario", "   ", "mario.rossi@unisa.it");
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Docente("Mario", "   ", "mario.rossi@unisa.it");
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testCostruttoreEmailNonValida() {
-        new Docente("Mario", "Rossi", "mario.rossiunisa.it"); // Manca la @
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Docente("Mario", "Rossi", "mario.rossiunisa.it");
+        });
     }
 
     @Test
@@ -37,10 +41,10 @@ public class DocenteTest {
         assertEquals("Luigi", d.getNome());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testSetNomeNonValido() {
         Docente d = new Docente("Mario", "Rossi", "mario.rossi@unisa.it");
-        d.setNome("");
+        assertThrows(IllegalArgumentException.class, () -> d.setNome(""));
     }
 
     @Test
@@ -50,10 +54,10 @@ public class DocenteTest {
         assertEquals("Bianchi", d.getCognome());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testSetCognomeNonValido() {
         Docente d = new Docente("Mario", "Rossi", "mario.rossi@unisa.it");
-        d.setCognome(null);
+        assertThrows(IllegalArgumentException.class, () -> d.setCognome(null));
     }
 
     @Test
@@ -69,7 +73,7 @@ public class DocenteTest {
     @Test
     public void testEqualsEHashCode() {
         Docente d1 = new Docente("Mario", "Rossi", "mario.rossi@unisa.it");
-        Docente d2 = new Docente("Luigi", "Verdi", "MARIO.ROSSI@UNISA.IT"); // Email uguale a prescindere dal case
+        Docente d2 = new Docente("Luigi", "Verdi", "MARIO.ROSSI@UNISA.IT");
         Docente d3 = new Docente("Mario", "Rossi", "altramail@unisa.it");
 
         assertEquals(d1, d2);
