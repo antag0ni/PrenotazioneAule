@@ -27,29 +27,29 @@
                 <TextField fx:id="cercaCodice" onAction="#cerca" prefColumnCount="8" promptText="Codice" />
                 <Label text="Posti minimi" />
                 <TextField fx:id="minimo" onAction="#cerca" prefColumnCount="4" promptText="0" />
-                <Button onAction="#cerca" styleClass="primary" text="Cerca">
+                <Button fx:id="cercaBtn" onAction="#cerca" styleClass="primary" text="Cerca">
                     <tooltip><Tooltip text="Cerca le aule che rispettano i criteri (Invio nei campi)" /></tooltip>
                 </Button>
-                <Button onAction="#mostraTutte" text="Mostra tutte" />
+                <Button fx:id="mostraTutteBtn" onAction="#mostraTutte" text="Mostra tutte" />
             </children>
         </HBox>
 
         <TableView id="tabella-aule" fx:id="tabella" VBox.vgrow="ALWAYS">
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
             <columns>
-                <TableColumn prefWidth="100.0" sortable="false" text="Codice">
+                <TableColumn fx:id="codiceClm" prefWidth="100.0" sortable="false" text="Codice">
                     <cellValueFactory><PropertyValueFactory property="codice" /></cellValueFactory>
                 </TableColumn>
-                <TableColumn prefWidth="230.0" sortable="false" text="Nome">
+                <TableColumn fx:id="nomeClm" prefWidth="230.0" sortable="false" text="Nome">
                     <cellValueFactory><PropertyValueFactory property="nome" /></cellValueFactory>
                 </TableColumn>
-                <TableColumn prefWidth="170.0" sortable="false" text="Edificio">
+                <TableColumn fx:id="edificioClm" prefWidth="170.0" sortable="false" text="Edificio">
                     <cellValueFactory><PropertyValueFactory property="edificio" /></cellValueFactory>
                 </TableColumn>
-                <TableColumn prefWidth="80.0" sortable="false" text="Piano">
+                <TableColumn fx:id="pianoClm" prefWidth="80.0" sortable="false" text="Piano">
                     <cellValueFactory><PropertyValueFactory property="piano" /></cellValueFactory>
                 </TableColumn>
-                <TableColumn prefWidth="90.0" sortable="false" text="Capienza">
+                <TableColumn fx:id="capienzaClm" prefWidth="90.0" sortable="false" text="Capienza">
                     <cellValueFactory><PropertyValueFactory property="capienza" /></cellValueFactory>
                 </TableColumn>
             </columns>
@@ -86,11 +86,11 @@
         </GridPane>
         <HBox spacing="8.0">
             <children>
-                <Button id="salva-aula" onAction="#salva" styleClass="primary" text="Aggiungi" />
-                <Button id="nuova-aula" onAction="#annulla" text="Annulla">
+                <Button id="salva-aula" fx:id="aggiungBtn" onAction="#salva" styleClass="primary" text="Aggiungi" />
+                <Button id="nuova-aula" fx:id="annullaBtn" onAction="#annulla" text="Annulla">
                     <tooltip><Tooltip text="Svuota il modulo e deseleziona la riga" /></tooltip>
                 </Button>
-                <Button id="elimina-aula" onAction="#elimina" styleClass="danger" text="Elimina selezionata" />
+                <Button id="elimina-aula" fx:id="eliminaBtn" onAction="#elimina" styleClass="danger" text="Elimina selezionata" />
             </children>
         </HBox>
     </children>
