@@ -1,5 +1,7 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
-
+/**
+ * @author Vincenzo
+ */
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import java.util.List;
