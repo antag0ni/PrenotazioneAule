@@ -26,6 +26,19 @@ public class ElencoPrenotazioni implements Serializable {
     public ElencoPrenotazioni() {
         this.elencoPrenotazioni = new ArrayList<>();
     }
+    
+    public ElencoPrenotazioni(ElencoPrenotazioni elenco) {
+
+        if (elenco == null) {
+            throw new IllegalArgumentException(
+                "L'elenco non può essere null!"
+            );
+        }
+
+        this.elencoPrenotazioni = new ArrayList<>(
+            elenco.elencoPrenotazioni
+        );
+    }
 
     /**
      * @brief Restituisce un riferimento dell'elenco delle prenotazioni.
@@ -153,8 +166,42 @@ public class ElencoPrenotazioni implements Serializable {
             LocalDate nuovaData,
             LocalTime nuovaOraInizio, LocalTime nuovaOraFine, Aula nuovaAula, Docente nuovoDocente,
             String nuovoTipoAttivita, String descrizioneAttivita)
-            throws ElementoDuplicatoException, SovrapposizioneException {
+            throws SovrapposizioneException, ElementoNonTrovatoException, ElementoDuplicatoException {
         // TO-DO
+        if(prenotazione == null) 
+            throw new IllegalArgumentException(
+                "La prenotazione non può essere null!"
+            );
+        // #CONTROLLO ElementoNonTrovatoException
+        if(!elencoPrenotazioni.contains(prenotazione))
+            throw new ElementoNonTrovatoException (
+                "La prenotazione non esiste in elenco!"
+            );
+        
+        ElencoPrenotazioni ep = new ElencoPrenotazioni(this);
+        
+        ep.rimuoviPrenotazione(prenotazione);
+        
+        Prenotazione nuovaPrenotazione = new Prenotazione(nuovaData,
+            nuovaOraInizio, nuovaOraFine, nuovaAula, nuovoDocente,
+            nuovoTipoAttivita, descrizioneAttivita,false);
+        
+        // #CONTROLLO DUPLICATO
+        if(elencoPrenotazioni.contains(nuovaPrenotazione))
+            throw new ElementoDuplicatoException(
+                "La prenotazione da modificata coinciderebbe con una prenotazione già esistente!"
+            );
+        
+        // #CONTROLLO SOVRAPPOSIZIONE
+        if(ep.esisteSovrapposizione(nuovaPrenotazione))
+            throw new SovrapposizioneException(
+                "Esiste già una prenotazione in questo intervallo orario!"
+            );
+        
+        int indice = elencoPrenotazioni.indexOf(prenotazione);
+
+        elencoPrenotazioni.set(indice, nuovaPrenotazione);
+        
     }
 
     /**
@@ -165,6 +212,17 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public void rimuoviPrenotazione(Prenotazione prenotazione) throws ElementoNonTrovatoException {
         //todo
+        if(prenotazione == null) 
+            throw new IllegalArgumentException(
+                "La prenotazione non può essere null!"
+            );
+        // #CONTROLLO ElementoNonTrovatoException
+        if(!elencoPrenotazioni.contains(prenotazione))
+            throw new ElementoNonTrovatoException (
+                "La prenotazione non esiste in elenco!"
+            );
+        
+        elencoPrenotazioni.remove(prenotazione);
     }
 
     /**

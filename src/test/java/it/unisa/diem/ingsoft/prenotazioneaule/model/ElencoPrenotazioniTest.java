@@ -5,6 +5,7 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.SovrapposizioneException;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -43,6 +44,9 @@ public class ElencoPrenotazioniTest {
     private Prenotazione prenotazioneRicorrente;
     private Prenotazione prenotazioneDuplicata;
     private Prenotazione prenotazioneConflittuale;
+    private Prenotazione prenotazioneModificata;
+    private Prenotazione prenotazioneModificaDuplicata;
+    private Prenotazione prenotazioneModificaSovrapposta;
     
     public ElencoPrenotazioniTest() {
     }
@@ -130,6 +134,42 @@ public class ElencoPrenotazioniTest {
             "Lezione",
             "Programmazione Java",
             true
+        );
+        
+        // Nuova prenotazione valida dopo la modifica
+        prenotazioneModificata = new Prenotazione(
+            LocalDate.of(2026, 12, 11),
+            LocalTime.of(9, 0),
+            LocalTime.of(10, 0),
+            aula2,
+            docente2,
+            "Lezione",
+            "Reti di calcolatori",
+            false
+        );
+
+        // Prenotazione che rappresenta un duplicato
+        prenotazioneModificaDuplicata = new Prenotazione(
+            LocalDate.of(2026, 12, 10),
+            LocalTime.of(10, 0),
+            LocalTime.of(11, 0),
+            aula1,
+            docente1,
+            "Lezione",
+            "Programmazione Java",
+            false
+        );
+
+        // Prenotazione che si sovrappone alla nuova prenotazione
+        prenotazioneModificaSovrapposta = new Prenotazione(
+            LocalDate.of(2026, 12, 10),
+            LocalTime.of(10, 30),
+            LocalTime.of(11, 30),
+            aula1,
+            docente2,
+            "Lezione",
+            "Basi di dati",
+            false
         );
     }
     
@@ -263,33 +303,147 @@ public class ElencoPrenotazioniTest {
      * Test of modificaPrenotazione method, of class ElencoPrenotazioni.
      */
     @Test
-    public void testModificaPrenotazione() throws Exception {
-        System.out.println("modificaPrenotazione");
-        Prenotazione prenotazione = null;
-        LocalDate nuovaData = null;
-        LocalTime nuovaOraInizio = null;
-        LocalTime nuovaOraFine = null;
-        Aula nuovaAula = null;
-        Docente nuovoDocente = null;
-        String nuovoTipoAttivita = "";
-        String descrizioneAttivita = "";
-        ElencoPrenotazioni instance = new ElencoPrenotazioni();
-        instance.modificaPrenotazione(prenotazione, nuovaData, nuovaOraInizio, nuovaOraFine, nuovaAula, nuovoDocente, nuovoTipoAttivita, descrizioneAttivita);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testModificaPrenotazione_Valida() throws Exception {
+
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
+
+        elencoPrenotazioni1.modificaPrenotazione(
+            prenotazione1,
+            prenotazioneModificata.getData(),
+            prenotazioneModificata.getOraInizio(),
+            prenotazioneModificata.getOraFine(),
+            prenotazioneModificata.getAula(),
+            prenotazioneModificata.getDocente(),
+            prenotazioneModificata.getTipoAttivita(),
+            prenotazioneModificata.getDenominazioneAttivita()
+        );
+
+        assertEquals(1, elencoPrenotazioni1.getNumeroPrenotazioni());
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().contains(prenotazioneModificata));
+
+        assertFalse(elencoPrenotazioni1.getElencoPrenotazioni().contains(prenotazione1));
+    }
+    
+    @Test
+    public void testModificaPrenotazione_Null() {
+
+        assertThrows(IllegalArgumentException.class,() -> elencoPrenotazioni1.modificaPrenotazione(
+                null,
+                LocalDate.of(2026, 12, 11),
+                LocalTime.of(9, 0),
+                LocalTime.of(10, 0),
+                aula2,
+                docente2,
+                "Lezione",
+                "Reti di calcolatori"
+            )
+        );
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+    }
+    
+    @Test
+    public void testModificaPrenotazione_Inesistente() {
+
+        assertThrows(ElementoNonTrovatoException.class,() -> elencoPrenotazioni1.modificaPrenotazione(
+                prenotazione1,
+                LocalDate.of(2026, 12, 11),
+                LocalTime.of(9, 0),
+                LocalTime.of(10, 0),
+                aula2,
+                docente2,
+                "Lezione",
+                "Reti di calcolatori"
+            )
+        );
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+    }
+    
+    @Test
+    public void testModificaPrenotazione_Sovrapposizione() throws Exception {
+
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione2);
+
+        assertThrows(SovrapposizioneException.class,() -> elencoPrenotazioni1.modificaPrenotazione(
+                prenotazione2,
+                prenotazioneSovrapponente1.getData(),
+                prenotazioneSovrapponente1.getOraInizio(),
+                prenotazioneSovrapponente1.getOraFine(),
+                prenotazioneSovrapponente1.getAula(),
+                prenotazioneSovrapponente1.getDocente(),
+                prenotazioneSovrapponente1.getTipoAttivita(),
+                prenotazioneSovrapponente1.getDenominazioneAttivita()
+            )
+        );
+
+        assertEquals(2, elencoPrenotazioni1.getNumeroPrenotazioni());
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni()
+            .contains(prenotazione1));
+        
+    }
+    
+    @Test
+    public void testModificaPrenotazione_Duplicata() throws Exception {
+
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione2);
+
+        assertThrows(ElementoDuplicatoException.class,() -> elencoPrenotazioni1.modificaPrenotazione(
+                prenotazione2,
+                prenotazione1.getData(),
+                prenotazione1.getOraInizio(),
+                prenotazione1.getOraFine(),
+                prenotazione1.getAula(),
+                prenotazione1.getDocente(),
+                prenotazione1.getTipoAttivita(),
+                prenotazione1.getDenominazioneAttivita()
+            )
+        );
+
+        // Verifico che l'elenco originale sia rimasto invariato
+        assertEquals(2, elencoPrenotazioni1.getNumeroPrenotazioni());
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni()
+            .contains(prenotazione1));
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni()
+            .contains(prenotazione2));
     }
 
     /**
      * Test of rimuoviPrenotazione method, of class ElencoPrenotazioni.
      */
     @Test
-    public void testRimuoviPrenotazione() throws Exception {
-        System.out.println("rimuoviPrenotazione");
-        Prenotazione prenotazione = null;
-        ElencoPrenotazioni instance = new ElencoPrenotazioni();
-        instance.rimuoviPrenotazione(prenotazione);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testRimuoviPrenotazione_Valida() throws Exception {
+
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
+
+        elencoPrenotazioni1.rimuoviPrenotazione(prenotazione1);
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+
+        assertEquals(0, elencoPrenotazioni1.getNumeroPrenotazioni());
+        
+    }
+    
+    @Test
+    public void testRimuoviPrenotazione_Null() {
+
+        assertThrows(IllegalArgumentException.class,() -> elencoPrenotazioni1.rimuoviPrenotazione(null));
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+    }
+    
+    @Test
+    public void testRimuoviPrenotazione_Inesistente() {
+
+        assertThrows(ElementoNonTrovatoException.class,() -> elencoPrenotazioni1.rimuoviPrenotazione(prenotazione1));
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
     }
 
     /**
