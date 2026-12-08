@@ -42,6 +42,7 @@ public class ElencoPrenotazioniTest {
     private Prenotazione prenotazioneNull;
     private Prenotazione prenotazioneRicorrente;
     private Prenotazione prenotazioneDuplicata;
+    private Prenotazione prenotazioneConflittuale;
     
     public ElencoPrenotazioniTest() {
     }
@@ -77,6 +78,17 @@ public class ElencoPrenotazioniTest {
             LocalDate.of(2026, 12, 10),
             LocalTime.of(10, 30),
             LocalTime.of(11, 30),
+            aula1,
+            docente2,
+            "Lezione",
+            "Basi di dati",
+            false
+        );
+        
+        Prenotazione prenotazioneConflittuale = new Prenotazione(
+            LocalDate.of(2026, 12, 10),
+            LocalTime.of(14, 30),
+            LocalTime.of(15, 30),
             aula1,
             docente2,
             "Lezione",
@@ -237,7 +249,7 @@ public class ElencoPrenotazioniTest {
     @Test
     void inserisciPrenotazione_Prenotazione_int_Sovrapposizione() throws Exception{
 
-        elencoPrenotazioni1.inserisciPrenotazione(prenotazioneSovrapponente1, 1);
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazioneConflittuale, 1);
 
         assertThrows(
             SovrapposizioneException.class,
