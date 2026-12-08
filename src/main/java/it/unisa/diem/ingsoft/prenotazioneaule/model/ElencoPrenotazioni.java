@@ -75,7 +75,7 @@ public class ElencoPrenotazioni implements Serializable {
     private boolean esisteSovrapposizione(Prenotazione prenotazione){
         
         return elencoPrenotazioni.stream().anyMatch(p -> p.getAula().equals(prenotazione.getAula()) && p.getData().equals(prenotazione.getData()) && prenotazione.getOraInizio().isBefore(p.getOraFine()) && prenotazione.getOraFine().isAfter(p.getOraInizio()));
-        //JUNIT DA IMPLEMENTARE!
+        
     }
     
     /**
@@ -87,7 +87,46 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public void inserisciPrenotazione(Prenotazione prenotazione, int numeroRicorrenze) throws
             ElementoDuplicatoException, SovrapposizioneException{
-        //TODO: overload di inserisci prenotazione
+        
+        if(prenotazione == null) 
+            throw new IllegalArgumentException(
+                "La prenotazione non può essere null!"
+            );
+        
+        if(numeroRicorrenze <= 0)
+            throw new IllegalArgumentException(
+                "Il numero di ricorrenze deve essere positivo!"
+            );
+        
+        List<Prenotazione> ricorrenze = new ArrayList<>();
+        
+        for (int i = 0; i < numeroRicorrenze; i++) {
+
+            Prenotazione nextPrenotazione = new Prenotazione(
+                prenotazione.getData().plusDays(7L * i),
+                prenotazione.getOraInizio(),
+                prenotazione.getOraFine(),
+                prenotazione.getAula(),
+                prenotazione.getDocente(),
+                prenotazione.getTipoAttivita(),
+                prenotazione.getDenominazioneAttivita(),
+                prenotazione.getSerieID()
+            );
+
+            if (elencoPrenotazioni.contains(nextPrenotazione))
+                throw new ElementoDuplicatoException(
+                    "Esiste già una prenotazione identica."
+                );
+
+            if (esisteSovrapposizione(nextPrenotazione))
+                throw new SovrapposizioneException(
+                    "Esiste già una prenotazione sovrapposta."
+                );
+
+            ricorrenze.add(nextPrenotazione);
+        }
+        
+        elencoPrenotazioni.addAll(ricorrenze);
     }
 
     /**

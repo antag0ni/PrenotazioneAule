@@ -40,6 +40,9 @@ public class ElencoPrenotazioniTest {
     private Prenotazione prenotazioneSovrapponente1;
     private Prenotazione prenotazione2;
     private Prenotazione prenotazioneNull;
+    private Prenotazione prenotazioneRicorrente;
+    private Prenotazione prenotazioneDuplicata;
+    private Prenotazione prenotazioneConflittuale;
     
     public ElencoPrenotazioniTest() {
     }
@@ -56,7 +59,8 @@ public class ElencoPrenotazioniTest {
         // Creazione docenti
         docente1 = new Docente("Mario","Rossi","mario.rossi@universita.it");
         docente2 = new Docente("Laura","Bianchi","laura.bianchi@universita.it");
-
+        
+        // #PRENOTAZIONI
         // Prenotazione valida
         prenotazione1 = new Prenotazione(
             LocalDate.of(2026, 12, 10),
@@ -80,6 +84,17 @@ public class ElencoPrenotazioniTest {
             "Basi di dati",
             false
         );
+        
+        Prenotazione prenotazioneConflittuale = new Prenotazione(
+            LocalDate.of(2026, 12, 10),
+            LocalTime.of(14, 30),
+            LocalTime.of(15, 30),
+            aula1,
+            docente2,
+            "Lezione",
+            "Basi di dati",
+            false
+        );
 
         // Prenotazione valida, senza sovrapposizioni
         prenotazione2 = new Prenotazione(
@@ -93,8 +108,29 @@ public class ElencoPrenotazioniTest {
             false
         );
 
-        // Prenotazione null
-        prenotazioneNull = null;
+        // Prenotazione da far ricorrere
+        prenotazioneRicorrente = new Prenotazione(
+            LocalDate.of(2026, 12, 10),
+            LocalTime.of(14, 0),
+            LocalTime.of(16, 0),
+            aula1,
+            docente1,
+            "Lezione",
+            "Programmazione Java",
+            true
+        );
+
+        // Identica alla seconda ricorrenza di prenotazioneRicorrente
+        prenotazioneDuplicata = new Prenotazione(
+            LocalDate.of(2026, 12, 17),
+            LocalTime.of(14, 0),
+            LocalTime.of(16, 0),
+            aula1,
+            docente1,
+            "Lezione",
+            "Programmazione Java",
+            true
+        );
     }
     
     @AfterAll
@@ -168,14 +204,59 @@ public class ElencoPrenotazioniTest {
      * Test of inserisciPrenotazione method, of class ElencoPrenotazioni.
      */
     @Test
-    public void testInserisciPrenotazione_Prenotazione_int() throws Exception {
-        System.out.println("inserisciPrenotazione");
-        Prenotazione prenotazione = null;
-        int numeroRicorrenze = 0;
-        ElencoPrenotazioni instance = new ElencoPrenotazioni();
-        instance.inserisciPrenotazione(prenotazione, numeroRicorrenze);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testInserisciPrenotazione_Prenotazione_int_Valida() throws Exception {
+        
+        assertDoesNotThrow(() -> {
+            elencoPrenotazioni1.inserisciPrenotazione(prenotazioneRicorrente, 3);
+        });
+
+        assertEquals(3, elencoPrenotazioni1.getElencoPrenotazioni().size());
+        
+    }
+    
+    
+    @Test
+    void inserisciPrenotazione_Prenotazione_int_Null() {
+
+        assertThrows(IllegalArgumentException.class,() -> elencoPrenotazioni1.inserisciPrenotazione(null, 3));
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+    }
+    
+    
+    @Test
+    void inserisciPrenotazione_Prenotazione_int_ZeroOrNegative() {
+
+        assertThrows(IllegalArgumentException.class,() -> elencoPrenotazioni1.inserisciPrenotazione(prenotazioneRicorrente, 0));
+
+        assertThrows(IllegalArgumentException.class,() -> elencoPrenotazioni1.inserisciPrenotazione(prenotazioneRicorrente, -1));
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+    }
+
+    
+    @Test
+    void inserisciPrenotazione_Prenotazione_int_Duplicato() throws Exception{
+
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazioneDuplicata, 1);
+
+        assertThrows(ElementoDuplicatoException.class,() -> elencoPrenotazioni1.inserisciPrenotazione(prenotazioneRicorrente, 3));
+
+        assertEquals(1, elencoPrenotazioni1.getElencoPrenotazioni().size());
+    }
+
+    
+    @Test
+    void inserisciPrenotazione_Prenotazione_int_Sovrapposizione() throws Exception{
+
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazioneConflittuale, 1);
+
+        assertThrows(
+            SovrapposizioneException.class,
+            () -> elencoPrenotazioni1.inserisciPrenotazione(prenotazioneRicorrente, 3)
+        );
+
+        assertEquals(1, elencoPrenotazioni1.getElencoPrenotazioni().size());
     }
 
     /**
