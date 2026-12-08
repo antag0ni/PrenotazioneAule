@@ -86,7 +86,7 @@
         </GridPane>
         <HBox spacing="8.0">
             <children>
-                <Button id="salva-aula" fx:id="aggiungBtn" onAction="#salva" styleClass="primary" text="Aggiungi" />
+                <Button id="salva-aula" fx:id="aggiungBtn" onAction="#aggiungi" styleClass="primary" text="Aggiungi" />
                 <Button id="nuova-aula" fx:id="annullaBtn" onAction="#annulla" text="Annulla">
                     <tooltip><Tooltip text="Svuota il modulo e deseleziona la riga" /></tooltip>
                 </Button>
