@@ -243,7 +243,6 @@ public class Prenotazione implements Serializable {
         Prenotazione p = (Prenotazione) obj;
         
         return ricorrente == p.ricorrente &&
-               Objects.equals(serieID, p.serieID) &&
                Objects.equals(data, p.data) &&
                Objects.equals(oraInizio, p.oraInizio) &&
                Objects.equals(oraFine, p.oraFine) &&
