@@ -109,6 +109,7 @@ public class VistaDocentiController implements Initializable {
         List<Docente> risultatiCerca=new ArrayList<>();
         try{
             if(identificativo.getText().trim().isEmpty()&&cercaCognome.getText().trim().isEmpty()){
+                //importante: se l'utente non inserisce criteri di ricerca, il programma mostra TUTTI i docenti.
                 mostraTutti(null);
                 return;
             }
@@ -125,7 +126,7 @@ public class VistaDocentiController implements Initializable {
     }
     /**
      * @brief Permette di salvare un docente.
-     * @param event 
+     * @param event Evento su cui il listener è in ascolto.
      */
     @FXML
     private void salva(ActionEvent event) {
@@ -148,20 +149,28 @@ public class VistaDocentiController implements Initializable {
     }
 
     
-    
+    /**
+     * @brief Funzione per eliminare Docenti dall'archivio Docenti.
+     * @param event Evento su cui il listener è in ascolto.
+     */
     @FXML
     private void elimina(ActionEvent event) {
         Docente d = tabella.getSelectionModel().getSelectedItem();
         if (d == null) return;
-        try {
+        try{
+            gestore.verificaEliminabile(d);
             gestore.elencoDocenti.rimuoviDocente(d);
             mostraTutti(null);
             annulla(null);
-        } catch (Exception ex) {
+        } catch (ElementoInUsoException | ElementoNonTrovatoException ex) {
             mostraErrore("Non è stato possibile rimuovere questo docente.");
         }
     }
 
+    /**
+     * @brief Funzione per svuotare il form di inserimento/modifica docente.
+     * @param event Evento su cui il listener è in ascolto.
+     */
     @FXML
     private void annulla(ActionEvent event) {
         tabella.getSelectionModel().clearSelection();

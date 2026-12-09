@@ -71,7 +71,11 @@ public class ElencoDocenti implements Serializable {
      */
     public void modificaDocente(String email, String nuovoNome, String nuovoCognome)
             throws ElementoNonTrovatoException {
-        if(!Docente.controllaEmail(email.trim())||nuovoNome.trim().isEmpty()||nuovoCognome.trim().isEmpty()||nuovoNome==null||nuovoCognome==null||email==null) throw new IllegalArgumentException("Uno o più parametri non sono validi!");
+        if (email == null || nuovoNome == null || nuovoCognome == null
+        || !Docente.controllaEmail(email.trim())
+        || nuovoNome.trim().isEmpty() || nuovoCognome.trim().isEmpty()) {
+    throw new IllegalArgumentException("Uno o più parametri non sono validi!");
+}
         Docente d=cercaPerEmail(email.trim());//NB: non mi serve la toLowerCase() perchè la regex in controllaEmail() accetta le maiuscole
         d.setCognome(nuovoCognome);
         d.setNome(nuovoNome);
@@ -86,7 +90,9 @@ public class ElencoDocenti implements Serializable {
         if (docente == null) {
             return;
         }
-        elenco.remove(docente.getEmail());
+        if (elenco.remove(docente.getEmail()) == null) {
+    throw new ElementoNonTrovatoException("Docente non presente in elenco.");
+}
     }
 
     /**

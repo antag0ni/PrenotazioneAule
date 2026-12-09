@@ -159,6 +159,29 @@ public class VistaPrenotazioniController implements Initializable {
         selezionaDocenteCmb.setValue(null);
         
     }
+    
+    /**
+     * @brief Svuota i campi di visualizzazione.
+     */
+    private void clearFieldsVisualizzazione() {
+        
+        filtroAulaCmb.setValue(null);
+        filtroDocenteCmb.setValue(null);
+        
+    }
+    
+    /**
+     * @brief Imposta il gestore degli elenchi e carica le prenotazioni nella tabella.
+     *
+     * @pre gestore != null
+     * @param[in] gestore Gestore degli elenchi da utilizzare.
+     */
+    public void setGestore(GestoreElenchi gestore) {
+        this.gestore = gestore;
+        aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
+    }
+    
+    
 
     @FXML
     private void rimuoviFiltri(ActionEvent event) {
