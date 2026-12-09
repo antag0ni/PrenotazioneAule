@@ -159,6 +159,16 @@ public class VistaPrenotazioniController implements Initializable {
         selezionaDocenteCmb.setValue(null);
         
     }
+    
+    /**
+     * @brief Svuota i campi di visualizzazione.
+     */
+    private void clearFieldsVisualizzazione() {
+        
+        filtroAulaCmb.setValue(null);
+        filtroDocenteCmb.setValue(null);
+        
+    }
 
     @FXML
     private void rimuoviFiltri(ActionEvent event) {
