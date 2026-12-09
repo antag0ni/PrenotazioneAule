@@ -339,4 +339,19 @@ public class GestoreFileTest {
             Files.deleteIfExists(cartella);
         }
     }
+
+    /**
+     * @brief Verifica che il salvataggio rifiuti un percorso nullo o vuoto.
+     */
+    @Test
+    public void testSalvataggioRifiutaPercorsoNulloOVuoto() {
+        ElencoAule aule = new ElencoAule();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> GestoreFile.salvaAule(aule, null));
+        assertThrows(IllegalArgumentException.class,
+                () -> GestoreFile.salvaAule(aule, ""));
+        assertThrows(IllegalArgumentException.class,
+                () -> GestoreFile.salvaAule(aule, "   "));
+    }
 }
