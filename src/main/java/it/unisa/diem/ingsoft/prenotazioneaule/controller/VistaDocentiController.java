@@ -20,7 +20,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
@@ -30,7 +32,13 @@ import javafx.scene.control.TextField;
  * @author Vincenzo
  */
 public class VistaDocentiController implements Initializable {
-
+    //colonne
+    @FXML
+    private TableColumn<Docente,String> nomeClmn,cognomeClmn,emailClmn;
+    //bottone "aggiungi"
+    @FXML 
+    private Button salvaBtn;
+    //riso
     @FXML
     private TextField cercaCognome;
     @FXML
@@ -44,13 +52,13 @@ public class VistaDocentiController implements Initializable {
     @FXML
     private TextField email;
     
-    private ElencoDocenti gestore;
+    private GestoreElenchi gestore;
     
     /**
      * @brief Metodo setter per l'attributo GestoreElenchi del controller, chiamando la mostraTutti() per popolare la tabella.
-     * @param[in] gestore Il riferimento al GestoreElenchi.
+     * @param[in] gestore Il riferimento al GestoreDocenti.
      */
-    public void setGestore(ElencoDocenti gestore){
+    public void setGestore(GestoreElenchi gestore){
        this.gestore=gestore;
        mostraTutti(null);
     }
@@ -61,7 +69,7 @@ public class VistaDocentiController implements Initializable {
      */
     @FXML
     private void mostraTutti(ActionEvent e){
-        tabella.setItems(FXCollections.observableArrayList(gestore.getDocenti()));
+        tabella.setItems(FXCollections.observableArrayList(gestore.elencoDocenti.getDocenti()));
     }
     /**
      * Initializes the controller class.
@@ -90,9 +98,9 @@ public class VistaDocentiController implements Initializable {
         List<Docente> risultatiCerca=new ArrayList<>();
         try{
             if(!identificativo.getText().trim().isEmpty()){
-                risultatiCerca.add(gestore.cercaPerEmail(identificativo.getText()));
+                risultatiCerca.add(gestore.elencoDocenti.cercaPerEmail(identificativo.getText()));
             } else{
-                risultatiCerca=gestore.cercaPerCognome(cercaCognome.getText());
+                risultatiCerca=gestore.elencoDocenti.cercaPerCognome(cercaCognome.getText());
             }
         } catch(ElementoNonTrovatoException ex){
         //mostra tabella
@@ -106,17 +114,22 @@ public class VistaDocentiController implements Initializable {
      */
     @FXML
     private void salva(ActionEvent event) {
+        if (gestore == null) {
+        new Alert(Alert.AlertType.ERROR, "Errore interno: gestore docenti non inizializzato.").showAndWait();
+        return;
+    }
         try{
             Docente selezionato=tabella.getSelectionModel().getSelectedItem();
             if(selezionato==null){
-                gestore.inserisciDocente(new Docente(nome.getText(), cognome.getText(), email.getText()));
+                gestore.elencoDocenti.inserisciDocente(new Docente(nome.getText().trim(), cognome.getText().trim(), email.getText().trim()));
             } else {
-                gestore.modificaDocente(selezionato.getEmail(),nome.getText(), cognome.getText());
+                gestore.elencoDocenti.modificaDocente(selezionato.getEmail().trim(),nome.getText().trim(), cognome.getText().trim());
             }
             //popolo la tabella
             mostraTutti(null);
             annulla(null);
-        } catch (IllegalArgumentException | ElementoDuplicatoException | ElementoNonTrovatoException ex){}
+        } catch (IllegalArgumentException | ElementoDuplicatoException | ElementoNonTrovatoException ex){
+        new Alert(Alert.AlertType.WARNING, ex.getMessage()).showAndWait();}
     }
 
     @FXML
@@ -124,7 +137,7 @@ public class VistaDocentiController implements Initializable {
         Docente d = tabella.getSelectionModel().getSelectedItem();
         if (d == null) return;
         try {
-            gestore.rimuoviDocente(d);
+            gestore.elencoDocenti.rimuoviDocente(d);
             mostraTutti(null);
             annulla(null);
         } catch (Exception ex) {
