@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
@@ -12,6 +7,7 @@ import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
 import it.unisa.diem.ingsoft.prenotazioneaule.persistence.GestoreFile;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -36,17 +32,28 @@ public class PrenotazioneAuleController implements Initializable {
     @FXML
     private Tab schedaPrenotazioni;
     
+    /** @brief Controller della vista delle aule, incluso dall'FXML. */
     @FXML
     private VistaAuleController auleController;
+    /** @brief Controller della vista dei docenti, incluso dall'FXML. */
     @FXML
     private VistaDocentiController docentiController;
 
-    /**
-     * Initializes the controller class.
-     */
+    /** @brief Gestore degli elenchi condiviso con i controller delle viste. */
     private GestoreElenchi gestoreElenchi;
+    /** @brief Gestore della persistenza su file. */
     private GestoreFile gestoreFile;
     
+    /**
+     * @brief Inizializza il controller.
+     *
+     * Crea gli elenchi (per ora vuoti) e il GestoreElenchi, poi lo passa ai
+     * controller delle viste aule e docenti.
+     *
+     * @param[in] url URL usato per risolvere i percorsi relativi dell'oggetto
+     * radice, oppure null.
+     * @param[in] rb Risorse per la localizzazione, oppure null.
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // DA MODIFICARE CON GESTORE FILE
@@ -60,13 +67,23 @@ public class PrenotazioneAuleController implements Initializable {
         docentiController.setGestore(gestoreElenchi);
     }    
 
+    /**
+     * @brief Salva l'archivio su file.
+     *
+     * @param[in] event Evento generato dalla voce di menu.
+     */
     @FXML
     private void onSalva(ActionEvent event) {
+        // TO-DO CON GESTORE FILE
     }
 
+    /**
+     * @brief Chiude l'applicazione.
+     *
+     * @param[in] event Evento generato dalla voce di menu.
+     */
     @FXML
     private void onEsci(ActionEvent event) {
-    }
-
-    
+        Platform.exit();
+    } 
 }
