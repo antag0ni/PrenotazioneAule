@@ -100,12 +100,12 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public void inserisciPrenotazione(Prenotazione prenotazione, int numeroRicorrenze) throws
             ElementoDuplicatoException, SovrapposizioneException{
-        
+        // #CONTROLLO Null
         if(prenotazione == null) 
             throw new IllegalArgumentException(
                 "La prenotazione non può essere null!"
             );
-        
+        // #CONTROLLO ZeroOrNegative
         if(numeroRicorrenze <= 0)
             throw new IllegalArgumentException(
                 "Il numero di ricorrenze deve essere positivo!"
@@ -167,7 +167,7 @@ public class ElencoPrenotazioni implements Serializable {
             LocalTime nuovaOraInizio, LocalTime nuovaOraFine, Aula nuovaAula, Docente nuovoDocente,
             String nuovoTipoAttivita, String descrizioneAttivita)
             throws SovrapposizioneException, ElementoNonTrovatoException, ElementoDuplicatoException {
-        // TO-DO
+        // #CONTROLLO Null
         if(prenotazione == null) 
             throw new IllegalArgumentException(
                 "La prenotazione non può essere null!"
@@ -250,7 +250,7 @@ public class ElencoPrenotazioni implements Serializable {
     public Prenotazione cercaPrenotazione(Aula aula, LocalDate data,
             LocalTime oraInizio)
             throws ElementoNonTrovatoException {
-        // #CONTROLLO IOException
+        // #CONTROLLO Null
         if(aula == null || data == null || oraInizio == null)
             throw new IllegalArgumentException(
                 "I parametri non possono essere null!"
@@ -273,22 +273,21 @@ public class ElencoPrenotazioni implements Serializable {
      * @param[in] docente Docente di cui si vogliono ottenere le prenotazioni.
      * @return Lista delle prenotazioni del docente indicato. La lista è vuota
      * se il docente non ha alcuna prenotazione.
-     * @throws ElementoNonTrovatoException Se il docente indicato non esiste.
      * @throws IllegalArgumentException Se il docente è null.
      */
-    public List<Prenotazione> cercaPerDocente(Docente docente)
-            throws ElementoNonTrovatoException {
-        // TO-DO
-        if(docente==null||!docente.controllaEmail(docente.getEmail())){
-            throw new IllegalArgumentException();
-        }
-        List<Prenotazione> prenotazioni=new ArrayList<>();
-        for(Prenotazione p: elencoPrenotazioni){
-            if(p.getDocente().equals(docente)){ 
-                prenotazioni.add(p);
-            }
-        }
-        return prenotazioni;
+    public List<Prenotazione> cercaPerDocente(Docente docente) {
+        
+        // #CONTROLLO Null
+        if(docente == null)
+            throw new IllegalArgumentException(
+                "Docente non puo essere null!"
+            );
+        
+        // Creazione lista filtrata per docente
+        List<Prenotazione> elencoDiDocente = elencoPrenotazioni.stream().filter(p -> p.getDocente().equals(docente)).collect(Collectors.toList());
+        
+        return elencoDiDocente;
+        
     }
 
     /**

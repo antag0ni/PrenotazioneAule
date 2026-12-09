@@ -482,17 +482,32 @@ public class ElencoPrenotazioniTest {
      * Test of cercaPerDocente method, of class ElencoPrenotazioni.
      */
     @Test
-    public void testCercaPerDocente() throws Exception {
-        System.out.println("cercaPerDocente");
-        Docente docente = null;
-        ElencoPrenotazioni instance = new ElencoPrenotazioni();
-        List<Prenotazione> expResult = null;
-        List<Prenotazione> result = instance.cercaPerDocente(docente);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testCercaPerDocente_Valida()throws Exception{
+        
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
+        
+        List<Prenotazione> elencoTrovato = assertDoesNotThrow( () ->elencoPrenotazioni1.cercaPerDocente(docente1));
+        
+        assertTrue(!elencoTrovato.isEmpty());
+        
     }
-
+    
+    @Test 
+    public void testCercaPerDocente_Null()throws Exception{
+        
+        assertThrows(IllegalArgumentException.class, () -> elencoPrenotazioni1.cercaPerDocente(null));
+        
+    }
+    
+    @Test
+    public void testCercaPerDocente_Vuota(){
+        
+        List<Prenotazione> elencoTrovato = assertDoesNotThrow( () ->elencoPrenotazioni1.cercaPerDocente(docente1));
+        
+        assertTrue(elencoTrovato.isEmpty());
+        
+    }
+    
     /**
      * Test of cercaPerAula method, of class ElencoPrenotazioni.
      */
