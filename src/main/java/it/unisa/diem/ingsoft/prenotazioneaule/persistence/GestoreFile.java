@@ -80,13 +80,25 @@ public class GestoreFile {
     }
 
     /**
-     * @brief Costruisce una collection incapsulata ElencoPrenoazioni a partire
-     * da un file.
-     * @param[in] nomefile Nome del file con cui popolare la collection.
+     * @brief Legge l'elenco delle prenotazioni da un file OBJ.
+     * @param nomefile Percorso del file da leggere.
+     * @return L'elenco delle prenotazioni contenuto nel file.
+     * @throws IOException Se il file manca, è illeggibile o contiene un tipo
+     * inatteso.
      */
-    public static ElencoPrenotazioni leggiPrenotazioni(String nomefile) {
-        //todo
-        return null;
+    public static ElencoPrenotazioni leggiPrenotazioni(String nomefile) throws IOException {
+        try (BufferedInputStream buffer = new BufferedInputStream(new FileInputStream(nomefile));
+                ObjectInputStream input = new ObjectInputStream(buffer)) {
+            Object oggetto = input.readObject();
+
+            if (!(oggetto instanceof ElencoPrenotazioni)) {
+                throw new IOException("Il file non contiene un elenco di prenotazioni: " + nomefile);
+            }
+
+            return (ElencoPrenotazioni) oggetto;
+        } catch (ClassNotFoundException ex) {
+            throw new IOException("Impossibile ricostruire l'elenco di prenotazioni da " + nomefile, ex);
+        }
     }
 
     /**
