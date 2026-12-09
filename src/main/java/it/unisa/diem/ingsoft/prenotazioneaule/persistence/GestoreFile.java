@@ -11,6 +11,7 @@ import it.unisa.diem.ingsoft.prenotazioneaule.model.Docente;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoDocenti;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoPrenotazioni;
+import java.io.BufferedInputStream;
 import java.io.EOFException;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -23,7 +24,7 @@ import java.nio.file.StandardCopyOption;
 
 /**
  *
- * @author Vincenzo
+ * @author Christian
  */
 public class GestoreFile {
 
@@ -35,21 +36,47 @@ public class GestoreFile {
     }
 
     /**
-     * @brief Costruisce una collection ElencoDocenti a partire da un file.
-     * @param[in] nomefile Nome del file con cui popolare la collection.
+     * @brief Legge l'elenco dei docenti da un file OBJ.
+     * @param nomefile Percorso del file da leggere.
+     * @return L'elenco dei docenti contenuto nel file.
+     * @throws IOException Se il file manca, è illeggibile o contiene un tipo
+     * inatteso.
      */
-    public static ElencoDocenti leggiDocenti(String nomefile) {
-        //todo
-        return null;
+    public static ElencoDocenti leggiDocenti(String nomefile) throws IOException {
+        try (BufferedInputStream buffer = new BufferedInputStream(new FileInputStream(nomefile));
+                ObjectInputStream input = new ObjectInputStream(buffer)) {
+            Object oggetto = input.readObject();
+
+            if (!(oggetto instanceof ElencoDocenti)) {
+                throw new IOException("Il file non contiene un elenco di docenti: " + nomefile);
+            }
+
+            return (ElencoDocenti) oggetto;
+        } catch (ClassNotFoundException ex) {
+            throw new IOException("Impossibile ricostruire l'elenco di docenti da " + nomefile, ex);
+        }
     }
 
     /**
-     * @brief Costruisce una collection ElencoAule a partire da un file.
-     * @param[in] nomefile Nome del file con cui popolare la collection.
+     * @brief Legge l'elenco delle aule da un file OBJ.
+     * @param nomefile Percorso del file da leggere.
+     * @return L'elenco delle aule contenuto nel file.
+     * @throws IOException Se il file manca, è illeggibile o contiene un tipo
+     * inatteso.
      */
-    public static ElencoAule leggiAule(String nomefile) {
-        //todo
-        return null;
+    public static ElencoAule leggiAule(String nomefile) throws IOException {
+        try (BufferedInputStream buffer = new BufferedInputStream(new FileInputStream(nomefile));
+                ObjectInputStream input = new ObjectInputStream(buffer)) {
+            Object oggetto = input.readObject();
+
+            if (!(oggetto instanceof ElencoAule)) {
+                throw new IOException("Il file non contiene un elenco di aule: " + nomefile);
+            }
+
+            return (ElencoAule) oggetto;
+        } catch (ClassNotFoundException ex) {
+            throw new IOException("Impossibile ricostruire l'elenco di aule da " + nomefile, ex);
+        }
     }
 
     /**
