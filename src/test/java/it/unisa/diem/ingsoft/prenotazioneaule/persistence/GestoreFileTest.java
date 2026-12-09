@@ -56,7 +56,8 @@ public class GestoreFileTest {
     }
 
     /**
-     * @brief Verifica che leggiDocenti recuperi i dati da un archivio OBJ valido.
+     * @brief Verifica che leggiDocenti recuperi i dati da un archivio OBJ
+     * valido.
      */
     @Test
     public void testLeggiDocentiDaFileObj() throws Exception {
@@ -84,7 +85,8 @@ public class GestoreFileTest {
     }
 
     /**
-     * @brief Verifica che leggiPrenotazioni recuperi una prenotazione con aula e docente.
+     * @brief Verifica che leggiPrenotazioni recuperi una prenotazione con aula
+     * e docente.
      */
     @Test
     public void testLeggiPrenotazioniDaFileObj() throws Exception {
@@ -122,7 +124,8 @@ public class GestoreFileTest {
     }
 
     /**
-     * @brief Verifica che salvaAule scriva un elenco leggibile in un nuovo file OBJ.
+     * @brief Verifica che salvaAule scriva un elenco leggibile in un nuovo file
+     * OBJ.
      */
     @Test
     public void testSalvaAuleInFileObj() throws Exception {
@@ -136,7 +139,7 @@ public class GestoreFileTest {
 
             ElencoAule elencoSalvato;
             try (FileInputStream stream = new FileInputStream(file.toFile());
-                 ObjectInputStream input = new ObjectInputStream(stream)) {
+                    ObjectInputStream input = new ObjectInputStream(stream)) {
                 elencoSalvato = (ElencoAule) input.readObject();
             }
 
@@ -155,7 +158,8 @@ public class GestoreFileTest {
     }
 
     /**
-     * @brief Verifica che salvaDocenti scriva un elenco leggibile in un nuovo file OBJ.
+     * @brief Verifica che salvaDocenti scriva un elenco leggibile in un nuovo
+     * file OBJ.
      */
     @Test
     public void testSalvaDocentiInFileObj() throws Exception {
@@ -169,7 +173,7 @@ public class GestoreFileTest {
 
             ElencoDocenti elencoSalvato;
             try (FileInputStream stream = new FileInputStream(file.toFile());
-                 ObjectInputStream input = new ObjectInputStream(stream)) {
+                    ObjectInputStream input = new ObjectInputStream(stream)) {
                 elencoSalvato = (ElencoDocenti) input.readObject();
             }
 
@@ -179,6 +183,49 @@ public class GestoreFileTest {
             assertNotNull(docenteSalvato);
             assertEquals("Mario", docenteSalvato.getNome());
             assertEquals("Rossi", docenteSalvato.getCognome());
+        } finally {
+            Files.deleteIfExists(file);
+            Files.deleteIfExists(cartella);
+        }
+    }
+
+    /**
+     * @brief Verifica che salvaPrenotazioni scriva una prenotazione con aula e
+     * docente.
+     */
+    @Test
+    public void testSalvaPrenotazioniInFileObj() throws Exception {
+        Aula aula = new Aula("A1", "Prima aula", 30, "Alfa", 2);
+        Docente docente = new Docente("Mario", "Rossi", "mario.rossi@unisa.it");
+        LocalDate data = LocalDate.of(2026, 12, 10);
+        LocalTime inizio = LocalTime.of(9, 0);
+        LocalTime fine = LocalTime.of(10, 0);
+
+        ElencoPrenotazioni prenotazioni = new ElencoPrenotazioni();
+        prenotazioni.inserisciPrenotazione(new Prenotazione(
+                data, inizio, fine, aula, docente, "Lezione", "Analisi", false));
+
+        Path cartella = Files.createTempDirectory("salva-prenotazioni-test-");
+        Path file = cartella.resolve("prenotazioni.obj");
+        try {
+            GestoreFile.salvaPrenotazioni(prenotazioni, file.toString());
+
+            ElencoPrenotazioni elencoSalvato;
+            try (FileInputStream stream = new FileInputStream(file.toFile());
+                    ObjectInputStream input = new ObjectInputStream(stream)) {
+                elencoSalvato = (ElencoPrenotazioni) input.readObject();
+            }
+
+            assertNotNull(elencoSalvato);
+            assertEquals(1, elencoSalvato.getNumeroPrenotazioni());
+            Prenotazione salvata = elencoSalvato.getElencoPrenotazioni().get(0);
+            assertEquals(data, salvata.getData());
+            assertEquals(inizio, salvata.getOraInizio());
+            assertEquals(fine, salvata.getOraFine());
+            assertEquals("Lezione", salvata.getTipoAttivita());
+            assertEquals("Analisi", salvata.getDenominazioneAttivita());
+            assertEquals("A1", salvata.getAula().getCodice());
+            assertEquals("mario.rossi@unisa.it", salvata.getDocente().getEmail());
         } finally {
             Files.deleteIfExists(file);
             Files.deleteIfExists(cartella);
