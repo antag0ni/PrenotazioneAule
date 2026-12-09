@@ -5,9 +5,19 @@
  */
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
+import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.Docente;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.Prenotazione;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -23,8 +33,13 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.converter.BooleanStringConverter;
+import javafx.util.converter.IntegerStringConverter;
+import javafx.util.converter.LocalDateStringConverter;
+import javafx.util.converter.LocalTimeStringConverter;
 
 /**
  * FXML Controller class
@@ -34,48 +49,100 @@ import javafx.stage.Stage;
 public class VistaPrenotazioniController implements Initializable {
 
     @FXML
-    private ComboBox<?> filtroAula;
+    private Button rimuoviFiltriBtn;
     @FXML
-    private ComboBox<?> filtroDocente;
+    private TableColumn<Prenotazione, LocalDate> dataClm;
     @FXML
-    private TableView<?> tabella;
+    private TableColumn<Prenotazione, String> aulaClm;
     @FXML
-    private TableColumn<?, ?> dataClm;
+    private TableColumn<Prenotazione, String> docenteClm;
     @FXML
-    private TableColumn<?, ?> aulaClm;
+    private TableColumn<Prenotazione, LocalTime> oraInizioClm;
     @FXML
-    private TableColumn<?, ?> docenteClm;
+    private TableColumn<Prenotazione, LocalTime> oraFineClm;
     @FXML
-    private Button future;
+    private TableColumn<Prenotazione, String> tipoClm;
     @FXML
-    private ComboBox<?> aula;
+    private TableColumn<Prenotazione, String> attivitaClm;
     @FXML
-    private ComboBox<?> docente;
+    private TableColumn<Prenotazione, Boolean> ricorrenteClm;
     @FXML
-    private TextField tipo;
+    private ComboBox<Aula> filtroAulaCmb;
     @FXML
-    private TextField titolo;
+    private ComboBox<Docente> filtroDocenteCmb;
     @FXML
-    private DatePicker data;
+    private TableView<Prenotazione> tabella;
     @FXML
-    private TextField oraInizio;
+    private Button cancellaSelezionataBtn;
     @FXML
-    private TextField oraFine;
+    private Button cancellaFutureBtn;
     @FXML
-    private CheckBox settimanale;
+    private ComboBox<Aula> aulaCmb;
     @FXML
-    private DatePicker termine;
-
+    private ComboBox<Docente> selezionaDocenteCmb;
+    @FXML
+    private TextField tipoAttivitaTfd;
+    @FXML
+    private TextField nomeAttivitaTfd;
+    @FXML
+    private DatePicker dataTfd;
+    @FXML
+    private TextField oraInizioTfd;
+    @FXML
+    private TextField oraFineTfd;
+    @FXML
+    private CheckBox ripetiOgniSettimanaChk;
+    @FXML
+    private TextField ripetiPerTfd;
+    @FXML
+    private Button prenotaBtn;
+    @FXML
+    private Button annullaBtn;
+    @FXML
+    private Button cercaDisponibilitaAuleBtn;
+    
+    private GestoreElenchi gestore;
+    
+    private ObservableList<Prenotazione> elencoPrenotazioniOsservabile = FXCollections.observableArrayList();
+    
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        tabella.setItems(elencoPrenotazioniOsservabile);
+        tabella.setEditable(true);
+        dataClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalDateStringConverter()));
+        aulaClm.setCellValueFactory(cellData ->  new SimpleStringProperty(cellData.getValue().getAula().getNome()));
+        docenteClm.setCellValueFactory(cellData ->  new SimpleStringProperty(cellData.getValue().getDocente().getNome()+cellData.getValue().getDocente().getCognome()));
+        oraInizioClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalTimeStringConverter()));
+        oraFineClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalTimeStringConverter()));
+        tipoClm.setCellFactory(TextFieldTableCell.forTableColumn());
+        attivitaClm.setCellFactory(TextFieldTableCell.forTableColumn());
+        ricorrenteClm.setCellFactory(TextFieldTableCell.forTableColumn(new BooleanStringConverter()));
+        
     }    
-
+    
+    /**
+     * @brief Aggiorna la Tabella con gli elementi presenti in prenotazioni
+     * 
+     * @param[in] prenotazioni Prenotazioni da visualizzare nella tabella.
+     */
     @FXML
-    private void aggiornaElenco(ActionEvent event) {
+    private void aggiornaTabella(List<Prenotazione> prenotazioni) {
+        elencoPrenotazioniOsservabile.setAll(prenotazioni);
+    }
+    
+    /**
+     * @brief Mostra una finestra di dialogo di errore.
+     *
+     * @param[in] messaggio Testo dell'errore da mostrare.
+     */
+    private void mostraErrore(String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
     @FXML
