@@ -124,12 +124,16 @@ public class GestoreFile {
     }
 
     /**
-     * @brief Salva su file una collection ELencoDocenti.
-     * @param docenti Una collection ElencoDocenti.
-     * @param nomefile Il nome del file su cui salvare la collezione.
+     * @brief Salva l'elenco dei docenti in un file OBJ.
+     * @param docenti Elenco dei docenti da salvare.
+     * @param nomefile Percorso del file di destinazione.
+     * @throws IOException Se la scrittura fallisce.
      */
-    public static void salvaDocenti(ElencoDocenti docenti, String nomefile) {
-        //todo
+    public static void salvaDocenti(ElencoDocenti docenti, String nomefile) throws IOException {
+        if (docenti == null) {
+            throw new IllegalArgumentException("L'elenco dei docenti è obbligatorio.");
+        }
+        scriviElenco(docenti, nomefile);
     }
 
     /**
