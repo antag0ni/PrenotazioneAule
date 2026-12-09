@@ -22,6 +22,8 @@ import java.time.LocalTime;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import java.io.IOException;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * @author guada
@@ -254,6 +256,22 @@ public class GestoreFileTest {
             }
         } finally {
             Files.deleteIfExists(file);
+            Files.deleteIfExists(cartella);
+        }
+    }
+
+    /**
+     * @brief Verifica che le letture segnalino un file mancante.
+     */
+    @Test
+    public void testLettureRifiutanoFileMancante() throws IOException {
+        Path cartella = Files.createTempDirectory("file-mancante-test-");
+        String nomefile = cartella.resolve("mancante.obj").toString();
+        try {
+            assertThrows(IOException.class, () -> GestoreFile.leggiAule(nomefile));
+            assertThrows(IOException.class, () -> GestoreFile.leggiDocenti(nomefile));
+            assertThrows(IOException.class, () -> GestoreFile.leggiPrenotazioni(nomefile));
+        } finally {
             Files.deleteIfExists(cartella);
         }
     }
