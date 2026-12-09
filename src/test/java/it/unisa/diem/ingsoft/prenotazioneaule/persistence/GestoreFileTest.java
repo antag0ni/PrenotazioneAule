@@ -24,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import java.io.IOException;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
  * @author guada
@@ -313,6 +314,29 @@ public class GestoreFileTest {
             assertThrows(IOException.class, () -> GestoreFile.leggiPrenotazioni(nomefile));
         } finally {
             Files.deleteIfExists(file);
+        }
+    }
+
+    /**
+     * @brief Verifica che i salvataggi rifiutino un elenco nullo prima di
+     * creare il file.
+     */
+    @Test
+    public void testSalvataggiRifiutanoElenchiNulli() throws IOException {
+        Path cartella = Files.createTempDirectory("elenco-nullo-test-");
+        Path file = cartella.resolve("archivio.obj");
+        try {
+            String nomefile = file.toString();
+            assertThrows(IllegalArgumentException.class,
+                    () -> GestoreFile.salvaAule(null, nomefile));
+            assertThrows(IllegalArgumentException.class,
+                    () -> GestoreFile.salvaDocenti(null, nomefile));
+            assertThrows(IllegalArgumentException.class,
+                    () -> GestoreFile.salvaPrenotazioni(null, nomefile));
+            assertFalse(Files.exists(file));
+        } finally {
+            Files.deleteIfExists(file);
+            Files.deleteIfExists(cartella);
         }
     }
 }
