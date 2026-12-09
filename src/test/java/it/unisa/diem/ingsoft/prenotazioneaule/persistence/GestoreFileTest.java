@@ -231,4 +231,30 @@ public class GestoreFileTest {
             Files.deleteIfExists(cartella);
         }
     }
+
+    /**
+     * @brief Verifica che il secondo salvataggio sostituisca il contenuto
+     * precedente.
+     */
+    @Test
+    public void testSecondoSalvataggioSovrascriveFileObj() throws Exception {
+        ElencoDocenti docenti = new ElencoDocenti();
+        docenti.inserisciDocente(new Docente("Mario", "Rossi", "mario.rossi@unisa.it"));
+
+        Path cartella = Files.createTempDirectory("sovrascrittura-test-");
+        Path file = cartella.resolve("docenti.obj");
+        try {
+            GestoreFile.salvaDocenti(docenti, file.toString());
+            GestoreFile.salvaDocenti(new ElencoDocenti(), file.toString());
+
+            try (FileInputStream stream = new FileInputStream(file.toFile());
+                    ObjectInputStream input = new ObjectInputStream(stream)) {
+                ElencoDocenti elencoSalvato = (ElencoDocenti) input.readObject();
+                assertEquals(0, elencoSalvato.getNumeroDocenti());
+            }
+        } finally {
+            Files.deleteIfExists(file);
+            Files.deleteIfExists(cartella);
+        }
+    }
 }
