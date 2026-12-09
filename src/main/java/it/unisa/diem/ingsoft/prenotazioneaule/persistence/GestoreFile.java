@@ -150,11 +150,16 @@ public class GestoreFile {
     }
 
     /**
-     * @brief Salva su file una collection ELencoPrenotazioni.
-     * @param prenotazioni Una collection ElencoPrenotazioni.
-     * @param nomefile Il nome del file su cui salvare la collezione.
+     * @brief Salva l'elenco delle prenotazioni in un file OBJ.
+     * @param prenotazioni Elenco delle prenotazioni da salvare.
+     * @param nomefile Percorso del file di destinazione.
+     * @throws IOException Se la scrittura fallisce.
      */
-    public static void salvaPrenotazioni(ElencoPrenotazioni prenotazioni, String nomefile) {
-        //todo
+    public static void salvaPrenotazioni(ElencoPrenotazioni prenotazioni, String nomefile)
+            throws IOException {
+        if (prenotazioni == null) {
+            throw new IllegalArgumentException("L'elenco delle prenotazioni è obbligatorio.");
+        }
+        scriviElenco(prenotazioni, nomefile);
     }
 }
