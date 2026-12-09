@@ -8,9 +8,7 @@ package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
-import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
-import it.unisa.diem.ingsoft.prenotazioneaule.persistence.GestoreFile;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -24,6 +22,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.TextFieldTableCell;
+import javafx.util.converter.IntegerStringConverter;
 
 /**
  * FXML Controller class
@@ -71,8 +71,6 @@ public class VistaAuleController implements Initializable {
     @FXML
     private TableColumn<Aula, Integer> capienzaClm;
     
-    // DA MODIFICARE CON GESTORE ELENCHI
-    // private final ElencoAule elencoAule = new ElencoAule();
     
     private GestoreElenchi gestore;
     
@@ -84,10 +82,13 @@ public class VistaAuleController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         tabella.setItems(elencoAuleOsservabile);
-        // DA MODIFICARE CON GESTORE ELENCHI
-        
-    }    
-    
+        tabella.setEditable(true);
+        nomeClm.setCellFactory(TextFieldTableCell.forTableColumn());
+        edificioClm.setCellFactory(TextFieldTableCell.forTableColumn());
+        pianoClm.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
+        capienzaClm.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
+    }
+
     private void aggiornaTabella(List<Aula> aule) {
         elencoAuleOsservabile.setAll(aule);
     }
@@ -149,7 +150,6 @@ public class VistaAuleController implements Initializable {
         try {
             int cap = Integer.parseInt(capienza.getText().trim());
             int pi = Integer.parseInt(piano.getText().trim());
-            // DA MODIFICARE CON GESTORE ELENCHI
             gestore.elencoAule.inserisciAula(new Aula(codice.getText(), nome.getText(), cap, edificio.getText(), pi));
             aggiornaTabella(gestore.elencoAule.getAule());
             clearFields();
@@ -167,11 +167,12 @@ public class VistaAuleController implements Initializable {
             mostraErrore("Seleziona un'aula da eliminare.");
             return;
         }
-        
+        /*
         if (gestore.isAssociata(a)) {
             mostraErrore("Impossibile eliminare un'aula assoiciata ad una prentazione.");
+            return;
         }
-        
+        */
         try {
             gestore.elencoAule.rimuoviAula(a.getCodice());
             elencoAuleOsservabile.remove(a);   // mantiene il filtro di ricerca attivo
@@ -186,20 +187,39 @@ public class VistaAuleController implements Initializable {
         clearFields();
     }
 
+    private void applicaModifica(Aula a, String nome, String edificio, int piano, int capienza) {
+        try {
+            gestore.elencoAule.modificaAula(a.getCodice(), nome, edificio, piano, capienza);
+        } catch (ElementoNonTrovatoException | IllegalArgumentException ex) {
+            mostraErrore(ex.getMessage());
+        } finally {
+            tabella.refresh();
+        }
+    }
+
     @FXML
     private void aggiornaNome(TableColumn.CellEditEvent<Aula, String> event) {
+        Aula a = event.getRowValue();
+        applicaModifica(a, event.getNewValue(), a.getEdificio(), a.getPiano(), a.getCapienza());
+        
     }
 
     @FXML
     private void aggiornaEdificio(TableColumn.CellEditEvent<Aula, String> event) {
+        Aula a = event.getRowValue();
+        applicaModifica(a, a.getNome(), event.getNewValue(), a.getPiano(), a.getCapienza());
     }
 
     @FXML
     private void aggiornaPiano(TableColumn.CellEditEvent<Aula, Integer> event) {
+        Aula a = event.getRowValue();
+        applicaModifica(a, a.getNome(), a.getEdificio(), event.getNewValue(), a.getCapienza());
     }
 
     @FXML
     private void aggiornaCapienza(TableColumn.CellEditEvent<Aula, Integer> event) {
+        Aula a = event.getRowValue();
+        applicaModifica(a, a.getNome(), a.getEdificio(), a.getPiano(), event.getNewValue());
     }
     
 }
