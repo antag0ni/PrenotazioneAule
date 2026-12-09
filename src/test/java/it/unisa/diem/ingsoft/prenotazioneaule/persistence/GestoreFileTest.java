@@ -153,4 +153,35 @@ public class GestoreFileTest {
             Files.deleteIfExists(cartella);
         }
     }
+
+    /**
+     * @brief Verifica che salvaDocenti scriva un elenco leggibile in un nuovo file OBJ.
+     */
+    @Test
+    public void testSalvaDocentiInFileObj() throws Exception {
+        ElencoDocenti docenti = new ElencoDocenti();
+        docenti.inserisciDocente(new Docente("Mario", "Rossi", "mario.rossi@unisa.it"));
+
+        Path cartella = Files.createTempDirectory("salva-docenti-test-");
+        Path file = cartella.resolve("docenti.obj");
+        try {
+            GestoreFile.salvaDocenti(docenti, file.toString());
+
+            ElencoDocenti elencoSalvato;
+            try (FileInputStream stream = new FileInputStream(file.toFile());
+                 ObjectInputStream input = new ObjectInputStream(stream)) {
+                elencoSalvato = (ElencoDocenti) input.readObject();
+            }
+
+            assertNotNull(elencoSalvato);
+            assertEquals(1, elencoSalvato.getNumeroDocenti());
+            Docente docenteSalvato = elencoSalvato.cercaPerEmail("mario.rossi@unisa.it");
+            assertNotNull(docenteSalvato);
+            assertEquals("Mario", docenteSalvato.getNome());
+            assertEquals("Rossi", docenteSalvato.getCognome());
+        } finally {
+            Files.deleteIfExists(file);
+            Files.deleteIfExists(cartella);
+        }
+    }
 }
