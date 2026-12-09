@@ -35,13 +35,13 @@
         <TableView id="tabella-docenti" fx:id="tabella" VBox.vgrow="ALWAYS">
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
             <columns>
-                <TableColumn prefWidth="300.0" sortable="false" text="E-mail">
+                <TableColumn fx:id="emailClmn" prefWidth="300.0" text="E-mail">
                     <cellValueFactory><PropertyValueFactory property="email" /></cellValueFactory>
                 </TableColumn>
-                <TableColumn prefWidth="180.0" sortable="false" text="Cognome">
+                <TableColumn fx:id="cognomeClmn" editable="false" prefWidth="180.0" text="Cognome">
                     <cellValueFactory><PropertyValueFactory property="cognome" /></cellValueFactory>
                 </TableColumn>
-                <TableColumn prefWidth="180.0" sortable="false" text="Nome">
+                <TableColumn fx:id="nomeClmn" prefWidth="180.0" text="Nome">
                     <cellValueFactory><PropertyValueFactory property="nome" /></cellValueFactory>
                 </TableColumn>
             </columns>
@@ -73,7 +73,7 @@
         </GridPane>
         <HBox spacing="8.0">
             <children>
-                <Button id="salva-docente" onAction="#salva" styleClass="primary" text="Aggiungi" />
+                <Button id="salva-docente" fx:id="salvaBtn" onAction="#salva" styleClass="primary" text="Aggiungi" />
                 <Button id="nuovo-docente" onAction="#annulla" text="Annulla">
                     <tooltip>
                   <Tooltip text="Svuota il modulo e deseleziona la riga" />
