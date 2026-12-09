@@ -149,7 +149,7 @@
 
                         <Label text="Data" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
-                        <DatePicker id="data-prenotazione" fx:id="dataTfd" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <DatePicker id="data-prenotazione" fx:id="dataDp" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                         <Label text="Ora inizio" GridPane.columnIndex="0" GridPane.rowIndex="3" />
 
