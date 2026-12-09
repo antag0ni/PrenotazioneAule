@@ -190,8 +190,7 @@ public class ElencoDocentiTest {
         assertEquals("Rossi", rossi.getCognome());
     }
 
-    @Disabled("Fallisce: i controlli == null sono dopo trim(), quindi si ottiene "
-            + "una NullPointerException invece di IllegalArgumentException")
+    
     @Test
     public void testModificaDocenteNomeNull() throws Exception {
         elenco.inserisciDocente(rossi);
@@ -249,8 +248,7 @@ public class ElencoDocentiTest {
         assertTrue(elenco.getDocenti().contains(bianchi));
     }
 
-    @Disabled("Fallisce: rimuoviDocente usa Map.remove e non lancia mai "
-            + "ElementoNonTrovatoException, come invece dichiara il Javadoc")
+    
     @Test
     public void testRimuoviDocenteNonPresenteLanciaEccezione() {
         assertThrows(ElementoNonTrovatoException.class, () -> elenco.rimuoviDocente(rossi));
