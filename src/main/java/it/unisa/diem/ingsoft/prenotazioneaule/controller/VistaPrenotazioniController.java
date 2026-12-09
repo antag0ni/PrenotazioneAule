@@ -5,6 +5,7 @@
  */
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Docente;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
@@ -15,6 +16,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -181,7 +184,26 @@ public class VistaPrenotazioniController implements Initializable {
         aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
     }
     
-    
+    /**
+     * @brief Cerca le prenotazioni per Aula, Docente.
+     *
+     * I criteri vuoti vengono ignorati.
+     *
+     * @param[in] event Evento generato da uno dei ComboBox aula o docente.
+     */
+    @FXML
+    private void cerca(ActionEvent event) {
+        
+        Aula cercaAula = filtroAulaCmb.getValue();
+        
+        Docente cercaDocente = filtroDocenteCmb.getValue();
+        
+        try {
+            aggiornaTabella(gestore.elencoPrenotazioni.cerca(cercaAula,cercaDocente));
+        } catch (ElementoNonTrovatoException | IllegalArgumentException ex) {
+            aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
+        }
+    }
 
     @FXML
     private void rimuoviFiltri(ActionEvent event) {
