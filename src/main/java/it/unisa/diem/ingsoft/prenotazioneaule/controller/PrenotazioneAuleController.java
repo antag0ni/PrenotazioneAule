@@ -38,6 +38,8 @@ public class PrenotazioneAuleController implements Initializable {
     
     @FXML
     private VistaAuleController auleController;
+    @FXML
+    private VistaDocentiController docentiController;
 
     /**
      * Initializes the controller class.
@@ -55,6 +57,7 @@ public class PrenotazioneAuleController implements Initializable {
         gestoreElenchi = new GestoreElenchi(aule, docenti, prenotazioni);
         
         auleController.setGestore(gestoreElenchi);
+        docentiController.setGestore(gestoreElenchi);
     }    
 
     @FXML
