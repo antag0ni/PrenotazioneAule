@@ -250,9 +250,21 @@ public class ElencoPrenotazioni implements Serializable {
     public Prenotazione cercaPrenotazione(Aula aula, LocalDate data,
             LocalTime oraInizio)
             throws ElementoNonTrovatoException {
-        // TO-DO
+        // #CONTROLLO IOException
+        if(aula == null || data == null || oraInizio == null)
+            throw new IllegalArgumentException(
+                "I parametri non possono essere null!"
+            );
+        //Ricerca di una prenotazione corrispondente
+        Prenotazione pTrovata = elencoPrenotazioni.stream().filter(p -> p.getAula().equals(aula) && p.getData().equals(data) && p.getOraInizio().equals(oraInizio)).findFirst().orElse(null);
+        // #CONTROLLO ElementoNonTrovatoException
+        if(pTrovata == null)
+            throw new ElementoNonTrovatoException(
+                "Non esiste in elenco una prenotazione con queste caratteristiche!"
+            );
+        //Restituisco prenotazione corrispondente
+        return pTrovata;
         
-        return null;
     }
 
     /**

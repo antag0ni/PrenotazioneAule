@@ -437,17 +437,45 @@ public class ElencoPrenotazioniTest {
      * Test of cercaPrenotazione method, of class ElencoPrenotazioni.
      */
     @Test
-    public void testCercaPrenotazione() throws Exception {
-        System.out.println("cercaPrenotazione");
-        Aula aula = null;
-        LocalDate data = null;
-        LocalTime oraInizio = null;
-        ElencoPrenotazioni instance = new ElencoPrenotazioni();
-        Prenotazione expResult = null;
-        Prenotazione result = instance.cercaPrenotazione(aula, data, oraInizio);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testCercaPrenotazione_Valida() throws Exception {
+        
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
+        
+        Prenotazione pTrovata;
+        
+        pTrovata=assertDoesNotThrow( () ->(
+                elencoPrenotazioni1.cercaPrenotazione(prenotazione1.getAula(), prenotazione1.getData(), prenotazione1.getOraInizio())
+            )
+        );
+        
+        assertEquals(pTrovata,prenotazione1);
+        
+    }
+    
+    @Test
+    public void testCercaPrenotazione_Null() throws Exception {
+        
+        assertThrows(IllegalArgumentException.class, () ->
+                elencoPrenotazioni1.cercaPrenotazione(null, prenotazione1.getData(), prenotazione1.getOraInizio())
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+            elencoPrenotazioni1.cercaPrenotazione(prenotazione1.getAula(), null, prenotazione1.getOraInizio())
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+            elencoPrenotazioni1.cercaPrenotazione(prenotazione1.getAula(), prenotazione1.getData(), null)
+        );
+
+    }
+    
+    @Test
+    public void testCercaPrenotazione_ElementoNonTrovato(){
+        
+        assertThrows(ElementoNonTrovatoException.class, () ->
+            elencoPrenotazioni1.cercaPrenotazione(prenotazione1.getAula(), prenotazione1.getData(), prenotazione1.getOraInizio())
+        );
+        
     }
 
     /**
