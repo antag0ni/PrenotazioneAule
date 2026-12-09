@@ -9,12 +9,10 @@ import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoExcep
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.SovrapposizioneException;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -40,13 +38,10 @@ public class ElencoPrenotazioniTest {
     private Prenotazione prenotazione1;
     private Prenotazione prenotazioneSovrapponente1;
     private Prenotazione prenotazione2;
-    private Prenotazione prenotazioneNull;
     private Prenotazione prenotazioneRicorrente;
     private Prenotazione prenotazioneDuplicata;
     private Prenotazione prenotazioneConflittuale;
     private Prenotazione prenotazioneModificata;
-    private Prenotazione prenotazioneModificaDuplicata;
-    private Prenotazione prenotazioneModificaSovrapposta;
     
     public ElencoPrenotazioniTest() {
     }
@@ -89,7 +84,7 @@ public class ElencoPrenotazioniTest {
             false
         );
         
-        Prenotazione prenotazioneConflittuale = new Prenotazione(
+        prenotazioneConflittuale = new Prenotazione(
             LocalDate.of(2026, 12, 10),
             LocalTime.of(14, 30),
             LocalTime.of(15, 30),
@@ -147,30 +142,7 @@ public class ElencoPrenotazioniTest {
             "Reti di calcolatori",
             false
         );
-
-        // Prenotazione che rappresenta un duplicato
-        prenotazioneModificaDuplicata = new Prenotazione(
-            LocalDate.of(2026, 12, 10),
-            LocalTime.of(10, 0),
-            LocalTime.of(11, 0),
-            aula1,
-            docente1,
-            "Lezione",
-            "Programmazione Java",
-            false
-        );
-
-        // Prenotazione che si sovrappone alla nuova prenotazione
-        prenotazioneModificaSovrapposta = new Prenotazione(
-            LocalDate.of(2026, 12, 10),
-            LocalTime.of(10, 30),
-            LocalTime.of(11, 30),
-            aula1,
-            docente2,
-            "Lezione",
-            "Basi di dati",
-            false
-        );
+        
     }
     
     @AfterAll
