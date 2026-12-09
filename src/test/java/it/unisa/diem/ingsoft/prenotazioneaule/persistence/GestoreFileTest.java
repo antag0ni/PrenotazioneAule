@@ -6,7 +6,9 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.persistence;
 
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.Docente;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoDocenti;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
@@ -42,6 +44,34 @@ public class GestoreFileTest {
             assertEquals(30, aulaLetta.getCapienza());
             assertEquals("Alfa", aulaLetta.getEdificio());
             assertEquals(2, aulaLetta.getPiano());
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
+
+    /**
+     * @brief Verifica che leggiDocenti recuperi i dati da un archivio OBJ valido.
+     */
+    @Test
+    public void testLeggiDocentiDaFileObj() throws Exception {
+        ElencoDocenti docenti = new ElencoDocenti();
+        docenti.inserisciDocente(new Docente("Mario", "Rossi", "mario.rossi@unisa.it"));
+
+        Path file = Files.createTempFile("docenti-test-", ".obj");
+        try {
+            try (ObjectOutputStream output = new ObjectOutputStream(
+                    new FileOutputStream(file.toFile()))) {
+                output.writeObject(docenti);
+            }
+
+            ElencoDocenti elencoLetto = GestoreFile.leggiDocenti(file.toString());
+
+            assertNotNull(elencoLetto);
+            assertEquals(1, elencoLetto.getNumeroDocenti());
+            Docente docenteLetto = elencoLetto.cercaPerEmail("mario.rossi@unisa.it");
+            assertNotNull(docenteLetto);
+            assertEquals("Mario", docenteLetto.getNome());
+            assertEquals("Rossi", docenteLetto.getCognome());
         } finally {
             Files.deleteIfExists(file);
         }
