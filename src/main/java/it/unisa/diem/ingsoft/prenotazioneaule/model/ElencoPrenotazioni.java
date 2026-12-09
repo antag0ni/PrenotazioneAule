@@ -296,13 +296,22 @@ public class ElencoPrenotazioni implements Serializable {
      * @param[in] aula Aula di cui si vogliono ottenere le prenotazioni.
      * @return Lista delle prenotazioni dell'aula indicata. La lista è vuota se
      * l'aula non ha alcuna prenotazione.
-     * @throws ElementoNonTrovatoException Se l'aula indicata non esiste.
      * @throws IllegalArgumentException Se l'aula è null.
      */
     public List<Prenotazione> cercaPerAula(Aula aula)
             throws ElementoNonTrovatoException {
-        // TO-DO
-        return null;
+        
+        // #CONTROLLO Null
+        if(aula == null)
+            throw new IllegalArgumentException(
+                "Aula non può essere null!"
+            );
+        
+        // Creazione lista filtrata per Aula
+        List<Prenotazione> elencoDiAula = elencoPrenotazioni.stream().filter(p -> p.getAula().equals(aula)).collect(Collectors.toList());
+        
+        return elencoDiAula;
+        
     }
 
     /**
