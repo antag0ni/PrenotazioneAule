@@ -15,71 +15,77 @@ import java.io.EOFException;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 /**
  *
  * @author Vincenzo
  */
 public class GestoreFile {
-   
+
     /**
      * @brief Costruttore della classe GestoreFile.
      * @return Un oggetto GestoreFile.
      */
-    public GestoreFile(){
+    public GestoreFile() {
     }
-    
+
     /**
      * @brief Costruisce una collection ElencoDocenti a partire da un file.
      * @param[in] nomefile Nome del file con cui popolare la collection.
      */
-    public static ElencoDocenti leggiDocenti(String nomefile){
+    public static ElencoDocenti leggiDocenti(String nomefile) {
         //todo
         return null;
     }
-    
+
     /**
      * @brief Costruisce una collection ElencoAule a partire da un file.
      * @param[in] nomefile Nome del file con cui popolare la collection.
      */
-    public static ElencoAule leggiAule(String nomefile){
+    public static ElencoAule leggiAule(String nomefile) {
         //todo
         return null;
     }
-    
-     /**
-     * @brief Costruisce una collection incapsulata ElencoPrenoazioni a partire da un file.
+
+    /**
+     * @brief Costruisce una collection incapsulata ElencoPrenoazioni a partire
+     * da un file.
      * @param[in] nomefile Nome del file con cui popolare la collection.
      */
-    public static ElencoPrenotazioni leggiPrenotazioni(String nomefile){
+    public static ElencoPrenotazioni leggiPrenotazioni(String nomefile) {
         //todo
         return null;
     }
-    
+
     /**
      * @brief Salva su file una collection ELencoDocenti.
      * @param docenti Una collection ElencoDocenti.
      * @param nomefile Il nome del file su cui salvare la collezione.
      */
-    public static void salvaDocenti(ElencoDocenti docenti, String nomefile){
+    public static void salvaDocenti(ElencoDocenti docenti, String nomefile) {
         //todo
     }
-    
+
     /**
      * @brief Salva su file una collection ELencoAule.
      * @param aule Una collection ElencoAule.
      * @param nomefile Il nome del file su cui salvare la collezione.
      */
-    public static void salvaAule(ElencoAule aule, String nomefile){
+    public static void salvaAule(ElencoAule aule, String nomefile) {
         //todo
     }
-    
+
     /**
      * @brief Salva su file una collection ELencoPrenotazioni.
      * @param prenotazioni Una collection ElencoPrenotazioni.
      * @param nomefile Il nome del file su cui salvare la collezione.
      */
-    public static void salvaPrenotazioni(ElencoPrenotazioni prenotazioni, String nomefile){
+    public static void salvaPrenotazioni(ElencoPrenotazioni prenotazioni, String nomefile) {
         //todo
     }
 }
