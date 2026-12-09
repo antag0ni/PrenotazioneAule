@@ -9,6 +9,7 @@ import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoExcept
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoInUsoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Docente;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoDocenti;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
 import java.net.URL;
 import java.util.ArrayList;
@@ -43,24 +44,24 @@ public class VistaDocentiController implements Initializable {
     @FXML
     private TextField email;
     
-    private GestoreElenchi gestore;
+    private ElencoDocenti gestore;
     
     /**
      * @brief Metodo setter per l'attributo GestoreElenchi del controller, chiamando la mostraTutti() per popolare la tabella.
      * @param[in] gestore Il riferimento al GestoreElenchi.
      */
-    public void setGestore(GestoreElenchi gestore){
+    public void setGestore(ElencoDocenti gestore){
        this.gestore=gestore;
        mostraTutti(null);
     }
     
     /**
-     * @brif Inizializza la vista della tabella dei Docenti.
+     * @brief Mostra tutti i Docenti.
      * @param e Evento.
      */
     @FXML
     private void mostraTutti(ActionEvent e){
-        tabella.setItems(FXCollections.observableArrayList(gestore.getElencoDocenti().getDocenti()));
+        tabella.setItems(FXCollections.observableArrayList(gestore.getDocenti()));
     }
     /**
      * Initializes the controller class.
@@ -89,9 +90,9 @@ public class VistaDocentiController implements Initializable {
         List<Docente> risultatiCerca=new ArrayList<>();
         try{
             if(!identificativo.getText().trim().isEmpty()){
-                risultatiCerca.add(gestore.getElencoDocenti().cercaPerEmail(identificativo.getText()));
+                risultatiCerca.add(gestore.cercaPerEmail(identificativo.getText()));
             } else{
-                risultatiCerca=gestore.getElencoDocenti().cercaPerCognome(cercaCognome.getText());
+                risultatiCerca=gestore.cercaPerCognome(cercaCognome.getText());
             }
         } catch(ElementoNonTrovatoException ex){
         //mostra tabella
@@ -114,7 +115,7 @@ public class VistaDocentiController implements Initializable {
             }
             //popolo la tabella
             mostraTutti(null);
-            nuovo(null);
+            annulla(null);
         } catch (IllegalArgumentException | ElementoDuplicatoException | ElementoNonTrovatoException ex){}
     }
 
@@ -125,17 +126,15 @@ public class VistaDocentiController implements Initializable {
         try {
             gestore.rimuoviDocente(d);
             mostraTutti(null);
-            nuovo(null);
-        } catch (ElementoInUsoException ex) {
+            annulla(null);
+        } catch (Exception ex) {
             new Alert(Alert.AlertType.ERROR,
                 "Impossibile eliminare: il docente ha prenotazioni associate.").showAndWait();
-        } catch (ElementoNonTrovatoException ex) {
-            new Alert(Alert.AlertType.ERROR, "Docente non trovato.").showAndWait();
-    }
+        }
     }
 
     @FXML
-    private void nuovo(ActionEvent event) {
+    private void annulla(ActionEvent event) {
         tabella.getSelectionModel().clearSelection();
         nome.clear(); cognome.clear(); email.clear();
         email.setDisable(false);
