@@ -9,6 +9,8 @@ import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoExcept
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
+import it.unisa.diem.ingsoft.prenotazioneaule.persistence.GestoreFile;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -70,7 +72,9 @@ public class VistaAuleController implements Initializable {
     private TableColumn<Aula, Integer> capienzaClm;
     
     // DA MODIFICARE CON GESTORE ELENCHI
-    private final ElencoAule elencoAule = new ElencoAule();
+    // private final ElencoAule elencoAule = new ElencoAule();
+    
+    private GestoreElenchi gestore;
     
     private ObservableList<Aula> elencoAuleOsservabile = FXCollections.observableArrayList();
     
@@ -81,7 +85,7 @@ public class VistaAuleController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         tabella.setItems(elencoAuleOsservabile);
         // DA MODIFICARE CON GESTORE ELENCHI
-        aggiornaTabella(elencoAule.getAule());
+        
     }    
     
     private void aggiornaTabella(List<Aula> aule) {
@@ -102,6 +106,11 @@ public class VistaAuleController implements Initializable {
         edificio.clear();
         piano.clear();
         codice.requestFocus();
+    }
+    
+    public void setGestore(GestoreElenchi gestore) {
+        this.gestore = gestore;
+        aggiornaTabella(gestore.elencoAule.getAule());
     }
 
     @FXML
@@ -124,7 +133,7 @@ public class VistaAuleController implements Initializable {
                 return;
             }
         }
-        aggiornaTabella(elencoAule.cerca(cercaCodice.getText(), cercaNome.getText(), capienzaMinima));
+        aggiornaTabella(gestore.elencoAule.cerca(cercaCodice.getText(), cercaNome.getText(), capienzaMinima));
     }
 
     @FXML
@@ -132,7 +141,7 @@ public class VistaAuleController implements Initializable {
         cercaNome.clear();
         cercaCodice.clear();
         minimo.clear();
-        aggiornaTabella(elencoAule.getAule());
+        aggiornaTabella(gestore.elencoAule.getAule());
     }
 
     @FXML
@@ -141,8 +150,8 @@ public class VistaAuleController implements Initializable {
             int cap = Integer.parseInt(capienza.getText().trim());
             int pi = Integer.parseInt(piano.getText().trim());
             // DA MODIFICARE CON GESTORE ELENCHI
-            elencoAule.inserisciAula(new Aula(codice.getText(), nome.getText(), cap, edificio.getText(), pi));
-            aggiornaTabella(elencoAule.getAule());
+            gestore.elencoAule.inserisciAula(new Aula(codice.getText(), nome.getText(), cap, edificio.getText(), pi));
+            aggiornaTabella(gestore.elencoAule.getAule());
             clearFields();
         } catch (NumberFormatException ex) {
             mostraErrore("Piano e capienza devono essere numeri interi.");
@@ -158,8 +167,13 @@ public class VistaAuleController implements Initializable {
             mostraErrore("Seleziona un'aula da eliminare.");
             return;
         }
+        
+        if (gestore.isAssociata(a)) {
+            mostraErrore("Impossibile eliminare un'aula assoiciata ad una prentazione.");
+        }
+        
         try {
-            elencoAule.rimuoviAula(a.getCodice());
+            gestore.elencoAule.rimuoviAula(a.getCodice());
             elencoAuleOsservabile.remove(a);   // mantiene il filtro di ricerca attivo
         } catch (ElementoNonTrovatoException ex) {
             mostraErrore(ex.getMessage());
