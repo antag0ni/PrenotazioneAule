@@ -294,4 +294,25 @@ public class GestoreFileTest {
             Files.deleteIfExists(file);
         }
     }
+
+    /**
+     * @brief Verifica che le letture rifiutino un oggetto di tipo inatteso.
+     */
+    @Test
+    public void testLettureRifiutanoTipoErrato() throws IOException {
+        Path file = Files.createTempFile("tipo-errato-test-", ".obj");
+        try {
+            try (ObjectOutputStream output = new ObjectOutputStream(
+                    new FileOutputStream(file.toFile()))) {
+                output.writeObject("Questo oggetto è una stringa");
+            }
+
+            String nomefile = file.toString();
+            assertThrows(IOException.class, () -> GestoreFile.leggiAule(nomefile));
+            assertThrows(IOException.class, () -> GestoreFile.leggiDocenti(nomefile));
+            assertThrows(IOException.class, () -> GestoreFile.leggiPrenotazioni(nomefile));
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
 }
