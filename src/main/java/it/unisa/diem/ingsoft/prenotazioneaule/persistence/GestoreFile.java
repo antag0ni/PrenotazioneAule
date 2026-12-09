@@ -12,8 +12,10 @@ import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoDocenti;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoPrenotazioni;
 import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.EOFException;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -111,12 +113,44 @@ public class GestoreFile {
     }
 
     /**
-     * @brief Salva su file una collection ELencoAule.
-     * @param aule Una collection ElencoAule.
-     * @param nomefile Il nome del file su cui salvare la collezione.
+     * @brief Salva l'elenco delle aule in un file OBJ.
+     * @param aule Elenco delle aule da salvare.
+     * @param nomefile Percorso del file di destinazione.
+     * @throws IllegalArgumentException Se l'elenco manca o il percorso non è
+     * valido.
+     * @throws IOException Se la scrittura o la sostituzione del file fallisce.
      */
-    public static void salvaAule(ElencoAule aule, String nomefile) {
-        //todo
+    public static void salvaAule(ElencoAule aule, String nomefile) throws IOException {
+        if (aule == null) {
+            throw new IllegalArgumentException("L'elenco delle aule è obbligatorio.");
+        }
+        if (nomefile == null || nomefile.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il percorso del file è obbligatorio.");
+        }
+
+        Path destinazione = Paths.get(nomefile).toAbsolutePath();
+        Path cartella = destinazione.getParent();
+        if (cartella == null) {
+            throw new IOException("Il percorso non indica un file: " + nomefile);
+        }
+        Path temporaneo = Files.createTempFile(cartella, "aule-", ".tmp");
+
+        try {
+            try (BufferedOutputStream buffer = new BufferedOutputStream(
+                    new FileOutputStream(temporaneo.toFile()));
+                    ObjectOutputStream output = new ObjectOutputStream(buffer)) {
+                output.writeObject(aule);
+            }
+
+            Files.move(temporaneo, destinazione, StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException | RuntimeException ex) {
+            try {
+                Files.deleteIfExists(temporaneo);
+            } catch (IOException | RuntimeException errorePulizia) {
+                ex.addSuppressed(errorePulizia);
+            }
+            throw ex;
+        }
     }
 
     /**
