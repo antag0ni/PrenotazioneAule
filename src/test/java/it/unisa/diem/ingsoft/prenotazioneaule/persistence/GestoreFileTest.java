@@ -9,10 +9,14 @@ import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Docente;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoDocenti;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoPrenotazioni;
+import it.unisa.diem.ingsoft.prenotazioneaule.model.Prenotazione;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -72,6 +76,44 @@ public class GestoreFileTest {
             assertNotNull(docenteLetto);
             assertEquals("Mario", docenteLetto.getNome());
             assertEquals("Rossi", docenteLetto.getCognome());
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
+
+    /**
+     * @brief Verifica che leggiPrenotazioni recuperi una prenotazione con aula e docente.
+     */
+    @Test
+    public void testLeggiPrenotazioniDaFileObj() throws Exception {
+        Aula aula = new Aula("A1", "Prima aula", 30, "Alfa", 2);
+        Docente docente = new Docente("Mario", "Rossi", "mario.rossi@unisa.it");
+        LocalDate data = LocalDate.of(2026, 12, 10);
+        LocalTime inizio = LocalTime.of(9, 0);
+        LocalTime fine = LocalTime.of(10, 0);
+
+        ElencoPrenotazioni prenotazioni = new ElencoPrenotazioni();
+        prenotazioni.inserisciPrenotazione(new Prenotazione(
+                data, inizio, fine, aula, docente, "Lezione", "Analisi", false));
+
+        Path file = Files.createTempFile("prenotazioni-test-", ".obj");
+        try {
+            try (ObjectOutputStream output = new ObjectOutputStream(
+                    new FileOutputStream(file.toFile()))) {
+                output.writeObject(prenotazioni);
+            }
+
+            ElencoPrenotazioni elencoLetto = GestoreFile.leggiPrenotazioni(file.toString());
+
+            assertNotNull(elencoLetto);
+            assertEquals(1, elencoLetto.getNumeroPrenotazioni());
+            Prenotazione letta = elencoLetto.getElencoPrenotazioni().get(0);
+            assertEquals(data, letta.getData());
+            assertEquals(inizio, letta.getOraInizio());
+            assertEquals(fine, letta.getOraFine());
+            assertEquals("Analisi", letta.getDenominazioneAttivita());
+            assertEquals("A1", letta.getAula().getCodice());
+            assertEquals("mario.rossi@unisa.it", letta.getDocente().getEmail());
         } finally {
             Files.deleteIfExists(file);
         }
