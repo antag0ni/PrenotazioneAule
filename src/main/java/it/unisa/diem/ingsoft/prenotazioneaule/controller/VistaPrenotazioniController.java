@@ -85,7 +85,7 @@ public class VistaPrenotazioniController implements Initializable {
     @FXML
     private TextField nomeAttivitaTfd;
     @FXML
-    private DatePicker dataTfd;
+    private DatePicker dataDp;
     @FXML
     private TextField oraInizioTfd;
     @FXML
@@ -143,6 +143,21 @@ public class VistaPrenotazioniController implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
         alert.showAndWait();
+    }
+    
+    /**
+     * @brief Svuota i campi di inserimento.
+     */
+    private void clearFieldsInserimento() {
+        tipoAttivitaTfd.clear();
+        nomeAttivitaTfd.clear();
+        dataDp.setValue(null);
+        oraInizioTfd.clear();
+        oraFineTfd.clear();
+        ripetiPerTfd.clear();
+        aulaCmb.setValue(null);
+        selezionaDocenteCmb.setValue(null);
+        
     }
 
     @FXML

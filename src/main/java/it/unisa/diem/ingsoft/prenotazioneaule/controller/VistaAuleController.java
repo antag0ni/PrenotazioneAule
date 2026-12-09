@@ -6,6 +6,7 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoInUsoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
@@ -290,16 +291,12 @@ public class VistaAuleController implements Initializable {
             mostraErrore("Seleziona un'aula da eliminare.");
             return;
         }
-        /*
-        if (gestore.isAssociata(a)) {
-            mostraErrore("Impossibile eliminare un'aula assoiciata ad una prentazione.");
-            return;
-        }
-        */
+        
         try {
+            gestore.verificaEliminabile(a);
             gestore.elencoAule.rimuoviAula(a.getCodice());
             elencoAuleOsservabile.remove(a);   // mantiene il filtro di ricerca attivo
-        } catch (ElementoNonTrovatoException ex) {
+        } catch (ElementoNonTrovatoException | ElementoInUsoException ex) {
             mostraErrore(ex.getMessage());
         }
     }
