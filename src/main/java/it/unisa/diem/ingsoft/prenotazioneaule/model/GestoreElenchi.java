@@ -1,5 +1,6 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoInUsoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 
 /**
@@ -29,24 +30,26 @@ public class GestoreElenchi {
     }
 
     /**
-     * @brief Verifica se un'aula o un docente ha prenotazioni in archivio.
+     * @brief Verifica che la risorsa non abbia prenotazioni associate in
+     * archivio.
      * @param risorsa Aula o docente da controllare.
-     * @return true se esiste almeno una prenotazione associata, false
-     * altrimenti.
-     * @throws IllegalArgumentException Se risorsa è null o ha un tipo non
+     * @throws ElementoInUsoException Se esiste almeno una prenotazione
+     * associata.
+     * @throws IllegalArgumentException Se la risorsa è null o ha un tipo non
      * supportato.
-     * @throws ElementoNonTrovatoException Se propagata da cercaPerAula.
      */
-    public boolean isAssociata(Object risorsa) throws ElementoNonTrovatoException {
-        if (risorsa instanceof Aula) {
-            return !elencoPrenotazioni.cercaPerAula((Aula) risorsa).isEmpty();
+    public void verificaEliminabile(Object risorsa) throws ElementoInUsoException {
+        boolean aula = risorsa instanceof Aula;
+        if (!aula && !(risorsa instanceof Docente)) {
+            throw new IllegalArgumentException("Passa un'aula o un docente valido.");
         }
 
-        if (risorsa instanceof Docente) {
-            return !elencoPrenotazioni.cercaPerDocente((Docente) risorsa).isEmpty();
+        for (Prenotazione prenotazione : elencoPrenotazioni.getElencoPrenotazioni()) {
+            Object associato = aula ? prenotazione.getAula() : prenotazione.getDocente();
+            if (risorsa.equals(associato)) {
+                throw new ElementoInUsoException("La risorsa ha prenotazioni associate.");
+            }
         }
 
-        throw new IllegalArgumentException("Passa un'aula o un docente valido.");
     }
-    
 }
