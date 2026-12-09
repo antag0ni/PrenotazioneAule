@@ -275,4 +275,23 @@ public class GestoreFileTest {
             Files.deleteIfExists(cartella);
         }
     }
+
+    /**
+     * @brief Verifica che le letture rifiutino un file con un'intestazione OBJ
+     * invalida.
+     */
+    @Test
+    public void testLettureRifiutanoFileCorrotto() throws IOException {
+        Path file = Files.createTempFile("file-corrotto-test-", ".obj");
+        try {
+            Files.write(file, new byte[]{0, 0, 0, 0});
+            String nomefile = file.toString();
+
+            assertThrows(IOException.class, () -> GestoreFile.leggiAule(nomefile));
+            assertThrows(IOException.class, () -> GestoreFile.leggiDocenti(nomefile));
+            assertThrows(IOException.class, () -> GestoreFile.leggiPrenotazioni(nomefile));
+        } finally {
+            Files.deleteIfExists(file);
+        }
+    }
 }
