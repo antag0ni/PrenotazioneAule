@@ -11,7 +11,9 @@ import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoAule;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoDocenti;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoPrenotazioni;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Prenotazione;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -116,6 +118,39 @@ public class GestoreFileTest {
             assertEquals("mario.rossi@unisa.it", letta.getDocente().getEmail());
         } finally {
             Files.deleteIfExists(file);
+        }
+    }
+
+    /**
+     * @brief Verifica che salvaAule scriva un elenco leggibile in un nuovo file OBJ.
+     */
+    @Test
+    public void testSalvaAuleInFileObj() throws Exception {
+        ElencoAule aule = new ElencoAule();
+        aule.inserisciAula(new Aula("A1", "Prima aula", 30, "Alfa", 2));
+
+        Path cartella = Files.createTempDirectory("salva-aule-test-");
+        Path file = cartella.resolve("aule.obj");
+        try {
+            GestoreFile.salvaAule(aule, file.toString());
+
+            ElencoAule elencoSalvato;
+            try (FileInputStream stream = new FileInputStream(file.toFile());
+                 ObjectInputStream input = new ObjectInputStream(stream)) {
+                elencoSalvato = (ElencoAule) input.readObject();
+            }
+
+            assertNotNull(elencoSalvato);
+            assertEquals(1, elencoSalvato.getNumeroAule());
+            Aula aulaSalvata = elencoSalvato.cercaPerCodice("A1");
+            assertNotNull(aulaSalvata);
+            assertEquals("Prima aula", aulaSalvata.getNome());
+            assertEquals(30, aulaSalvata.getCapienza());
+            assertEquals("Alfa", aulaSalvata.getEdificio());
+            assertEquals(2, aulaSalvata.getPiano());
+        } finally {
+            Files.deleteIfExists(file);
+            Files.deleteIfExists(cartella);
         }
     }
 }
