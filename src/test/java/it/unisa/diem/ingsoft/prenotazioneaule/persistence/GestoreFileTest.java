@@ -354,4 +354,19 @@ public class GestoreFileTest {
         assertThrows(IllegalArgumentException.class,
                 () -> GestoreFile.salvaAule(aule, "   "));
     }
+
+    /**
+     * @brief Verifica che il salvataggio segnali una destinazione che è una
+     * cartella.
+     */
+    @Test
+    public void testSalvataggioRifiutaUnaCartellaComeFile() throws IOException {
+        Path cartella = Files.createTempDirectory("destinazione-test-");
+        try {
+            assertThrows(IOException.class,
+                    () -> GestoreFile.salvaAule(new ElencoAule(), cartella.toString()));
+        } finally {
+            Files.deleteIfExists(cartella);
+        }
+    }
 }
