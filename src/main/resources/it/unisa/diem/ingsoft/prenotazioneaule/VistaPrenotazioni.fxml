@@ -35,10 +35,10 @@
                 <HBox alignment="CENTER_LEFT" spacing="8.0">
                     <children>
                         <Label text="Aula" />
-                        <ComboBox id="filtro-aula" fx:id="filtroAulaCmb" onAction="#aggiornaElenco" prefWidth="220.0" promptText="Tutte le aule" />
+                        <ComboBox id="filtro-aula" fx:id="filtroAulaCmb" onAction="#cerca" prefWidth="220.0" promptText="Tutte le aule" />
 
                         <Label text="Docente" />
-                        <ComboBox id="filtro-docente" fx:id="filtroDocenteCmb" onAction="#aggiornaElenco" prefWidth="280.0" promptText="Tutti i docenti" />
+                        <ComboBox id="filtro-docente" fx:id="filtroDocenteCmb" onAction="#cerca" prefWidth="280.0" promptText="Tutti i docenti" />
 
                         <Button fx:id="rimuoviFiltriBtn" onAction="#rimuoviFiltri" text="Rimuovi filtri" />
                     </children>
