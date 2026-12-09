@@ -29,23 +29,24 @@ public class GestoreElenchi {
     }
 
     /**
-     * @brief Verifica se l'aula ha almeno una prenotazione in archivio.
-     * @param aula Aula da controllare.
-     * @return true se esiste una prenotazione associata, false altrimenti.
-     * @throws IllegalArgumentException Se l'aula è null.
+     * @brief Verifica se un'aula o un docente ha prenotazioni in archivio.
+     * @param risorsa Aula o docente da controllare.
+     * @return true se esiste almeno una prenotazione associata, false
+     * altrimenti.
+     * @throws IllegalArgumentException Se risorsa è null o ha un tipo non
+     * supportato.
      * @throws ElementoNonTrovatoException Se propagata da cercaPerAula.
      */
-    public boolean isAssociata(Aula aula) throws ElementoNonTrovatoException {
-        return !elencoPrenotazioni.cercaPerAula(aula).isEmpty();
-    }
+    public boolean isAssociata(Object risorsa) throws ElementoNonTrovatoException {
+        if (risorsa instanceof Aula) {
+            return !elencoPrenotazioni.cercaPerAula((Aula) risorsa).isEmpty();
+        }
 
-    /**
-     * @brief Verifica se il docente ha almeno una prenotazione in archivio.
-     * @param docente Docente da controllare.
-     * @return true se esiste una prenotazione associata, false altrimenti.
-     * @throws IllegalArgumentException Se il docente è null.
-     */
-    public boolean isAssociato(Docente docente) {
-        return !elencoPrenotazioni.cercaPerDocente(docente).isEmpty();
+        if (risorsa instanceof Docente) {
+            return !elencoPrenotazioni.cercaPerDocente((Docente) risorsa).isEmpty();
+        }
+
+        throw new IllegalArgumentException("Passa un'aula o un docente valido.");
     }
+    
 }
