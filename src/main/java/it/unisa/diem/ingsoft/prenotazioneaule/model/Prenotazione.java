@@ -211,7 +211,10 @@ public class Prenotazione implements Serializable {
 
     /** @param denominazioneAttivita Nuova denominazione dell'attività. */
     public void setDenominazioneAttivita(String denominazioneAttivita) {
-        // TO-DO
+        if (denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty())
+            throw new IllegalArgumentException(
+                    "Il nome dell' attività non può essere vuoto");
+        this.denominazioneAttivita = denominazioneAttivita;
     }
 
     /** @param ricorrente Indica l'appartenenza a una ricorrenza. */
@@ -222,16 +225,6 @@ public class Prenotazione implements Serializable {
     /** @return true se la prenotazione è ricorrente. */
     public boolean isRicorrente() {
         return ricorrente;
-    }
-
-    /**
-     * @brief Controllo delle sovrapposizioni da implementare.
-     * @param p Prenotazione da confrontare.
-     * @return Attualmente restituisce sempre false.
-     */
-    public boolean sovrappone(Prenotazione p) {
-        // TO-DO
-        return false;
     }
     
     @Override
