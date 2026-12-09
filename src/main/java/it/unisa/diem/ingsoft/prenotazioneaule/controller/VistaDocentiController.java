@@ -64,6 +64,17 @@ public class VistaDocentiController implements Initializable {
     }
     
     /**
+     * @brief Funzione per mostrare all'utente i messaggi di errore. 
+     * @param messaggio Il messaggio di errore.
+     */
+    private void mostraErrore(String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+    
+    /**
      * @brief Mostra tutti i Docenti.
      * @param e Evento.
      */
@@ -97,6 +108,10 @@ public class VistaDocentiController implements Initializable {
     private void cerca(ActionEvent event) {
         List<Docente> risultatiCerca=new ArrayList<>();
         try{
+            if(identificativo.getText().trim().isEmpty()&&cercaCognome.getText().trim().isEmpty()){
+                mostraTutti(null);
+                return;
+            }
             if(!identificativo.getText().trim().isEmpty()){
                 risultatiCerca.add(gestore.elencoDocenti.cercaPerEmail(identificativo.getText()));
             } else{
@@ -115,9 +130,9 @@ public class VistaDocentiController implements Initializable {
     @FXML
     private void salva(ActionEvent event) {
         if (gestore == null) {
-        new Alert(Alert.AlertType.ERROR, "Errore interno: gestore docenti non inizializzato.").showAndWait();
-        return;
-    }
+            mostraErrore("Errore interno: gestore docenti non inizializzato.");
+            return;
+        }
         try{
             Docente selezionato=tabella.getSelectionModel().getSelectedItem();
             if(selezionato==null){
@@ -129,9 +144,11 @@ public class VistaDocentiController implements Initializable {
             mostraTutti(null);
             annulla(null);
         } catch (IllegalArgumentException | ElementoDuplicatoException | ElementoNonTrovatoException ex){
-        new Alert(Alert.AlertType.WARNING, ex.getMessage()).showAndWait();}
+        mostraErrore("Attenzione! I dati inseriti non risultano validi.");}
     }
 
+    
+    
     @FXML
     private void elimina(ActionEvent event) {
         Docente d = tabella.getSelectionModel().getSelectedItem();
@@ -141,8 +158,7 @@ public class VistaDocentiController implements Initializable {
             mostraTutti(null);
             annulla(null);
         } catch (Exception ex) {
-            new Alert(Alert.AlertType.ERROR,
-                "Impossibile eliminare: il docente ha prenotazioni associate.").showAndWait();
+            mostraErrore("Non è stato possibile rimuovere questo docente.");
         }
     }
 
