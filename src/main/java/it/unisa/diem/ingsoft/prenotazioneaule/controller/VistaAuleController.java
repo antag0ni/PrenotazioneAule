@@ -23,7 +23,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.TextFieldTableCell;
-import javafx.util.converter.IntegerStringConverter;
+import javafx.util.StringConverter;
 
 /**
  * FXML Controller class
@@ -76,6 +76,22 @@ public class VistaAuleController implements Initializable {
     
     private ObservableList<Aula> elencoAuleOsservabile = FXCollections.observableArrayList();
     
+    private static final StringConverter<Integer> CONVERTER_INTERO = new StringConverter<Integer>() {
+    @Override
+    public String toString(Integer valore) {
+        return valore == null ? "" : valore.toString();
+    }
+
+    @Override
+    public Integer fromString(String testo) {
+        try {
+            return Integer.valueOf(testo.trim());
+        } catch (NumberFormatException | NullPointerException ex) {
+            return null;
+        }
+    }
+};
+    
     /**
      * Initializes the controller class.
      */
@@ -85,8 +101,8 @@ public class VistaAuleController implements Initializable {
         tabella.setEditable(true);
         nomeClm.setCellFactory(TextFieldTableCell.forTableColumn());
         edificioClm.setCellFactory(TextFieldTableCell.forTableColumn());
-        pianoClm.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
-        capienzaClm.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
+        pianoClm.setCellFactory(TextFieldTableCell.forTableColumn(CONVERTER_INTERO));
+        capienzaClm.setCellFactory(TextFieldTableCell.forTableColumn(CONVERTER_INTERO));
     }
 
     private void aggiornaTabella(List<Aula> aule) {
@@ -212,14 +228,26 @@ public class VistaAuleController implements Initializable {
 
     @FXML
     private void aggiornaPiano(TableColumn.CellEditEvent<Aula, Integer> event) {
+        Integer nuovo = event.getNewValue();
+        if (nuovo == null) {
+            mostraErrore("Il piano deve essere un numero intero.");
+            tabella.refresh();
+            return;
+        }
         Aula a = event.getRowValue();
-        applicaModifica(a, a.getNome(), a.getEdificio(), event.getNewValue(), a.getCapienza());
+        applicaModifica(a, a.getNome(), a.getEdificio(), nuovo, a.getCapienza());
     }
 
     @FXML
     private void aggiornaCapienza(TableColumn.CellEditEvent<Aula, Integer> event) {
+        Integer nuovo = event.getNewValue();
+        if (nuovo == null) {
+            mostraErrore("La capienza deve essere un numero intero positivo.");
+            tabella.refresh();
+            return;
+        }
         Aula a = event.getRowValue();
-        applicaModifica(a, a.getNome(), a.getEdificio(), a.getPiano(), event.getNewValue());
+        applicaModifica(a, a.getNome(), a.getEdificio(), a.getPiano(), nuovo);
     }
-    
+
 }
