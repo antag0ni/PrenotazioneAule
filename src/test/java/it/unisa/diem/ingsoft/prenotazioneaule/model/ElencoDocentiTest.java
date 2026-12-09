@@ -12,9 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Test di ElencoDocenti.
  *
- * I test marcati con @Disabled documentano comportamenti previsti dal Javadoc
- * che l'implementazione attuale non rispetta. Rimuovere @Disabled dopo aver
- * corretto ElencoDocenti.
+ * @author Vincenzo
  */
 public class ElencoDocentiTest {
 
@@ -198,7 +196,7 @@ public class ElencoDocentiTest {
                 () -> elenco.modificaDocente("mario.rossi@unisa.it", null, "Verdi"));
     }
 
-    @Disabled("Fallisce: vedi testModificaDocenteNomeNull")
+    
     @Test
     public void testModificaDocenteCognomeNull() throws Exception {
         elenco.inserisciDocente(rossi);
@@ -206,7 +204,7 @@ public class ElencoDocentiTest {
                 () -> elenco.modificaDocente("mario.rossi@unisa.it", "Giuseppe", null));
     }
 
-    @Disabled("Fallisce: vedi testModificaDocenteNomeNull")
+    
     @Test
     public void testModificaDocenteEmailNull() {
         assertThrows(IllegalArgumentException.class,
