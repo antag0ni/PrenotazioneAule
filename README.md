@@ -1,47 +1,84 @@
-# PrenotazioneAule
-Progetto di Ingegneria del Software - Gruppo 27
+<div align="center">
+  <img src="src/main/resources/it/unisa/diem/ingsoft/prenotazioneaule/images/icon.png" alt="Icona PrenotazioneAule" width="120">
 
-### Obiettivo del Progetto
+  # PrenotazioneAule
+  **Applicazione desktop JavaFX per la gestione delle aule e delle prenotazioni universitarie**
 
-Sviluppare un'applicazione desktop dotata di **interfaccia grafica (GUI)** per la **prenotazione di aule universitarie** di un dipartimento, con salvataggio dei dati su file.
+  Progetto del corso di Ingegneria del Software · Ingegneria Informatica · Università degli Studi di Salerno
+</div>
 
-### Scadenze e Fasi (Deliverables)
 
-Il progetto va svolto in gruppi da **4 studenti** (eccezionalmente 3) e prevede le seguenti tappe:
+## Panoramica
 
-| **Scadenza**       | **Fase**                                                                | **Attività principali**                                                                                                                                                                       |
-| ------------------ | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **23 Novembre**    | **Project Setup**                               | Formazione gruppi, scelta del portavoce, creazione repository GitHub **pubblico** (in lettura) configurato con **Maven** e compilazione del Google Sheet del corso.                           |
-| **30 Novembre**    | **Requirements Engineering**         | Redazione e caricamento su GitHub del documento dei requisiti (casi d'uso, diagrammi dei casi d'uso, requisiti funzionali e non funzionali con priorità e identificativi).                    |
-| **7 Dicembre**     | **Design & Design di dettaglio** | Caricamento del documento di design (diagrammi delle classi, di sequenza e commenti su coesione/accoppiamento). Creazione degli scheletri delle classi su GitHub documentati con **Doxygen**. |
-| **14 Dicembre**    | **Implementazione e Testing**       | Sviluppo completo delle classi, scrittura ed esecuzione degli **Unit Test con JUnit** (esclusa la GUI) e aggiornamento documentazione su GitHub.                                              |
-| **15–18 Dicembre** | **Discussione del progetto**         | Presentazione di **8 minuti** per team con illustrazione di casi d'uso, diagrammi, eventuali refactoring e demo funzionante.                                                                  |
+PrenotazioneAule è un’applicazione desktop pensata per supportare la gestione delle risorse e delle attività di un dipartimento universitario. Il progetto comprende viste per gestire aule e docenti e una sezione dedicata alle prenotazioni.
 
-### Criteri di Valutazione
+## Funzionalità
+ 
+### Aule
+- Inserimento, modifica e cancellazione (consentita solo se l'aula non ha prenotazioni associate)
+- Elenco e ricerca per nome, codice univoco o capienza minima
+- Ricerca delle **aule disponibili** in una data e fascia oraria
+ 
+### Docenti
+- Inserimento, modifica e cancellazione (consentita solo se il docente non ha prenotazioni associate)
+- Elenco ordinato per cognome e nome
+- Ricerca per nome, cognome o e-mail istituzionale (che funge da identificativo univoco)
+ 
+### Prenotazioni
+- Inserimento di prenotazioni **singole** o **ricorrenti settimanali**
+- Visualizzazione ordinata per data e ora, con filtri per aula e/o docente
+- Modifica di una singola occorrenza
+- Cancellazione di una singola occorrenza oppure di tutte le occorrenze future di una serie
+- Controllo automatico dei conflitti su aula e docente
+ 
+### Persistenza e affidabilità
+- L'archivio (aule, docenti, prenotazioni) viene salvato su file dopo ogni operazione confermata e ripristinato all'avvio
+- Se il salvataggio fallisce, l'operazione non viene presentata come confermata e l'archivio resta invariato
+- Se il file non è leggibile o contiene dati non validi, l'errore viene segnalato e il file non viene sostituito con un archivio vuoto
+ 
+## Architettura
+ 
+Il progetto è organizzato nei seguenti package (`it.unisa.diem.ingsoft.prenotazioneaule`):
+ 
+| Package | Responsabilità |
+|---|---|
+| `model` | Entità e logica di dominio  |
+| `controller` | Controller della GUI  |
+| `persistence` | Salvataggio e ripristino dell'archivio su file |
+| `exceptions` | Eccezioni di dominio |
+ 
+La classe `GestioneElenchi` funge da aggregato che raccoglie gli elenchi di aule, docenti e prenotazioni e coordina i controlli di consistenza tra di essi.
 
-La valutazione finale è suddivisa equamente tra **contributo individuale (50%)** — verificato tramite la frequenza dei commit su GitHub e una valutazione confidenziale tra pari — e **qualità complessiva del progetto (50%)**, ripartita come segue:
+## Tecnologie
 
-- **Qualità del Design:** 30%
-- **Qualità dei Requisiti:** 20%
-- **Qualità dell'Implementazione (inclusa usabilità GUI):** 20%
-- **Qualità dei Test:** 20%
-- **Uso degli strumenti (Git, Doxygen, Maven):** 10%
+- Java
+- JavaFX e FXML
+- Maven
+- JUnit 5
 
-### Funzionalità Richieste
+# Documentazione
+ 
+Le classi sono documentate con **Doxygen**. Per generare la documentazione HTML:
+ 
+```bash
+doxygen Doxyfile
+```
+ 
+L'output viene creato nella cartella `docs/doxygen/html`.
 
-L'applicazione deve gestire tre entità principali, salvate su file:
-
-1. **Docenti:** E-mail istituzionale (univoca), nome e cognome.
-2. **Aule:** Codice identificativo univoco, nome, edificio, piano e capienza.
-3. **Prenotazioni:** Aula, docente responsabile, tipo di attività (es. lezione, esame, seminario), denominazione attività, data/ora di inizio e fine, eventuale ricorrenza settimanale e data di termine.
-
-**Operazioni previste tramite GUI:**
-
-- **Gestione Aule:** Inserimento, modifica, cancellazione, visualizzazione della lista e ricerca (per nome, codice o capienza minima).
-- **Gestione Docenti:** Inserimento, modifica, cancellazione, visualizzazione ordinata (per cognome e nome) e ricerca (per cognome o codice/identificativo).
-- **Gestione Prenotazioni:**
-    - Ricerca delle aule disponibili in una data e fascia oraria.
-    - Inserimento di prenotazioni singole o ricorrenti.
-    - Visualizzazione ordinata per data/ora con filtri per aula o docente.
-    - Cancellazione di una singola prenotazione o di tutte le occorrenze future di una serie ricorrente.
-- **Vincoli di integrità:** Nessuna sovrapposizione consentita (un'aula non può ospitare più docenti contemporaneamente e un docente non può trovarsi in più aule nello stesso momento).
+ 
+ 
+## Team
+ 
+**Gruppo 27**
+ 
+| Nome | Cognome |
+|---|---|
+| Gionatan | Conti |
+| Vincenzo | Barra |
+| Andrea | Ferrandino |
+| Christian | Guadagno |
+ 
+## Contesto accademico
+ 
+Progetto sviluppato per il corso di *Ingegneria del Software* (DIEM – Università di Salerno), con le fasi di Requirements Engineering, Design, Implementazione e Testing.
