@@ -414,13 +414,13 @@ public class VistaPrenotazioniController implements Initializable {
             
             if(ripetiOgniSettimanaChk.isSelected()){
                 try {
-                    int numeroRicorrenza = Integer.parseInt(ripetiPerTfd.getText().trim());
-                    if(aula == null){
-                        mostraErrore("Inserire il numero di ricorrenze o deselezionare Ripeti ogni settimana!");
+                    if (ripetiPerTfd.getText() == null || ripetiPerTfd.getText().trim().isEmpty()) {
+                        mostraErrore("Inserire il numero di ricorrenze o deselezionare la ricorrenza settimanale!");
                         return;
                     }
+                    int numeroRicorrenza = Integer.parseInt(ripetiPerTfd.getText().trim());
                     if (numeroRicorrenza <= 0) {
-                        mostraErrore("Inserire un numero intero maggiore di 0");
+                        mostraErrore("Come numero di ricorrenze inserire un numero intero maggiore di 0 o deselezionare la ricorrenza settimanale!");
                         return;
                     }
                     
@@ -481,7 +481,8 @@ public class VistaPrenotazioniController implements Initializable {
             try {
                 gestore.elencoPrenotazioni.rimuoviPrenotazione(p, false);
             } catch (ElementoNonTrovatoException ex) {
-                mostraErrore("La presentazione selezionata non è presennte in elenco!");
+                mostraErrore("La presentazione selezionata non è presente in elenco!");
+                return;
             }
             
             elencoPrenotazioniOsservabile.remove(p);
