@@ -38,6 +38,9 @@ public class PrenotazioneAuleController implements Initializable {
     /** @brief Controller della vista dei docenti, incluso dall'FXML. */
     @FXML
     private VistaDocentiController docentiController;
+    /** @brief Controller della vista delle prenotazioni, incluso dall'FXML. */
+    @FXML
+    private VistaPrenotazioniController prenotazioniController;
 
     /** @brief Gestore degli elenchi condiviso con i controller delle viste. */
     private GestoreElenchi gestoreElenchi;
@@ -65,6 +68,7 @@ public class PrenotazioneAuleController implements Initializable {
         
         auleController.setGestore(gestoreElenchi);
         docentiController.setGestore(gestoreElenchi);
+        prenotazioniController.setGestore(gestoreElenchi);
     }    
 
     /**
