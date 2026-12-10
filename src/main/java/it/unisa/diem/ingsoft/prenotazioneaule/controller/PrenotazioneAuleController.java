@@ -34,10 +34,9 @@ import javafx.scene.control.Tab;
 public class PrenotazioneAuleController implements Initializable {
 
     /**
-     * @brief Cartella (relativa alla directory di lavoro) che contiene i file
-     * dell'archivio.
+     * @brief Cartella che contiene i file dell'archivio.
      */
-    private static final Path DIR_DATI = Paths.get("data");
+    private static final Path DIR_DATI =  Paths.get(System.getProperty("user.home"), "PrenotazioneAule", "data");
     /**
      * @brief Percorso del file di archivio delle aule.
      */
