@@ -129,6 +129,13 @@ public class VistaPrenotazioniController implements Initializable {
         attivitaClm.setCellFactory(TextFieldTableCell.forTableColumn());
         ricorrenteClm.setCellFactory(TextFieldTableCell.forTableColumn(new BooleanStringConverter()));
         
+        dataClm.setOnEditCommit(this::aggiornaData);
+        oraInizioClm.setOnEditCommit(this::aggiornaOraInizio);
+        oraFineClm.setOnEditCommit(this::aggiornaOraFine);
+        tipoClm.setOnEditCommit(this::aggiornaTipo);
+        attivitaClm.setOnEditCommit(this::aggiornaAttivita);
+
+        
     }    
     
     /**
@@ -380,16 +387,90 @@ public class VistaPrenotazioniController implements Initializable {
             gestore.elencoPrenotazioni.modificaPrenotazione(prenotazione, data, oraInizio, oraFine, aula, docente, tipoAttivita, denominazioneAttivita);
         } catch (SovrapposizioneException ex) {
             mostraErrore("La fascia oraria della prenotazione si sovrappone con la fascia oraria di una prenotazione presente in elenco!");
+            tabella.refresh();
             return;
         } catch (ElementoDuplicatoException ex) {
             mostraErrore("La prenotazione è già presente in elenco!");
+            tabella.refresh();
             return;
         } catch (ElementoNonTrovatoException | IllegalArgumentException ex) {
             mostraErrore(ex.getMessage());
+            tabella.refresh();
             return;
-        }
+        } 
         aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
     }
+    
+    /**
+     * @brief Gestisce la modifica della data di una prenotazione dalla tabella.
+     *
+     * @param[in] event Evento di modifica della cella della colonna data.
+     */
+    @FXML
+    private void aggiornaData(TableColumn.CellEditEvent<Prenotazione, LocalDate> event) {
+
+        Prenotazione p = event.getRowValue();
+
+        applicaModifica(p, event.getNewValue(),p.getOraInizio(), p.getOraFine(),p.getAula(), p.getDocente(),p.getTipoAttivita(), p.getDenominazioneAttivita());
+    }
+
+    /**
+     * @brief Gestisce la modifica dell'orario di inizio di una prenotazione.
+     *
+     * Se il nuovo orario non è valido, mostra un errore e ripristina
+     * il valore precedente.
+     *
+     * @param[in] event Evento di modifica della cella della colonna ora inizio.
+     */
+    @FXML
+    private void aggiornaOraInizio(TableColumn.CellEditEvent<Prenotazione, LocalTime> event) {
+
+        Prenotazione p = event.getRowValue();applicaModifica(p, p.getData(), event.getNewValue(),p.getOraFine(), p.getAula(), p.getDocente(),p.getTipoAttivita(), p.getDenominazioneAttivita());
+    }
+
+    /**
+     * @brief Gestisce la modifica dell'orario di fine di una prenotazione.
+     *
+     * Se il nuovo orario non è valido, mostra un errore e ripristina
+     * il valore precedente.
+     *
+     * @param[in] event Evento di modifica della cella della colonna ora fine.
+     */
+    @FXML
+    private void aggiornaOraFine(TableColumn.CellEditEvent<Prenotazione, LocalTime> event) {
+
+        Prenotazione p = event.getRowValue();
+
+        applicaModifica(p, p.getData(), p.getOraInizio(),event.getNewValue(), p.getAula(), p.getDocente(),p.getTipoAttivita(), p.getDenominazioneAttivita());
+    }
+
+    /**
+     * @brief Gestisce la modifica del tipo di attività di una prenotazione.
+     *
+     * @param[in] event Evento di modifica della cella della colonna tipo.
+     */
+    @FXML
+    private void aggiornaTipo(TableColumn.CellEditEvent<Prenotazione, String> event) {
+
+        Prenotazione p = event.getRowValue();
+
+        applicaModifica(p, p.getData(), p.getOraInizio(),p.getOraFine(), p.getAula(), p.getDocente(),event.getNewValue(), p.getDenominazioneAttivita());
+    }
+
+    /**
+     * @brief Gestisce la modifica della denominazione dell'attività.
+     *
+     * @param[in] event Evento di modifica della cella della colonna attività.
+     */
+    @FXML
+    private void aggiornaAttivita(TableColumn.CellEditEvent<Prenotazione, String> event) {
+
+        Prenotazione p = event.getRowValue();
+
+        applicaModifica(p, p.getData(), p.getOraInizio(),p.getOraFine(), p.getAula(), p.getDocente(),p.getTipoAttivita(), event.getNewValue());
+    }
+    
+    
 
     @FXML
     private void rimuoviFiltri(ActionEvent event) {
