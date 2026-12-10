@@ -9,6 +9,11 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ *
+ * @author Christian
+ */
+
 public class GestoreElenchiTest {
     private ElencoAule aule;
     private ElencoDocenti docenti;

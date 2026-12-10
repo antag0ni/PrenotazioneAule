@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
- * @author guada
+ * @author Christian
  */
 public class GestoreFileTest {
 

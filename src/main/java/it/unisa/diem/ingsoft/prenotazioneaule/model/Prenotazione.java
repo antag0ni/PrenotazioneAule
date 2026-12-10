@@ -8,7 +8,7 @@ import java.util.UUID;
 
 /**
  * @brief Prenotazione con inizio e fine nella stessa giornata.
- * @author andre
+ * @author Andrea
  */
 public class Prenotazione implements Serializable {
 
