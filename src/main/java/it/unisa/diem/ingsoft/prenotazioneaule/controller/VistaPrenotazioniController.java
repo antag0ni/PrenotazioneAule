@@ -370,16 +370,27 @@ public class VistaPrenotazioniController implements Initializable {
             Aula aula = aulaCmb.getValue();
             if(aula == null){
                 mostraErrore("Compilare campo aula!");
+                return;
             }
             Docente docente = docenteCmb.getValue();
-            if(aula == null){
+            if(docente == null){
                 mostraErrore("Compilare campo docente!");
+                return;
             }
             String tipoAttivita = tipoAttivitaTfd.getText();
+            if(tipoAttivita == null || tipoAttivita.trim().isEmpty()){
+                mostraErrore("Compilare campo tipo attivita!");
+                return;
+            }
             String denominazioneAttivita = nomeAttivitaTfd.getText();
+            if(denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty()){
+                mostraErrore("Compilare campo denominazione!");
+                return;
+            }
             LocalDate data = dataDp.getValue();
-            if(aula == null){
+            if(data == null){
                 mostraErrore("Compilare campo data!");
+                return;
             }
             LocalTime oraInizio = null;
             try{
@@ -406,6 +417,7 @@ public class VistaPrenotazioniController implements Initializable {
                     int numeroRicorrenza = Integer.parseInt(ripetiPerTfd.getText().trim());
                     if(aula == null){
                         mostraErrore("Inserire il numero di ricorrenze o deselezionare Ripeti ogni settimana!");
+                        return;
                     }
                     if (numeroRicorrenza <= 0) {
                         mostraErrore("Inserire un numero intero maggiore di 0");
