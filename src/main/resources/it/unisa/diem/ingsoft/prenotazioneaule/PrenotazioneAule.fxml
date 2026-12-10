@@ -9,7 +9,7 @@
 <?import javafx.scene.input.KeyCodeCombination?>
 <?import javafx.scene.layout.BorderPane?>
 
-<BorderPane prefHeight="800.0" prefWidth="1280.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.PrenotazioneAuleController">
+<BorderPane prefHeight="800.0" prefWidth="1280.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.PrenotazioneAuleController">
     <top>
         <MenuBar useSystemMenuBar="false">
             <menus>
@@ -21,7 +21,10 @@
                             </accelerator>
                         </MenuItem>
                         <SeparatorMenuItem />
-                        <MenuItem fx:id="esci" onAction="#onEsci" text="Esci" />
+                        <MenuItem fx:id="esci" onAction="#onEsci" text="Esci">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="Q" control="UP" meta="UP" shift="UP" shortcut="DOWN" />
+                     </accelerator></MenuItem>
                     </items>
                 </Menu>
             </menus>

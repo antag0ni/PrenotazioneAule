@@ -38,12 +38,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
 import javafx.util.converter.BooleanStringConverter;
 import javafx.util.converter.IntegerStringConverter;
 import javafx.util.converter.LocalDateStringConverter;
@@ -122,11 +124,76 @@ public class VistaPrenotazioniController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         tabella.setItems(elencoPrenotazioniOsservabile);
         tabella.setEditable(true);
-        dataClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalDateStringConverter()));
+        
+        DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE;
+
+        dataClm.setCellFactory(TextFieldTableCell.forTableColumn(new StringConverter<LocalDate>() {
+
+                @Override
+                public String toString(LocalDate data) {
+                    return data == null ? "" : formatter.format(data);
+                }
+
+                @Override
+                public LocalDate fromString(String testo) {
+                    try {
+                        return LocalDate.parse(testo.trim(), formatter);
+
+                    } catch (DateTimeParseException e) {
+                        mostraErrore("Formato data non valido! Utilizzare yyyy-MM-dd (es. 2026-12-10).");
+                        return null;
+                    }
+                }
+            })
+        );
+        
         aulaClm.setCellValueFactory(cellData ->  new SimpleStringProperty(cellData.getValue().getAula().getNome()));
         docenteClm.setCellValueFactory(cellData ->  new SimpleStringProperty(cellData.getValue().getDocente().getNome()+" "+cellData.getValue().getDocente().getCognome()));
-        oraInizioClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalTimeStringConverter()));
-        oraFineClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalTimeStringConverter()));
+        
+        oraInizioClm.setCellFactory(TextFieldTableCell.forTableColumn(new StringConverter<LocalTime>() {
+
+            private final DateTimeFormatter formatter =DateTimeFormatter.ofPattern("HH:mm");
+
+                @Override
+                public String toString(LocalTime ora) {
+                    return ora == null ? "" : formatter.format(ora);
+                }
+
+                @Override
+                public LocalTime fromString(String testo) {
+                    try {
+                        return LocalTime.parse(testo.trim(), formatter);
+
+                    } catch (DateTimeParseException e) {
+                        mostraErrore("Formato ora non valido! Utilizzare HH:mm (es. 09:30).");
+                        return null;
+                    }
+                }
+            })
+        );
+        
+        oraFineClm.setCellFactory(TextFieldTableCell.forTableColumn(new StringConverter<LocalTime>() {
+
+                private final DateTimeFormatter formatter =DateTimeFormatter.ofPattern("HH:mm");
+
+                @Override
+                public String toString(LocalTime ora) {
+                    return ora == null ? "" : formatter.format(ora);
+                }
+
+                @Override
+                public LocalTime fromString(String testo) {
+                    try {
+                        return LocalTime.parse(testo.trim(), formatter);
+
+                    } catch (DateTimeParseException e) {
+                        mostraErrore("Formato ora non valido! Utilizzare HH:mm (es. 18:30).");
+                        return null;
+                    }
+                }
+            })
+        );
+        
         tipoClm.setCellFactory(TextFieldTableCell.forTableColumn());
         attivitaClm.setCellFactory(TextFieldTableCell.forTableColumn());
         ricorrenteClm.setCellFactory(TextFieldTableCell.forTableColumn(new BooleanStringConverter()));
@@ -142,10 +209,93 @@ public class VistaPrenotazioniController implements Initializable {
 
         aulaClm.setOnEditCommit(this::aggiornaAula);
         docenteClm.setOnEditCommit(this::aggiornaDocente);
+        
+        aulaCmb.setCellFactory(lv -> new ListCell<Aula>() {
+            @Override
+            protected void updateItem(Aula aula, boolean empty) {
+                super.updateItem(aula, empty);
+                setText(empty || aula == null ? null : aula.getNome());
+            }
+        });
+
+        docenteCmb.setCellFactory(lv -> new ListCell<Docente>() {
+            @Override
+            protected void updateItem(Docente docente, boolean empty) {
+                super.updateItem(docente, empty);
+                setText(empty || docente == null ? null :
+                        docente.getNome() + " " + docente.getCognome());
+            }
+        });
+        
+        filtroAulaCmb.setCellFactory(lv -> new ListCell<Aula>() {
+            @Override
+            protected void updateItem(Aula aula, boolean empty) {
+                super.updateItem(aula, empty);
+                setText(empty || aula == null ? null : aula.getNome());
+            }
+        });
+
+        filtroDocenteCmb.setCellFactory(lv -> new ListCell<Docente>() {
+            @Override
+            protected void updateItem(Docente docente, boolean empty) {
+                super.updateItem(docente, empty);
+                setText(empty || docente == null ? null :
+                        docente.getNome() + " " + docente.getCognome());
+            }
+        });
+        
+        aulaCmb.setButtonCell(new ListCell<Aula>() {
+            @Override
+            protected void updateItem(Aula aula, boolean empty) {
+                super.updateItem(aula, empty);
+                setText(empty || aula == null ? null : aula.getNome());
+            }
+        });
+
+        docenteCmb.setButtonCell(new ListCell<Docente>() {
+            @Override
+            protected void updateItem(Docente docente, boolean empty) {
+                super.updateItem(docente, empty);
+                setText(empty || docente == null ? null :
+                        docente.getNome() + " " + docente.getCognome());
+            }
+        });
+        
+        filtroAulaCmb.setButtonCell(new ListCell<Aula>() {
+            @Override
+            protected void updateItem(Aula aula, boolean empty) {
+                super.updateItem(aula, empty);
+                setText(empty || aula == null ? null : aula.getNome());
+            }
+        });
+
+        filtroDocenteCmb.setButtonCell(new ListCell<Docente>() {
+            @Override
+            protected void updateItem(Docente docente, boolean empty) {
+                super.updateItem(docente, empty);
+                setText(empty || docente == null ? null :
+                        docente.getNome() + " " + docente.getCognome());
+            }
+        });
+        
+        tabella.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {aggiornaBottone(newValue);});
 
         
     }
     
+    private void aggiornaBottone(Prenotazione prenotazione) {
+        if (prenotazione != null && prenotazione.isRicorrente()) {
+            cancellaFutureBtn.setDisable(false);
+        } else {
+            cancellaFutureBtn.setDisable(true);
+        }
+    }
+    
+    /**
+     * @brief inizializza le Combo Box con i valori presenti negli elenchi
+     * 
+     * @param[in] event Evento generato dal componente chiamante.
+     */
     @FXML
     private void inizializzaComboBox(javafx.event.Event event) {
         
@@ -286,16 +436,27 @@ public class VistaPrenotazioniController implements Initializable {
             Aula aula = aulaCmb.getValue();
             if(aula == null){
                 mostraErrore("Compilare campo aula!");
+                return;
             }
             Docente docente = docenteCmb.getValue();
-            if(aula == null){
+            if(docente == null){
                 mostraErrore("Compilare campo docente!");
+                return;
             }
             String tipoAttivita = tipoAttivitaTfd.getText();
+            if(tipoAttivita == null || tipoAttivita.trim().isEmpty()){
+                mostraErrore("Compilare campo tipo attivita!");
+                return;
+            }
             String denominazioneAttivita = nomeAttivitaTfd.getText();
+            if(denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty()){
+                mostraErrore("Compilare campo denominazione!");
+                return;
+            }
             LocalDate data = dataDp.getValue();
-            if(aula == null){
+            if(data == null){
                 mostraErrore("Compilare campo data!");
+                return;
             }
             LocalTime oraInizio = null;
             try{
@@ -319,12 +480,13 @@ public class VistaPrenotazioniController implements Initializable {
             
             if(ripetiOgniSettimanaChk.isSelected()){
                 try {
-                    int numeroRicorrenza = Integer.parseInt(ripetiPerTfd.getText().trim());
-                    if(aula == null){
-                        mostraErrore("Inserire il numero di ricorrenze o deselezionare Ripeti ogni settimana!");
+                    if (ripetiPerTfd.getText() == null || ripetiPerTfd.getText().trim().isEmpty()) {
+                        mostraErrore("Inserire il numero di ricorrenze o deselezionare la ricorrenza settimanale!");
+                        return;
                     }
+                    int numeroRicorrenza = Integer.parseInt(ripetiPerTfd.getText().trim());
                     if (numeroRicorrenza <= 0) {
-                        mostraErrore("Inserire un numero intero maggiore di 0");
+                        mostraErrore("Come numero di ricorrenze inserire un numero intero maggiore di 0 o deselezionare la ricorrenza settimanale!");
                         return;
                     }
                     
@@ -385,10 +547,9 @@ public class VistaPrenotazioniController implements Initializable {
             try {
                 gestore.elencoPrenotazioni.rimuoviPrenotazione(p, false);
             } catch (ElementoNonTrovatoException ex) {
-                mostraErrore("La presentazione selezionata non è presennte in elenco!");
+                mostraErrore("La presentazione selezionata non è presente in elenco!");
+                return;
             }
-            
-            elencoPrenotazioniOsservabile.remove(p);
             
         }else if(event.getSource() == cancellaFutureBtn){
             
@@ -397,8 +558,6 @@ public class VistaPrenotazioniController implements Initializable {
             } catch (ElementoNonTrovatoException ex) {
                 mostraErrore("La presentazione selezionata non è presennte in elenco!");
             }
-            
-            elencoPrenotazioniOsservabile.remove(p);
         }
         
         aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
@@ -421,7 +580,7 @@ public class VistaPrenotazioniController implements Initializable {
     * @param[in] tipoAttivita Nuovo tipo di attività.
     * @param[in] denominazioneAttivita Nuova denominazione dell'attività.
      */
-    private void applicaModifica(Prenotazione prenotazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine, Aula aula, Docente docente, String tipoAttivita, String denominazioneAttivita) {
+    private void applicaModifica(Prenotazione prenotazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine, Aula aula, Docente docente, String tipoAttivita, String denominazioneAttivita) {  
         try {
             gestore.elencoPrenotazioni.modificaPrenotazione(prenotazione, data, oraInizio, oraFine, aula, docente, tipoAttivita, denominazioneAttivita);
         } catch (SovrapposizioneException ex) {
@@ -480,8 +639,16 @@ public class VistaPrenotazioniController implements Initializable {
         Prenotazione prenotazione = event.getRowValue();
         String nuovoNome = event.getNewValue();
 
-        Docente nuovoDocente = docenteCmb.getItems().stream().filter(d -> (d.getNome() + " " + d.getCognome()).equals(nuovoNome)).findFirst().orElse(null);
+        if (nuovoNome == null || nuovoNome.trim().isEmpty()) {
+            mostraErrore("Inserire nome e cognome del docente!");
+            tabella.refresh();
+            return;
+        }
 
+        String nominativo = nuovoNome.trim().replaceAll("\\s+", " ");
+
+        Docente nuovoDocente = docenteCmb.getItems().stream().filter(d -> (d.getNome() + " " + d.getCognome()).trim().equalsIgnoreCase(nominativo)).findFirst().orElse(null);
+        
         if (nuovoDocente == null) {
             mostraErrore("Il docente inserito non esiste!");
             tabella.refresh();
@@ -500,6 +667,12 @@ public class VistaPrenotazioniController implements Initializable {
     private void aggiornaData(TableColumn.CellEditEvent<Prenotazione, LocalDate> event) {
 
         Prenotazione p = event.getRowValue();
+        LocalDate nuovaData = event.getNewValue();
+
+        if (nuovaData == null) {
+            tabella.refresh();
+            return;
+        }
 
         applicaModifica(p, event.getNewValue(),p.getOraInizio(), p.getOraFine(),p.getAula(), p.getDocente(),p.getTipoAttivita(), p.getDenominazioneAttivita());
     }
@@ -515,7 +688,15 @@ public class VistaPrenotazioniController implements Initializable {
     @FXML
     private void aggiornaOraInizio(TableColumn.CellEditEvent<Prenotazione, LocalTime> event) {
 
-        Prenotazione p = event.getRowValue();applicaModifica(p, p.getData(), event.getNewValue(),p.getOraFine(), p.getAula(), p.getDocente(),p.getTipoAttivita(), p.getDenominazioneAttivita());
+        Prenotazione p = event.getRowValue();
+        LocalTime nuovaOra = event.getNewValue();
+        
+        if (nuovaOra == null) {
+            tabella.refresh();
+            return;
+        }
+        
+        applicaModifica(p, p.getData(), nuovaOra,p.getOraFine(), p.getAula(), p.getDocente(),p.getTipoAttivita(), p.getDenominazioneAttivita());
     }
 
     /**
@@ -530,8 +711,15 @@ public class VistaPrenotazioniController implements Initializable {
     private void aggiornaOraFine(TableColumn.CellEditEvent<Prenotazione, LocalTime> event) {
 
         Prenotazione p = event.getRowValue();
+        
+        LocalTime nuovaOra = event.getNewValue();
+        
+        if (nuovaOra == null) {
+            tabella.refresh();
+            return;
+        }
 
-        applicaModifica(p, p.getData(), p.getOraInizio(),event.getNewValue(), p.getAula(), p.getDocente(),p.getTipoAttivita(), p.getDenominazioneAttivita());
+        applicaModifica(p, p.getData(), p.getOraInizio(),nuovaOra, p.getAula(), p.getDocente(),p.getTipoAttivita(), p.getDenominazioneAttivita());
     }
 
     /**
@@ -604,6 +792,7 @@ public class VistaPrenotazioniController implements Initializable {
 
     @FXML
     private void annulla(ActionEvent event) {
+        clearFieldsInserimento();
     }
     
 }

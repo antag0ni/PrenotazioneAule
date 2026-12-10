@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="680.0" prefWidth="1100.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.VistaAuleController">
+<VBox prefHeight="680.0" prefWidth="1100.0" spacing="10.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.prenotazioneaule.controller.VistaAuleController">
     <padding><Insets bottom="12.0" left="12.0" right="12.0" top="12.0" /></padding>
     <children>
         <Label styleClass="section-title" text="Ricerca aule" />

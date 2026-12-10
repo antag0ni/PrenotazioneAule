@@ -32,6 +32,7 @@ docs/output/
 doxygen/output/
 
 # File di dati generati durante i test locali dell'app
+data/
 *.bin
 *.dat
 *.ser
