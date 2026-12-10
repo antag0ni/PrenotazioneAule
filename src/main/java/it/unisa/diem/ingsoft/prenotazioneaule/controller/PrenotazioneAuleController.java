@@ -114,7 +114,8 @@ public class PrenotazioneAuleController implements Initializable {
     /**
      * @brief Inizializza il controller.
      *
-     * Crea la cartella dati se non esiste, carica gli elenchi dai file di
+     * Crea la cartella dati se non esiste (se la creazione fallisce registra
+     * l'errore nel log e lo mostra a schermo), carica gli elenchi dai file di
      * archivio (vuoti se il file non esiste), crea il GestoreElenchi e lo passa
      * ai controller delle viste aule, docenti e prenotazioni.
      *
@@ -128,6 +129,7 @@ public class PrenotazioneAuleController implements Initializable {
             Files.createDirectories(DIR_DATI);
         } catch (IOException ex) {
             Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
+            mostraErrore("Impossibile creare la cartella dei dati: " + ex.getMessage());
         }
 
         aule = caricaAule();
@@ -146,7 +148,7 @@ public class PrenotazioneAuleController implements Initializable {
      *
      * Se il file non esiste (primo avvio) restituisce un elenco vuoto senza
      * segnalare errori. Se il file è illeggibile o corrotto registra l'errore
-     * nel log e restituisce un elenco vuoto.
+     * nel log, lo mostra a schermo e restituisce un elenco vuoto.
      *
      * @return L'elenco delle aule letto dal file, oppure un elenco vuoto.
      */
@@ -157,6 +159,7 @@ public class PrenotazioneAuleController implements Initializable {
             return new ElencoAule(); // primo avvio: nessun errore da mostrare
         } catch (IOException ex) {
             Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
+            mostraErrore("Impossibile leggere l'archivio delle aule: " + ex.getMessage());
             return new ElencoAule();
         }
     }
@@ -166,7 +169,7 @@ public class PrenotazioneAuleController implements Initializable {
      *
      * Se il file non esiste (primo avvio) restituisce un elenco vuoto senza
      * segnalare errori. Se il file è illeggibile o corrotto registra l'errore
-     * nel log e restituisce un elenco vuoto.
+     * nel log, lo mostra a schermo e restituisce un elenco vuoto.
      *
      * @return L'elenco dei docenti letto dal file, oppure un elenco vuoto.
      */
@@ -177,6 +180,7 @@ public class PrenotazioneAuleController implements Initializable {
             return new ElencoDocenti();
         } catch (IOException ex) {
             Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
+            mostraErrore("Impossibile leggere l'archivio dei docenti: " + ex.getMessage());
             return new ElencoDocenti();
         }
     }
@@ -186,7 +190,7 @@ public class PrenotazioneAuleController implements Initializable {
      *
      * Se il file non esiste (primo avvio) restituisce un elenco vuoto senza
      * segnalare errori. Se il file è illeggibile o corrotto registra l'errore
-     * nel log e restituisce un elenco vuoto.
+     * nel log, lo mostra a schermo e restituisce un elenco vuoto.
      *
      * @return L'elenco delle prenotazioni letto dal file, oppure un elenco
      * vuoto.
@@ -198,6 +202,7 @@ public class PrenotazioneAuleController implements Initializable {
             return new ElencoPrenotazioni();
         } catch (IOException ex) {
             Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
+            mostraErrore("Impossibile leggere l'archivio delle prenotazioni: " + ex.getMessage());
             return new ElencoPrenotazioni();
         }
     }
@@ -207,7 +212,7 @@ public class PrenotazioneAuleController implements Initializable {
      *
      * Scrive gli elenchi di aule, docenti e prenotazioni nei rispettivi file
      * della cartella dati. In caso di errore di scrittura registra l'errore nel
-     * log.
+     * log e lo mostra a schermo.
      *
      * @param[in] event Evento generato dalla voce di menu.
      */
@@ -218,8 +223,8 @@ public class PrenotazioneAuleController implements Initializable {
             GestoreFile.salvaDocenti(docenti, FILE_DOCENTI);
             GestoreFile.salvaPrenotazioni(prenotazioni, FILE_PRENOTAZIONI);
         } catch (IOException ex) {
-            //MOSTRARE ERRORE A SCHERMO
             Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
+            mostraErrore("Impossibile salvare l'archivio: " + ex.getMessage());
         }
     }
 
@@ -231,5 +236,22 @@ public class PrenotazioneAuleController implements Initializable {
     @FXML
     private void onEsci(ActionEvent event) {
         Platform.exit();
+    }
+
+    /**
+     * @brief Mostra a schermo una finestra di errore.
+     *
+     * La finestra viene mostrata con Platform.runLater, quindi è sicuro
+     * chiamare il metodo anche durante l'inizializzazione del controller.
+     *
+     * @param[in] messaggio Testo da mostrare all'utente.
+     */
+    private void mostraErrore(String messaggio) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText(null);
+            alert.setContentText(messaggio);
+            alert.showAndWait();
+        });
     }
 }
