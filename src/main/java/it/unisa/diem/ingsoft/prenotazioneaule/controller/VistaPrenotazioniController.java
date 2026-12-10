@@ -5,7 +5,9 @@
  */
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.SovrapposizioneException;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Docente;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
@@ -14,6 +16,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
@@ -82,7 +86,7 @@ public class VistaPrenotazioniController implements Initializable {
     @FXML
     private ComboBox<Aula> aulaCmb;
     @FXML
-    private ComboBox<Docente> selezionaDocenteCmb;
+    private ComboBox<Docente> docenteCmb;
     @FXML
     private TextField tipoAttivitaTfd;
     @FXML
@@ -159,7 +163,7 @@ public class VistaPrenotazioniController implements Initializable {
         oraFineTfd.clear();
         ripetiPerTfd.clear();
         aulaCmb.setValue(null);
-        selezionaDocenteCmb.setValue(null);
+        docenteCmb.setValue(null);
         
     }
     
@@ -216,6 +220,101 @@ public class VistaPrenotazioniController implements Initializable {
         filtroAulaCmb.setValue(null);
         filtroDocenteCmb.setValue(null);
         aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
+    }
+    
+    /**
+     * @brief Aggiunge una nuova prenotazione con i dati inseriti nei campi.
+     *
+     * Mostra un errore se oraInizio o oraFine non sono in formato HH:mm, 
+     * numeroRicorrenze è zero, negativo o contiene caratteri speciali, 
+     * la prenotazione o le prenotazioni si sovrappongono oppure sono duplicati 
+     * di prenotazioni già presenti in elenco. In caso di
+     * successo aggiorna la tabella e svuota i campi.
+     *
+     * @param[in] event Evento generato dal pulsante.
+     */
+    @FXML
+    private void aggiungi(ActionEvent event) {
+
+            Aula aula = aulaCmb.getValue();
+            if(aula == null){
+                mostraErrore("Compilare campo aula!");
+            }
+            Docente docente = docenteCmb.getValue();
+            if(aula == null){
+                mostraErrore("Compilare campo docente!");
+            }
+            String tipoAttivita = tipoAttivitaTfd.getText();
+            String denominazioneAttivita = nomeAttivitaTfd.getText();
+            LocalDate data = dataDp.getValue();
+            if(aula == null){
+                mostraErrore("Compilare campo data!");
+            }
+            LocalTime oraInizio = null;
+            try{
+                oraInizio = LocalTime.parse(oraInizioTfd.getText(),DateTimeFormatter.ofPattern("HH:mm"));
+            }catch (DateTimeParseException e) {
+                mostraErrore("L'ora di inizio non è in formato HH:mm");
+                return;
+            }
+            LocalTime oraFine = null;
+            try{
+                oraFine = LocalTime.parse(oraFineTfd.getText(),DateTimeFormatter.ofPattern("HH:mm"));
+            }catch (DateTimeParseException e) {
+                mostraErrore("L'ora di fine non è in formato HH:mm");
+                return;
+            }
+            
+            if (!oraFine.isAfter(oraInizio)) {
+                mostraErrore("L'ora di fine deve essere successiva all'ora di inizio!");
+                return;
+            }
+            
+            if(ripetiOgniSettimanaChk.isSelected()){
+                try {
+                    int numeroRicorrenza = Integer.parseInt(ripetiPerTfd.getText().trim());
+                    if(aula == null){
+                        mostraErrore("Inserire il numero di ricorrenze o deselezionare Ripeti ogni settimana!");
+                    }
+                    if (numeroRicorrenza <= 0) {
+                        mostraErrore("Inserire un numero intero maggiore di 0");
+                        return;
+                    }
+                    
+                    Prenotazione prenotazioneRicorrente = new Prenotazione(data,oraInizio,oraFine,aula,docente,tipoAttivita,denominazioneAttivita,true);
+                    try {
+                        gestore.elencoPrenotazioni.inserisciPrenotazione(prenotazioneRicorrente, numeroRicorrenza);
+                    } catch (SovrapposizioneException ex) {
+                        mostraErrore("Una o più delle fasce orarie delle ricorrenze della prenotazione si sovrappongono con una o più fasce orarie di prenotazioni presenti in elenco!");
+                        return;
+                    } catch (ElementoDuplicatoException ex) {
+                        mostraErrore("Una o più ricorrenze della prenotazione sono già presenti in elenco!");
+                        return;
+                    }
+                    aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
+                    clearFieldsInserimento();
+                    return;
+
+                } catch (NumberFormatException e) {
+                    mostraErrore("Per il numero di ricorrenze settimanali inserire un numero intero valido, senza lettere o caratteri speciali");
+                    return;
+
+                }
+            }
+            
+            Prenotazione prenotazione = new Prenotazione(data,oraInizio,oraFine,aula,docente,tipoAttivita,denominazioneAttivita,false);
+            try {
+                gestore.elencoPrenotazioni.inserisciPrenotazione(prenotazione);
+            } catch (SovrapposizioneException ex) {
+                mostraErrore("La fascia oraria della prenotazione si sovrappone con la fascia oraria di una prenotazione presente in elenco!");
+                return;
+            } catch (ElementoDuplicatoException ex) {
+                mostraErrore("La prenotazione è già presente in elenco!");
+                return;
+            }
+            aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
+            clearFieldsInserimento();
+
     }
 
     @FXML
