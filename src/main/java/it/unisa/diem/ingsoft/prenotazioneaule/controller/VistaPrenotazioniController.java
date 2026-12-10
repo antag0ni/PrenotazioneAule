@@ -203,6 +203,19 @@ public class VistaPrenotazioniController implements Initializable {
         } catch (ElementoNonTrovatoException | IllegalArgumentException ex) {
             aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
         }
+        
+    }
+    
+    /**
+     * @brief Azzera i criteri di ricerca e mostra tutte le Prenotazioni.
+     *
+     * @param[in] event Evento generato dal pulsante.
+     */
+    @FXML
+    private void mostraTutte(ActionEvent event) {
+        filtroAulaCmb.setValue(null);
+        filtroDocenteCmb.setValue(null);
+        aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
     }
 
     @FXML
