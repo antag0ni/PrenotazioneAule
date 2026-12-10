@@ -6,6 +6,7 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.controller;
 
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoInUsoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.SovrapposizioneException;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.Aula;
@@ -315,6 +316,47 @@ public class VistaPrenotazioniController implements Initializable {
             aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
             clearFieldsInserimento();
 
+    }
+    
+    /**
+     * @brief Elimina la prenotazione selezionata nella tabella.
+     *
+     * Mostra un errore se non si è selezionata una prenotazione da cancellare. La rimozione dalla
+     * tabella mantiene attivo l'eventuale filtro di ricerca.
+     *
+     * @param[in] event Evento generato dal pulsante.
+     */
+    @FXML
+    private void eliminaPrenotazione(ActionEvent event) {
+        Prenotazione p = tabella.getSelectionModel().getSelectedItem();
+        if (p == null) {
+            mostraErrore("Seleziona una prenotazione da eliminare!");
+            return;
+        }
+        
+        if(event.getSource() == cancellaSelezionataBtn){
+            
+            try {
+                gestore.elencoPrenotazioni.rimuoviPrenotazione(p, false);
+            } catch (ElementoNonTrovatoException ex) {
+                mostraErrore("La presentazione selezionata non è presennte in elenco!");
+            }
+            
+            elencoPrenotazioniOsservabile.remove(p);
+            
+        }else if(event.getSource() == cancellaFutureBtn){
+            
+            try {
+                gestore.elencoPrenotazioni.rimuoviPrenotazione(p, true);
+            } catch (ElementoNonTrovatoException ex) {
+                mostraErrore("La presentazione selezionata non è presennte in elenco!");
+            }
+            
+            elencoPrenotazioniOsservabile.remove(p);
+        }
+        
+        return;
+        
     }
 
     @FXML
