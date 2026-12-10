@@ -380,7 +380,23 @@ public class ElencoPrenotazioniTest {
 
         elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
 
-        elencoPrenotazioni1.rimuoviPrenotazione(prenotazione1);
+        elencoPrenotazioni1.rimuoviPrenotazione(prenotazione1,false);
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+
+        assertEquals(0, elencoPrenotazioni1.getNumeroPrenotazioni());
+        
+    }
+    
+    /**
+     * Test of rimuoviPrenotazione method, of class ElencoPrenotazioni.
+     */
+    @Test
+    public void testRimuoviPrenotazione_Ricorrente_Valida() throws Exception {
+
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazioneRicorrente,3);
+
+        elencoPrenotazioni1.rimuoviPrenotazione(prenotazioneRicorrente,true);
 
         assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
 
@@ -391,7 +407,15 @@ public class ElencoPrenotazioniTest {
     @Test
     public void testRimuoviPrenotazione_Null() {
 
-        assertThrows(IllegalArgumentException.class,() -> elencoPrenotazioni1.rimuoviPrenotazione(null));
+        assertThrows(IllegalArgumentException.class,() -> elencoPrenotazioni1.rimuoviPrenotazione(null,false));
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+    }
+    
+    @Test
+    public void testRimuoviPrenotazione_Ricorrente_Null() {
+
+        assertThrows(IllegalArgumentException.class,() -> elencoPrenotazioni1.rimuoviPrenotazione(null,true));
 
         assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
     }
@@ -399,7 +423,15 @@ public class ElencoPrenotazioniTest {
     @Test
     public void testRimuoviPrenotazione_Inesistente() {
 
-        assertThrows(ElementoNonTrovatoException.class,() -> elencoPrenotazioni1.rimuoviPrenotazione(prenotazione1));
+        assertThrows(ElementoNonTrovatoException.class,() -> elencoPrenotazioni1.rimuoviPrenotazione(prenotazione1,false));
+
+        assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
+    }
+    
+    @Test
+    public void testRimuoviPrenotazione_Ricorrente_Inesistente() {
+
+        assertThrows(ElementoNonTrovatoException.class,() -> elencoPrenotazioni1.rimuoviPrenotazione(prenotazioneRicorrente,true));
 
         assertTrue(elencoPrenotazioni1.getElencoPrenotazioni().isEmpty());
     }

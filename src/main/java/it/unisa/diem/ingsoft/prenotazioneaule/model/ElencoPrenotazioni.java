@@ -180,7 +180,7 @@ public class ElencoPrenotazioni implements Serializable {
         
         ElencoPrenotazioni ep = new ElencoPrenotazioni(this);
         
-        ep.rimuoviPrenotazione(prenotazione);
+        ep.rimuoviPrenotazione(prenotazione,false);
         
         Prenotazione nuovaPrenotazione = new Prenotazione(nuovaData,
             nuovaOraInizio, nuovaOraFine, nuovaAula, nuovoDocente,
@@ -210,7 +210,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @throws ElementoNonTrovatoException Se la prenotazione indicata non
      * esiste.
      */
-    public void rimuoviPrenotazione(Prenotazione prenotazione) throws ElementoNonTrovatoException {
+    public void rimuoviPrenotazione(Prenotazione prenotazione,boolean rimuoviRicorrenze) throws ElementoNonTrovatoException {
         //todo
         if(prenotazione == null) 
             throw new IllegalArgumentException(
@@ -221,7 +221,10 @@ public class ElencoPrenotazioni implements Serializable {
             throw new ElementoNonTrovatoException (
                 "La prenotazione non esiste in elenco!"
             );
-        
+        if(rimuoviRicorrenze){
+            elencoPrenotazioni.removeIf(p -> p.getSerieID().equals(prenotazione.getSerieID()));
+            return;
+        }
         elencoPrenotazioni.remove(prenotazione);
     }
 
