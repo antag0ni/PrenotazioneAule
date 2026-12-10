@@ -35,10 +35,10 @@
                 <HBox alignment="CENTER_LEFT" spacing="8.0">
                     <children>
                         <Label text="Aula" />
-                        <ComboBox id="filtro-aula" fx:id="filtroAulaCmb" onAction="#cerca" prefWidth="220.0" promptText="Tutte le aule" />
+                        <ComboBox id="filtro-aula" fx:id="filtroAulaCmb" onAction="#cerca" onShowing="#inizializzaComboBox" prefWidth="220.0" promptText="Tutte le aule" />
 
                         <Label text="Docente" />
-                        <ComboBox id="filtro-docente" fx:id="filtroDocenteCmb" onAction="#cerca" prefWidth="280.0" promptText="Tutti i docenti" />
+                        <ComboBox id="filtro-docente" fx:id="filtroDocenteCmb" onAction="#cerca" onShowing="#inizializzaComboBox" prefWidth="280.0" promptText="Tutti i docenti" />
 
                         <Button fx:id="rimuoviFiltriBtn" onAction="#rimuoviFiltri" text="Rimuovi filtri" />
                     </children>
@@ -134,11 +134,11 @@
                     <children>
                         <Label text="Aula" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                        <ComboBox id="prenotazione-aula" fx:id="aulaCmb" maxWidth="Infinity" promptText="Seleziona un'aula" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <ComboBox id="prenotazione-aula" fx:id="aulaCmb" maxWidth="Infinity" onShowing="#inizializzaComboBox" promptText="Seleziona un'aula" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                         <Label text="Docente" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
-                        <ComboBox id="prenotazione-docente" fx:id="docenteCmb" maxWidth="Infinity" promptText="Seleziona un docente" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        <ComboBox id="prenotazione-docente" fx:id="docenteCmb" maxWidth="Infinity" onShowing="#inizializzaComboBox" promptText="Seleziona un docente" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
                         <Label text="Tipo attività" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 

@@ -144,7 +144,24 @@ public class VistaPrenotazioniController implements Initializable {
         docenteClm.setOnEditCommit(this::aggiornaDocente);
 
         
-    }    
+    }
+    
+    @FXML
+    private void inizializzaComboBox(javafx.event.Event event) {
+        
+        // Caricamento delle aule
+        ObservableList<Aula> elencoAule = FXCollections.observableArrayList(gestore.elencoAule.getAule());
+
+        aulaCmb.setItems(elencoAule);
+        filtroAulaCmb.setItems(elencoAule);
+
+        // Caricamento dei docenti
+        ObservableList<Docente> elencoDocenti = FXCollections.observableArrayList(gestore.elencoDocenti.getDocenti());
+
+        docenteCmb.setItems(elencoDocenti);
+        filtroDocenteCmb.setItems(elencoDocenti);
+        
+    }
     
     /**
      * @brief Aggiorna la Tabella con gli elementi presenti in prenotazioni
