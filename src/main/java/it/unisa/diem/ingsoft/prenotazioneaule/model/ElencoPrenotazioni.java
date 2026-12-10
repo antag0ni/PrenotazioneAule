@@ -340,7 +340,10 @@ public class ElencoPrenotazioni implements Serializable {
             } else {
                 risultati.retainAll(perAula);
             }
-        }
+        }else
+            throw new IllegalArgumentException(
+                "Aula non può essere null!"
+            );
 
         if (docente != null) {
             List<Prenotazione> perDocente = cercaPerDocente(docente);
@@ -349,7 +352,10 @@ public class ElencoPrenotazioni implements Serializable {
             } else {
                 risultati.retainAll(perDocente);
             }
-        }
+        } else
+            throw new IllegalArgumentException(
+                "Docente non può essere null!"
+            );
 
         return risultati == null ? getElencoPrenotazioni() : risultati;
     }
