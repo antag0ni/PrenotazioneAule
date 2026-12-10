@@ -485,8 +485,6 @@ public class VistaPrenotazioniController implements Initializable {
                 return;
             }
             
-            elencoPrenotazioniOsservabile.remove(p);
-            
         }else if(event.getSource() == cancellaFutureBtn){
             
             try {
@@ -494,8 +492,6 @@ public class VistaPrenotazioniController implements Initializable {
             } catch (ElementoNonTrovatoException ex) {
                 mostraErrore("La presentazione selezionata non è presennte in elenco!");
             }
-            
-            elencoPrenotazioniOsservabile.remove(p);
         }
         
         aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
