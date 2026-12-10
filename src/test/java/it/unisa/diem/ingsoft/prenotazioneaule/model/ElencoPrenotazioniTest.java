@@ -510,4 +510,33 @@ public class ElencoPrenotazioniTest {
         
     }
     
+    @Test
+    public void testCerca_Valida()throws Exception{
+        
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
+        
+        List<Prenotazione> elencoTrovato = assertDoesNotThrow( () ->elencoPrenotazioni1.cerca(aula1,docente1));
+        
+        assertTrue(!elencoTrovato.isEmpty());
+        
+    }
+    
+    @Test 
+    public void testCerca_Null()throws Exception{
+        
+        assertThrows(IllegalArgumentException.class, () -> elencoPrenotazioni1.cerca(null,docente1));
+        
+        assertThrows(IllegalArgumentException.class, () -> elencoPrenotazioni1.cerca(aula1,null));
+        
+    }
+    
+    @Test
+    public void testCerca_Vuota(){
+        
+        List<Prenotazione> elencoTrovato = assertDoesNotThrow( () ->elencoPrenotazioni1.cerca(aula1,docente1));
+        
+        assertTrue(elencoTrovato.isEmpty());
+        
+    }
+    
 }

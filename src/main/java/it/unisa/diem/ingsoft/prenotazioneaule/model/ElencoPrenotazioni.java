@@ -313,6 +313,43 @@ public class ElencoPrenotazioni implements Serializable {
         return elencoDiAula;
         
     }
+    
+    /**
+     * @brief Cerca le prenotazioni applicando in AND tutti i criteri valorizzati.
+     *
+     * Un criterio null, o una stringa vuota o di soli spazi, viene ignorato. Se
+     * nessun criterio e' valorizzato, restituisce tutte le prenotazioni. Il codice e'
+     * confrontato per uguaglianza (dopo normalizzazione), il nome per
+     * sottostringa senza distinzione di maiuscole, la capienza come minimo.
+     *
+     * @param[in] aula Aula della prenotazione.
+     * @param[in] docente Docente della prenotazione.
+     * @return Lista delle aule che soddisfano tutti i criteri indicati; lista
+     * vuota se nessuna aula corrisponde.
+     */
+    public List<Prenotazione> cerca(Aula aula, Docente docente) throws ElementoNonTrovatoException {
+        List<Prenotazione> risultati = null;
+
+        if (aula != null) {
+            List<Prenotazione> perAula = cercaPerAula(aula);
+            if (risultati == null) {
+                risultati = perAula;
+            } else {
+                risultati.retainAll(perAula);
+            }
+        }
+
+        if (docente != null) {
+            List<Prenotazione> perDocente = cercaPerDocente(docente);
+            if (risultati == null) {
+                risultati = perDocente;
+            } else {
+                risultati.retainAll(perDocente);
+            }
+        }
+
+        return risultati == null ? getElencoPrenotazioni() : risultati;
+    }
 
     /**
      * @brief Restituisce una rappresentazione testuale dell'elenco.
