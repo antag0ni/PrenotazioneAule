@@ -556,9 +556,13 @@ public class ElencoPrenotazioniTest {
     @Test 
     public void testCerca_Null()throws Exception{
         
-        assertThrows(IllegalArgumentException.class, () -> elencoPrenotazioni1.cerca(null,docente1));
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione1);
         
-        assertThrows(IllegalArgumentException.class, () -> elencoPrenotazioni1.cerca(aula1,null));
+        elencoPrenotazioni1.inserisciPrenotazione(prenotazione2);
+        
+        assertTrue(elencoPrenotazioni1.cerca(null,docente1).contains(prenotazione1) && !elencoPrenotazioni1.cerca(null,docente1).contains(prenotazione2));
+        
+        assertTrue(elencoPrenotazioni1.cerca(aula1,null).contains(prenotazione1) && !elencoPrenotazioni1.cerca(aula1,null).contains(prenotazione2));
         
     }
     
