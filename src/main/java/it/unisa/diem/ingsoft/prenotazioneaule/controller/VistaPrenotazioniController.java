@@ -414,6 +414,10 @@ public class VistaPrenotazioniController implements Initializable {
             
             if(ripetiOgniSettimanaChk.isSelected()){
                 try {
+                    if (ripetiPerTfd.getText() == null || ripetiPerTfd.getText().trim().isEmpty()) {
+                        mostraErrore("Inserire il numero di ricorrenze o deselezionare la ricorrenza settimanale!");
+                        return;
+                    }
                     int numeroRicorrenza = Integer.parseInt(ripetiPerTfd.getText().trim());
                     if (numeroRicorrenza <= 0) {
                         mostraErrore("Come numero di ricorrenze inserire un numero intero maggiore di 0 o deselezionare la ricorrenza settimanale!");
