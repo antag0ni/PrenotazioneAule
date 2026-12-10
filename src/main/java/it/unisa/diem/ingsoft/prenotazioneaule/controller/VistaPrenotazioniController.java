@@ -355,8 +355,40 @@ public class VistaPrenotazioniController implements Initializable {
             elencoPrenotazioniOsservabile.remove(p);
         }
         
-        return;
+        aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
         
+    }
+    
+    /**
+     * @brief Applica la modifica ai dati di una prenotazione tramite l'elenco.
+     *
+     * Mostra un errore se un criterio va in conflitto 
+     * con altre prenotazioni oppure utilizza un valore 
+     * impossibile per quel campo. Aggiorna l'elenco nel caso di modifica avvenuta.
+     *
+     * @param[in] prenotazione Prenotazione da modificare.
+    * @param[in] data Nuova data della prenotazione.
+    * @param[in] oraInizio Nuovo orario di inizio.
+    * @param[in] oraFine Nuovo orario di fine.
+    * @param[in] aula Nuova aula.
+    * @param[in] docente Nuovo docente.
+    * @param[in] tipoAttivita Nuovo tipo di attività.
+    * @param[in] denominazioneAttivita Nuova denominazione dell'attività.
+     */
+    private void applicaModifica(Prenotazione prenotazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine, Aula aula, Docente docente, String tipoAttivita, String denominazioneAttivita) {
+        try {
+            gestore.elencoPrenotazioni.modificaPrenotazione(prenotazione, data, oraInizio, oraFine, aula, docente, tipoAttivita, denominazioneAttivita);
+        } catch (SovrapposizioneException ex) {
+            mostraErrore("La fascia oraria della prenotazione si sovrappone con la fascia oraria di una prenotazione presente in elenco!");
+            return;
+        } catch (ElementoDuplicatoException ex) {
+            mostraErrore("La prenotazione è già presente in elenco!");
+            return;
+        } catch (ElementoNonTrovatoException | IllegalArgumentException ex) {
+            mostraErrore(ex.getMessage());
+            return;
+        }
+        aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
     }
 
     @FXML
