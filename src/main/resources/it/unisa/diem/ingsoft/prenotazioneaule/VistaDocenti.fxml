@@ -38,7 +38,7 @@
                 <TableColumn fx:id="emailClmn" prefWidth="300.0" text="E-mail">
                     <cellValueFactory><PropertyValueFactory property="email" /></cellValueFactory>
                 </TableColumn>
-                <TableColumn fx:id="cognomeClmn" editable="false" prefWidth="180.0" text="Cognome">
+                <TableColumn fx:id="cognomeClmn" prefWidth="180.0" text="Cognome">
                     <cellValueFactory><PropertyValueFactory property="cognome" /></cellValueFactory>
                 </TableColumn>
                 <TableColumn fx:id="nomeClmn" prefWidth="180.0" text="Nome">
