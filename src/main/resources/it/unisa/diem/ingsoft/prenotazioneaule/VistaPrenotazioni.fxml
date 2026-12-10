@@ -47,49 +47,49 @@
                 <TableView id="tabella-prenotazioni" fx:id="tabella" VBox.vgrow="ALWAYS">
                     <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
                     <columns>
-                        <TableColumn fx:id="dataClm" prefWidth="110.0" sortable="false" text="Data">
+                        <TableColumn fx:id="dataClm" onEditCommit="#aggiornaData" prefWidth="110.0" sortable="false" text="Data">
                             <cellValueFactory>
                                 <PropertyValueFactory property="data" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="oraInizioClm" prefWidth="80.0" sortable="false" text="Ora inizio">
+                        <TableColumn fx:id="oraInizioClm" onEditCommit="#aggiornaOraInizio" prefWidth="80.0" sortable="false" text="Ora inizio">
                             <cellValueFactory>
                                 <PropertyValueFactory property="oraInizio" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="oraFineClm" prefWidth="80.0" sortable="false" text="Ora fine">
+                        <TableColumn fx:id="oraFineClm" onEditCommit="#aggiornaOraFine" prefWidth="80.0" sortable="false" text="Ora fine">
                             <cellValueFactory>
                                 <PropertyValueFactory property="oraFine" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="aulaClm" prefWidth="90.0" sortable="false" text="Aula">
+                        <TableColumn fx:id="aulaClm" onEditCommit="#aggiornaAula" prefWidth="90.0" sortable="false" text="Aula">
                             <cellValueFactory>
                                 <PropertyValueFactory property="aula" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="docenteClm" prefWidth="170.0" sortable="false" text="Docente">
+                        <TableColumn fx:id="docenteClm" onEditCommit="#aggiornaDocente" prefWidth="170.0" sortable="false" text="Docente">
                             <cellValueFactory>
                                 <PropertyValueFactory property="docente" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="tipoClm" prefWidth="100.0" sortable="false" text="Tipo">
+                        <TableColumn fx:id="tipoClm" onEditCommit="#aggiornaTipo" prefWidth="100.0" sortable="false" text="Tipo">
                             <cellValueFactory>
                                 <PropertyValueFactory property="tipoAttivita" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="attivitaClm" prefWidth="180.0" sortable="false" text="Attività">
+                        <TableColumn fx:id="attivitaClm" onEditCommit="#aggiornaAttivita" prefWidth="180.0" sortable="false" text="Attività">
                             <cellValueFactory>
                                 <PropertyValueFactory property="denominazioneAttivita" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="ricorrenteClm" prefWidth="85.0" sortable="false" text="Ricorrente">
+                        <TableColumn fx:id="ricorrenteClm" editable="false" prefWidth="85.0" sortable="false" text="Ricorrente">
                             <cellValueFactory>
                                 <PropertyValueFactory property="ricorrente" />
                             </cellValueFactory>
@@ -103,11 +103,12 @@
 
                 <HBox spacing="8.0">
                     <children>
-                        <Button id="cancella-singola" fx:id="cancellaSelezionataBtn" onAction="#cancellaSingola" styleClass="danger" text="Cancella selezionata" />
+                        <Button id="cancella-singola" fx:id="cancellaSelezionataBtn" onAction="#eliminaPrenotazione" styleClass="danger" text="Cancella selezionata" />
 
-                        <Button id="cancella-future" fx:id="cancellaFutureBtn" disable="true" onAction="#cancellaFuture" styleClass="danger" text="Cancella future della serie">
+                        <Button id="cancella-future" fx:id="cancellaFutureBtn" disable="true" onAction="#eliminaPrenotazione" styleClass="danger" text="Cancella future della serie">
                             <tooltip><Tooltip text="Attivo solo per prenotazioni ricorrenti" /></tooltip>
                         </Button>
+                  <Button id="salva-prenotazione" fx:id="salvaBtn" onAction="#salva" styleClass="primary" text="Salva" />
                     </children>
                 </HBox>
             </children>
@@ -159,7 +160,7 @@
 
                         <TextField id="ora-fine" fx:id="oraFineTfd" promptText="HH:mm" text="10:00" GridPane.columnIndex="3" GridPane.rowIndex="3" />
 
-                        <CheckBox id="settimanale" fx:id="ripetiOgniSettimanaChk" onAction="#cambiaRicorrenza" text="Ripeti ogni settimana" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                        <CheckBox id="settimanale" fx:id="ripetiOgniSettimanaChk" text="Ripeti ogni settimana" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
                             <tooltip><Tooltip text="Crea una prenotazione per ogni settimana fino alla data di termine" /></tooltip>
                         </CheckBox>
 
@@ -177,7 +178,7 @@
 
                 <HBox spacing="8.0">
                     <children>
-                        <Button id="salva-prenotazione" fx:id="prenotaBtn" onAction="#salva" styleClass="primary" text="Prenota" />
+                        <Button id="salva-prenotazione" fx:id="prenotaBtn" onAction="#aggiungi" styleClass="primary" text="Prenota" />
 
                         <Button id="annulla-prenotazione" fx:id="annullaBtn" onAction="#annulla" text="Annulla" />
 
