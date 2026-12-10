@@ -55,7 +55,9 @@ import javafx.util.converter.LocalTimeStringConverter;
  * @author Gionatan
  */
 public class VistaPrenotazioniController implements Initializable {
-
+    
+    @FXML
+    private Button salvaBtn;
     @FXML
     private Button rimuoviFiltriBtn;
     @FXML
@@ -122,7 +124,7 @@ public class VistaPrenotazioniController implements Initializable {
         tabella.setEditable(true);
         dataClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalDateStringConverter()));
         aulaClm.setCellValueFactory(cellData ->  new SimpleStringProperty(cellData.getValue().getAula().getNome()));
-        docenteClm.setCellValueFactory(cellData ->  new SimpleStringProperty(cellData.getValue().getDocente().getNome()+cellData.getValue().getDocente().getCognome()));
+        docenteClm.setCellValueFactory(cellData ->  new SimpleStringProperty(cellData.getValue().getDocente().getNome()+" "+cellData.getValue().getDocente().getCognome()));
         oraInizioClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalTimeStringConverter()));
         oraFineClm.setCellFactory(TextFieldTableCell.forTableColumn(new LocalTimeStringConverter()));
         tipoClm.setCellFactory(TextFieldTableCell.forTableColumn());
@@ -134,6 +136,12 @@ public class VistaPrenotazioniController implements Initializable {
         oraFineClm.setOnEditCommit(this::aggiornaOraFine);
         tipoClm.setOnEditCommit(this::aggiornaTipo);
         attivitaClm.setOnEditCommit(this::aggiornaAttivita);
+        
+        aulaClm.setCellFactory(TextFieldTableCell.forTableColumn());
+        docenteClm.setCellFactory(TextFieldTableCell.forTableColumn());
+
+        aulaClm.setOnEditCommit(this::aggiornaAula);
+        docenteClm.setOnEditCommit(this::aggiornaDocente);
 
         
     }    
@@ -204,7 +212,7 @@ public class VistaPrenotazioniController implements Initializable {
      * @param[in] event Evento generato da uno dei ComboBox aula o docente.
      */
     @FXML
-    private void cerca(ActionEvent event) {
+    private void cerca() {
         
         Aula cercaAula = filtroAulaCmb.getValue();
         
@@ -402,6 +410,57 @@ public class VistaPrenotazioniController implements Initializable {
     }
     
     /**
+    * @brief Applica la modifica dell'aula di una prenotazione.
+    *
+    * Cerca l'aula corrispondente al nome inserito nella tabella.
+    * Se l'aula non esiste, mostra un messaggio di errore.
+    * Altrimenti applica la modifica alla prenotazione.
+    *
+    * @param[in] event Evento generato dalla modifica della cella.
+    */
+    @FXML
+    private void aggiornaAula(TableColumn.CellEditEvent<Prenotazione, String> event) {
+        
+       Prenotazione prenotazione = event.getRowValue();
+       String nuovoNome = event.getNewValue();
+
+       Aula nuovaAula = aulaCmb.getItems().stream().filter(a -> a.getNome().equals(nuovoNome)).findFirst().orElse(null);
+
+       if (nuovaAula == null) {
+           mostraErrore("L'aula inserita non esiste!");
+           tabella.refresh();
+           return;
+        }
+
+        applicaModifica(prenotazione,prenotazione.getData(),prenotazione.getOraInizio(),prenotazione.getOraFine(),nuovaAula,prenotazione.getDocente(),prenotazione.getTipoAttivita(),prenotazione.getDenominazioneAttivita());
+    }
+    
+    /**
+    * @brief Applica la modifica del docente di una prenotazione.
+    *
+    * Cerca il docente corrispondente al nome e cognome inseriti nella tabella.
+    * Se il docente non esiste, mostra un messaggio di errore.
+    * Altrimenti applica la modifica alla prenotazione.
+    *
+    * @param[in] event Evento generato dalla modifica della cella.
+    */
+    @FXML
+    private void aggiornaDocente(TableColumn.CellEditEvent<Prenotazione, String> event) {
+        Prenotazione prenotazione = event.getRowValue();
+        String nuovoNome = event.getNewValue();
+
+        Docente nuovoDocente = docenteCmb.getItems().stream().filter(d -> (d.getNome() + " " + d.getCognome()).equals(nuovoNome)).findFirst().orElse(null);
+
+        if (nuovoDocente == null) {
+            mostraErrore("Il docente inserito non esiste!");
+            tabella.refresh();
+            return;
+        }
+
+        applicaModifica(prenotazione,prenotazione.getData(),prenotazione.getOraInizio(),prenotazione.getOraFine(),prenotazione.getAula(),nuovoDocente,prenotazione.getTipoAttivita(),prenotazione.getDenominazioneAttivita());
+   }
+    
+    /**
      * @brief Gestisce la modifica della data di una prenotazione dalla tabella.
      *
      * @param[in] event Evento di modifica della cella della colonna data.
@@ -471,25 +530,19 @@ public class VistaPrenotazioniController implements Initializable {
     }
     
     
-
+    /**
+     * @brief Rimuove i filtri di ricerca e aggiorna la tabella.
+     */
     @FXML
-    private void rimuoviFiltri(ActionEvent event) {
-    }
-
-    @FXML
-    private void cancellaSingola(ActionEvent event) {
-    }
-
-    @FXML
-    private void cancellaFuture(ActionEvent event) {
-    }
-
-    @FXML
-    private void cambiaRicorrenza(ActionEvent event) {
+    private void rimuoviFiltri() {
+        filtroAulaCmb.setValue(null);
+        filtroDocenteCmb.setValue(null);
+        cerca();
     }
 
     @FXML
     private void salva(ActionEvent event) {
+        
     }
 
 
