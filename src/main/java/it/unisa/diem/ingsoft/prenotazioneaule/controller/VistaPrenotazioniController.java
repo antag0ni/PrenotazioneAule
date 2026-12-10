@@ -38,6 +38,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -142,10 +143,93 @@ public class VistaPrenotazioniController implements Initializable {
 
         aulaClm.setOnEditCommit(this::aggiornaAula);
         docenteClm.setOnEditCommit(this::aggiornaDocente);
+        
+        aulaCmb.setCellFactory(lv -> new ListCell<Aula>() {
+            @Override
+            protected void updateItem(Aula aula, boolean empty) {
+                super.updateItem(aula, empty);
+                setText(empty || aula == null ? null : aula.getNome());
+            }
+        });
+
+        docenteCmb.setCellFactory(lv -> new ListCell<Docente>() {
+            @Override
+            protected void updateItem(Docente docente, boolean empty) {
+                super.updateItem(docente, empty);
+                setText(empty || docente == null ? null :
+                        docente.getNome() + " " + docente.getCognome());
+            }
+        });
+        
+        filtroAulaCmb.setCellFactory(lv -> new ListCell<Aula>() {
+            @Override
+            protected void updateItem(Aula aula, boolean empty) {
+                super.updateItem(aula, empty);
+                setText(empty || aula == null ? null : aula.getNome());
+            }
+        });
+
+        filtroDocenteCmb.setCellFactory(lv -> new ListCell<Docente>() {
+            @Override
+            protected void updateItem(Docente docente, boolean empty) {
+                super.updateItem(docente, empty);
+                setText(empty || docente == null ? null :
+                        docente.getNome() + " " + docente.getCognome());
+            }
+        });
+        
+        aulaCmb.setButtonCell(new ListCell<Aula>() {
+            @Override
+            protected void updateItem(Aula aula, boolean empty) {
+                super.updateItem(aula, empty);
+                setText(empty || aula == null ? null : aula.getNome());
+            }
+        });
+
+        docenteCmb.setButtonCell(new ListCell<Docente>() {
+            @Override
+            protected void updateItem(Docente docente, boolean empty) {
+                super.updateItem(docente, empty);
+                setText(empty || docente == null ? null :
+                        docente.getNome() + " " + docente.getCognome());
+            }
+        });
+        
+        filtroAulaCmb.setButtonCell(new ListCell<Aula>() {
+            @Override
+            protected void updateItem(Aula aula, boolean empty) {
+                super.updateItem(aula, empty);
+                setText(empty || aula == null ? null : aula.getNome());
+            }
+        });
+
+        filtroDocenteCmb.setButtonCell(new ListCell<Docente>() {
+            @Override
+            protected void updateItem(Docente docente, boolean empty) {
+                super.updateItem(docente, empty);
+                setText(empty || docente == null ? null :
+                        docente.getNome() + " " + docente.getCognome());
+            }
+        });
+        
+        tabella.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {aggiornaBottone(newValue);});
 
         
     }
     
+    private void aggiornaBottone(Prenotazione prenotazione) {
+        if (prenotazione != null && prenotazione.isRicorrente()) {
+            cancellaFutureBtn.setDisable(false);
+        } else {
+            cancellaFutureBtn.setDisable(true);
+        }
+    }
+    
+    /**
+     * @brief inizializza le Combo Box con i valori presenti negli elenchi
+     * 
+     * @param[in] event Evento generato dal componente chiamante.
+     */
     @FXML
     private void inizializzaComboBox(javafx.event.Event event) {
         
