@@ -481,7 +481,8 @@ public class VistaPrenotazioniController implements Initializable {
             try {
                 gestore.elencoPrenotazioni.rimuoviPrenotazione(p, false);
             } catch (ElementoNonTrovatoException ex) {
-                mostraErrore("La presentazione selezionata non è presennte in elenco!");
+                mostraErrore("La presentazione selezionata non è presente in elenco!");
+                return;
             }
             
             elencoPrenotazioniOsservabile.remove(p);
