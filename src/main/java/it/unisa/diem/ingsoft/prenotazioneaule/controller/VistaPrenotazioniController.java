@@ -792,6 +792,7 @@ public class VistaPrenotazioniController implements Initializable {
 
     @FXML
     private void annulla(ActionEvent event) {
+        clearFieldsInserimento();
     }
     
 }
