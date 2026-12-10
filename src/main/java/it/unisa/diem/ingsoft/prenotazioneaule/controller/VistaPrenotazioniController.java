@@ -201,7 +201,21 @@ public class VistaPrenotazioniController implements Initializable {
      */
     public void setGestore(GestoreElenchi gestore) {
         this.gestore = gestore;
-        aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
+
+    // Caricamento delle aule
+    ObservableList<Aula> elencoAule = FXCollections.observableArrayList(gestore.elencoAule.getAule());
+
+    aulaCmb.setItems(elencoAule);
+    filtroAulaCmb.setItems(elencoAule);
+
+    // Caricamento dei docenti
+    ObservableList<Docente> elencoDocenti = FXCollections.observableArrayList(gestore.elencoDocenti.getDocenti());
+
+    docenteCmb.setItems(elencoDocenti);
+    filtroDocenteCmb.setItems(elencoDocenti);
+
+    // Caricamento delle prenotazioni
+    aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
     }
     
     /**
