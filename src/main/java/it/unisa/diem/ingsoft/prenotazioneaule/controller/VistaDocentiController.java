@@ -25,6 +25,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.TextFieldTableCell;
 
 /**
  * FXML Controller class
@@ -95,10 +96,36 @@ public class VistaDocentiController implements Initializable {
                email.setText(nuovoDocenteSelezionato.getEmail());
                //importante: l'email non è modificabile!
                email.setDisable(true);
-           }
+               //funzioni per modificare da interfaccia in line
+               nomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
+               cognomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
+
+               nomeClmn.setOnEditCommit(ev ->
+               modificaInline(ev.getRowValue(), ev.getNewValue(), ev.getRowValue().getCognome()));
+               cognomeClmn.setOnEditCommit(ev ->
+               modificaInline(ev.getRowValue(), ev.getRowValue().getNome(), ev.getNewValue()));
+                }
        }
        );
     }    
+    /**
+     * @brief Funzione per la modifica in line dei docenti.
+     * @param d Il docente da modificare.
+     * @param nuovoNome Il nuovo nome.
+     * @param nuovoCognome Il nuovo cognome.
+     */
+    private void modificaInline(Docente d, String nuovoNome, String nuovoCognome) {
+    try {
+        gestore.elencoDocenti.modificaDocente(d.getEmail(), nuovoNome, nuovoCognome);
+    } catch (IllegalArgumentException | ElementoNonTrovatoException ex) {
+        mostraErrore("Si è verificato un errore.");
+    }
+    tabella.refresh();   // se la modifica è stata rifiutata, ripristina il vecchio valore
+    if (tabella.getSelectionModel().getSelectedItem() == d) {   // tiene allineato il form
+        nome.setText(d.getNome());
+        cognome.setText(d.getCognome());
+    }
+}
     //scelta progettuale: il team di progettisti ha deciso di mantenere due cerca() per la classe Docente distinte.
     /**
      * 
