@@ -639,8 +639,16 @@ public class VistaPrenotazioniController implements Initializable {
         Prenotazione prenotazione = event.getRowValue();
         String nuovoNome = event.getNewValue();
 
-        Docente nuovoDocente = docenteCmb.getItems().stream().filter(d -> (d.getNome() + " " + d.getCognome()).equals(nuovoNome)).findFirst().orElse(null);
+        if (nuovoNome == null || nuovoNome.trim().isEmpty()) {
+            mostraErrore("Inserire nome e cognome del docente!");
+            tabella.refresh();
+            return;
+        }
 
+        String nominativo = nuovoNome.trim().replaceAll("\\s+", " ");
+
+        Docente nuovoDocente = docenteCmb.getItems().stream().filter(d -> (d.getNome() + " " + d.getCognome()).trim().equalsIgnoreCase(nominativo)).findFirst().orElse(null);
+        
         if (nuovoDocente == null) {
             mostraErrore("Il docente inserito non esiste!");
             tabella.refresh();
