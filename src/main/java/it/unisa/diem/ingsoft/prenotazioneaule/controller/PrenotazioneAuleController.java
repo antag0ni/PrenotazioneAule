@@ -5,8 +5,11 @@ import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoDocenti;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.ElencoPrenotazioni;
 import it.unisa.diem.ingsoft.prenotazioneaule.model.GestoreElenchi;
 import it.unisa.diem.ingsoft.prenotazioneaule.persistence.GestoreFile;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -44,8 +47,10 @@ public class PrenotazioneAuleController implements Initializable {
 
     /** @brief Gestore degli elenchi condiviso con i controller delle viste. */
     private GestoreElenchi gestoreElenchi;
-    /** @brief Gestore della persistenza su file. */
-    private GestoreFile gestoreFile;
+    
+    private ElencoAule aule = new ElencoAule();
+    private ElencoDocenti docenti = new ElencoDocenti();
+    private ElencoPrenotazioni prenotazioni = new ElencoPrenotazioni();
     
     /**
      * @brief Inizializza il controller.
@@ -59,10 +64,16 @@ public class PrenotazioneAuleController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // DA MODIFICARE CON GESTORE FILE
-        ElencoAule aule = new ElencoAule();
-        ElencoDocenti docenti = new ElencoDocenti();
-        ElencoPrenotazioni prenotazioni = new ElencoPrenotazioni();
+        try {
+            // RIMUOVERE LE COSTANTI HARDCODED
+            aule = GestoreFile.leggiAule("aule");
+            docenti = GestoreFile.leggiDocenti("docenti");
+            prenotazioni = GestoreFile.leggiPrenotazioni("prenotazioni");
+        } catch (IOException ex) {
+            //MOSTRARE ERRORE A SCHERMO
+            Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
         
         gestoreElenchi = new GestoreElenchi(aule, docenti, prenotazioni);
         
@@ -78,7 +89,15 @@ public class PrenotazioneAuleController implements Initializable {
      */
     @FXML
     private void onSalva(ActionEvent event) {
-        // TO-DO CON GESTORE FILE
+        try {
+            // TO-DO CON GESTORE FILE
+            GestoreFile.salvaAule(aule, "aule");
+            GestoreFile.salvaDocenti(docenti, "docenti");
+            GestoreFile.salvaPrenotazioni(prenotazioni, "prenotazioni");
+        } catch (IOException ex) {
+            //MOSTRARE ERRORE A SCHERMO
+            Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
     /**
