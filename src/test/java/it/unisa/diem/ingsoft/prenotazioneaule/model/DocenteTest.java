@@ -2,6 +2,9 @@ package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+/**
+ * @author Vincenzo
+ */
 
 public class DocenteTest {
 

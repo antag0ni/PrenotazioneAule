@@ -54,7 +54,7 @@ import javafx.util.converter.LocalTimeStringConverter;
 /**
  * FXML Controller class
  *
- * @author Gionatan
+ * @author Andrea
  */
 public class VistaPrenotazioniController implements Initializable {
     
