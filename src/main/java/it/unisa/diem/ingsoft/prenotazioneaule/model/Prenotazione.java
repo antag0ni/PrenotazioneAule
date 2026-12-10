@@ -3,6 +3,7 @@ package it.unisa.diem.ingsoft.prenotazioneaule.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -210,7 +211,10 @@ public class Prenotazione implements Serializable {
 
     /** @param denominazioneAttivita Nuova denominazione dell'attività. */
     public void setDenominazioneAttivita(String denominazioneAttivita) {
-        // TO-DO
+        if (denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty())
+            throw new IllegalArgumentException(
+                    "Il nome dell' attività non può essere vuoto");
+        this.denominazioneAttivita = denominazioneAttivita;
     }
 
     /** @param ricorrente Indica l'appartenenza a una ricorrenza. */
@@ -222,17 +226,25 @@ public class Prenotazione implements Serializable {
     public boolean isRicorrente() {
         return ricorrente;
     }
-
-    /**
-     * @brief Controllo delle sovrapposizioni da implementare.
-     * @param p Prenotazione da confrontare.
-     * @return Attualmente restituisce sempre false.
-     */
-    public boolean sovrappone(Prenotazione p) {
-        // TO-DO
-        return false;
+    
+    @Override
+    public boolean equals(Object obj){
+        if(this == obj) return true;
+        
+        if(obj == null || getClass() != obj.getClass()) return false;
+        
+        Prenotazione p = (Prenotazione) obj;
+        
+        return ricorrente == p.ricorrente &&
+               Objects.equals(data, p.data) &&
+               Objects.equals(oraInizio, p.oraInizio) &&
+               Objects.equals(oraFine, p.oraFine) &&
+               Objects.equals(aula, p.aula) &&
+               Objects.equals(docente, p.docente) &&
+               Objects.equals(tipoAttivita, p.tipoAttivita) &&
+               Objects.equals(denominazioneAttivita, p.denominazioneAttivita);
     }
-
+    
     /** @return Una descrizione della prenotazione. */
     @Override
     public String toString() {

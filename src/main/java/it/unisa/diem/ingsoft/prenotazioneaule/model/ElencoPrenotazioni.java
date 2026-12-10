@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @brief Classe che rappresenta un elenco di prenotazioni.
@@ -25,13 +26,26 @@ public class ElencoPrenotazioni implements Serializable {
     public ElencoPrenotazioni() {
         this.elencoPrenotazioni = new ArrayList<>();
     }
+    
+    public ElencoPrenotazioni(ElencoPrenotazioni elenco) {
+
+        if (elenco == null) {
+            throw new IllegalArgumentException(
+                "L'elenco non può essere null!"
+            );
+        }
+
+        this.elencoPrenotazioni = new ArrayList<>(
+            elenco.elencoPrenotazioni
+        );
+    }
 
     /**
-     * @brief Restituisce una copia dell'elenco delle prenotazioni.
-     * @return Copia dell'elenco delle prenotazioni.
+     * @brief Restituisce un riferimento dell'elenco delle prenotazioni.
+     * @return Riferimento elenco prenotazioni.
      */
     public ArrayList<Prenotazione> getElencoPrenotazioni() {
-        return new ArrayList<>(elencoPrenotazioni);
+        return elencoPrenotazioni;
     }
 
     /**
@@ -42,7 +56,38 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public void inserisciPrenotazione(Prenotazione prenotazione) throws 
             ElementoDuplicatoException, SovrapposizioneException {
-        //TODO
+        
+        // #CONTROLLO IAExc
+        if(prenotazione == null) 
+            throw new IllegalArgumentException(
+                "La prenotazione non può essere null!"
+            );
+        
+        // #CONTROLLO DUPLICATO
+        if(elencoPrenotazioni.contains(prenotazione))
+            throw new ElementoDuplicatoException(
+                "Prenotazione già esistente!"
+            );
+        
+        // #CONTROLLO SOVRAPPOSIZIONE
+        if(esisteSovrapposizione(prenotazione))
+            throw new SovrapposizioneException(
+                "Esiste già una prenotazione in questo intervallo orario!"
+            );
+        
+        // CONTROLLI PASSATI, SI PROSEGUE ALL'AGGIUNTA
+        elencoPrenotazioni.add(prenotazione);
+        //JUNIT DA IMPLEMENTARE!!
+    }
+    
+    /**
+     * @brief Verifica la sovrapposizione oraria di una prenotazione rispetto a una prenotazione presente in elenco
+     * @param[in] prenotazione Prenotazione da verificare
+     * @return true se c'è una sovrapposizione, false altrimenti
+     */
+    private boolean esisteSovrapposizione(Prenotazione prenotazione){
+        
+        return elencoPrenotazioni.stream().anyMatch(p -> p.getAula().equals(prenotazione.getAula()) && p.getData().equals(prenotazione.getData()) && prenotazione.getOraInizio().isBefore(p.getOraFine()) && prenotazione.getOraFine().isAfter(p.getOraInizio()));
         
     }
     
@@ -55,7 +100,46 @@ public class ElencoPrenotazioni implements Serializable {
      */
     public void inserisciPrenotazione(Prenotazione prenotazione, int numeroRicorrenze) throws
             ElementoDuplicatoException, SovrapposizioneException{
-        //TODO: overload di inserisci prenotazione
+        // #CONTROLLO Null
+        if(prenotazione == null) 
+            throw new IllegalArgumentException(
+                "La prenotazione non può essere null!"
+            );
+        // #CONTROLLO ZeroOrNegative
+        if(numeroRicorrenze <= 0)
+            throw new IllegalArgumentException(
+                "Il numero di ricorrenze deve essere positivo!"
+            );
+        
+        List<Prenotazione> ricorrenze = new ArrayList<>();
+        
+        for (int i = 0; i < numeroRicorrenze; i++) {
+
+            Prenotazione nextPrenotazione = new Prenotazione(
+                prenotazione.getData().plusDays(7L * i),
+                prenotazione.getOraInizio(),
+                prenotazione.getOraFine(),
+                prenotazione.getAula(),
+                prenotazione.getDocente(),
+                prenotazione.getTipoAttivita(),
+                prenotazione.getDenominazioneAttivita(),
+                prenotazione.getSerieID()
+            );
+
+            if (elencoPrenotazioni.contains(nextPrenotazione))
+                throw new ElementoDuplicatoException(
+                    "Esiste già una prenotazione identica."
+                );
+
+            if (esisteSovrapposizione(nextPrenotazione))
+                throw new SovrapposizioneException(
+                    "Esiste già una prenotazione sovrapposta."
+                );
+
+            ricorrenze.add(nextPrenotazione);
+        }
+        
+        elencoPrenotazioni.addAll(ricorrenze);
     }
 
     /**
@@ -71,6 +155,7 @@ public class ElencoPrenotazioni implements Serializable {
      * @param[in] nuovaAula Nuova aula associata alla prenotazione.
      * @param[in] nuovoDocente Nuovo docente associato alla prenotazione.
      * @param[in] nuovoTipoAttivita Nuovo tipo di attività svolta.
+     * @param[in] descrizioneAttivita Nuova descrizione attivita
      * @throws ElementoNonTrovatoException Se la prenotazione indicata non
      * esiste.
      * @throws IllegalArgumentException Se mancano dati obbligatori,
@@ -80,9 +165,43 @@ public class ElencoPrenotazioni implements Serializable {
     public void modificaPrenotazione(Prenotazione prenotazione,
             LocalDate nuovaData,
             LocalTime nuovaOraInizio, LocalTime nuovaOraFine, Aula nuovaAula, Docente nuovoDocente,
-            String nuovoTipoAttivita)
-            throws ElementoDuplicatoException, SovrapposizioneException {
-        // TO-DO
+            String nuovoTipoAttivita, String descrizioneAttivita)
+            throws SovrapposizioneException, ElementoNonTrovatoException, ElementoDuplicatoException {
+        // #CONTROLLO Null
+        if(prenotazione == null) 
+            throw new IllegalArgumentException(
+                "La prenotazione non può essere null!"
+            );
+        // #CONTROLLO ElementoNonTrovatoException
+        if(!elencoPrenotazioni.contains(prenotazione))
+            throw new ElementoNonTrovatoException (
+                "La prenotazione non esiste in elenco!"
+            );
+        
+        ElencoPrenotazioni ep = new ElencoPrenotazioni(this);
+        
+        ep.rimuoviPrenotazione(prenotazione,false);
+        
+        Prenotazione nuovaPrenotazione = new Prenotazione(nuovaData,
+            nuovaOraInizio, nuovaOraFine, nuovaAula, nuovoDocente,
+            nuovoTipoAttivita, descrizioneAttivita,false);
+        
+        // #CONTROLLO DUPLICATO
+        if(elencoPrenotazioni.contains(nuovaPrenotazione))
+            throw new ElementoDuplicatoException(
+                "La prenotazione da modificata coinciderebbe con una prenotazione già esistente!"
+            );
+        
+        // #CONTROLLO SOVRAPPOSIZIONE
+        if(ep.esisteSovrapposizione(nuovaPrenotazione))
+            throw new SovrapposizioneException(
+                "Esiste già una prenotazione in questo intervallo orario!"
+            );
+        
+        int indice = elencoPrenotazioni.indexOf(prenotazione);
+
+        elencoPrenotazioni.set(indice, nuovaPrenotazione);
+        
     }
 
     /**
@@ -91,8 +210,22 @@ public class ElencoPrenotazioni implements Serializable {
      * @throws ElementoNonTrovatoException Se la prenotazione indicata non
      * esiste.
      */
-    public void rimuoviPrenotazione(Prenotazione prenotazione) throws ElementoNonTrovatoException {
+    public void rimuoviPrenotazione(Prenotazione prenotazione,boolean rimuoviRicorrenze) throws ElementoNonTrovatoException {
         //todo
+        if(prenotazione == null) 
+            throw new IllegalArgumentException(
+                "La prenotazione non può essere null!"
+            );
+        // #CONTROLLO ElementoNonTrovatoException
+        if(!elencoPrenotazioni.contains(prenotazione))
+            throw new ElementoNonTrovatoException (
+                "La prenotazione non esiste in elenco!"
+            );
+        if(rimuoviRicorrenze){
+            elencoPrenotazioni.removeIf(p -> p.getSerieID().equals(prenotazione.getSerieID()));
+            return;
+        }
+        elencoPrenotazioni.remove(prenotazione);
     }
 
     /**
@@ -120,9 +253,21 @@ public class ElencoPrenotazioni implements Serializable {
     public Prenotazione cercaPrenotazione(Aula aula, LocalDate data,
             LocalTime oraInizio)
             throws ElementoNonTrovatoException {
-        // TO-DO
+        // #CONTROLLO Null
+        if(aula == null || data == null || oraInizio == null)
+            throw new IllegalArgumentException(
+                "I parametri non possono essere null!"
+            );
+        //Ricerca di una prenotazione corrispondente
+        Prenotazione pTrovata = elencoPrenotazioni.stream().filter(p -> p.getAula().equals(aula) && p.getData().equals(data) && p.getOraInizio().equals(oraInizio)).findFirst().orElse(null);
+        // #CONTROLLO ElementoNonTrovatoException
+        if(pTrovata == null)
+            throw new ElementoNonTrovatoException(
+                "Non esiste in elenco una prenotazione con queste caratteristiche!"
+            );
+        //Restituisco prenotazione corrispondente
+        return pTrovata;
         
-        return null;
     }
 
     /**
@@ -131,22 +276,21 @@ public class ElencoPrenotazioni implements Serializable {
      * @param[in] docente Docente di cui si vogliono ottenere le prenotazioni.
      * @return Lista delle prenotazioni del docente indicato. La lista è vuota
      * se il docente non ha alcuna prenotazione.
-     * @throws ElementoNonTrovatoException Se il docente indicato non esiste.
      * @throws IllegalArgumentException Se il docente è null.
      */
-    public List<Prenotazione> cercaPerDocente(Docente docente)
-            throws ElementoNonTrovatoException {
-        // TO-DO
-        if(docente==null||!docente.controllaEmail(docente.getEmail())){
-            throw new IllegalArgumentException();
-        }
-        List<Prenotazione> prenotazioni=new ArrayList<>();
-        for(Prenotazione p: elencoPrenotazioni){
-            if(p.getDocente().equals(docente)){ 
-                prenotazioni.add(p);
-            }
-        }
-        return prenotazioni;
+    public List<Prenotazione> cercaPerDocente(Docente docente) {
+        
+        // #CONTROLLO Null
+        if(docente == null)
+            throw new IllegalArgumentException(
+                "Docente non puo essere null!"
+            );
+        
+        // Creazione lista filtrata per docente
+        List<Prenotazione> elencoDiDocente = elencoPrenotazioni.stream().filter(p -> p.getDocente().equals(docente)).collect(Collectors.toList());
+        
+        return elencoDiDocente;
+        
     }
 
     /**
@@ -155,13 +299,59 @@ public class ElencoPrenotazioni implements Serializable {
      * @param[in] aula Aula di cui si vogliono ottenere le prenotazioni.
      * @return Lista delle prenotazioni dell'aula indicata. La lista è vuota se
      * l'aula non ha alcuna prenotazione.
-     * @throws ElementoNonTrovatoException Se l'aula indicata non esiste.
      * @throws IllegalArgumentException Se l'aula è null.
      */
     public List<Prenotazione> cercaPerAula(Aula aula)
             throws ElementoNonTrovatoException {
-        // TO-DO
-        return null;
+        
+        // #CONTROLLO Null
+        if(aula == null)
+            throw new IllegalArgumentException(
+                "Aula non può essere null!"
+            );
+        
+        // Creazione lista filtrata per Aula
+        List<Prenotazione> elencoDiAula = elencoPrenotazioni.stream().filter(p -> p.getAula().equals(aula)).collect(Collectors.toList());
+        
+        return elencoDiAula;
+        
+    }
+    
+    /**
+     * @brief Cerca le prenotazioni applicando in AND tutti i criteri valorizzati.
+     *
+     * Un criterio null, o una stringa vuota o di soli spazi, viene ignorato. Se
+     * nessun criterio e' valorizzato, restituisce tutte le prenotazioni. Il codice e'
+     * confrontato per uguaglianza (dopo normalizzazione), il nome per
+     * sottostringa senza distinzione di maiuscole, la capienza come minimo.
+     *
+     * @param[in] aula Aula della prenotazione.
+     * @param[in] docente Docente della prenotazione.
+     * @return Lista delle aule che soddisfano tutti i criteri indicati; lista
+     * vuota se nessuna aula corrisponde.
+     */
+    public List<Prenotazione> cerca(Aula aula, Docente docente) throws ElementoNonTrovatoException {
+        List<Prenotazione> risultati = null;
+
+        if (aula != null) {
+            List<Prenotazione> perAula = cercaPerAula(aula);
+            if (risultati == null) {
+                risultati = perAula;
+            } else {
+                risultati.retainAll(perAula);
+            }
+        }
+
+        if (docente != null) {
+            List<Prenotazione> perDocente = cercaPerDocente(docente);
+            if (risultati == null) {
+                risultati = perDocente;
+            } else {
+                risultati.retainAll(perDocente);
+            }
+        }
+
+        return risultati == null ? getElencoPrenotazioni() : risultati;
     }
 
     /**

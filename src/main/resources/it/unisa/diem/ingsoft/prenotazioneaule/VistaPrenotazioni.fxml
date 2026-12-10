@@ -35,61 +35,61 @@
                 <HBox alignment="CENTER_LEFT" spacing="8.0">
                     <children>
                         <Label text="Aula" />
-                        <ComboBox id="filtro-aula" fx:id="filtroAula" onAction="#aggiornaElenco" prefWidth="220.0" promptText="Tutte le aule" />
+                        <ComboBox id="filtro-aula" fx:id="filtroAulaCmb" onAction="#cerca" onShowing="#inizializzaComboBox" prefWidth="220.0" promptText="Tutte le aule" />
 
                         <Label text="Docente" />
-                        <ComboBox id="filtro-docente" fx:id="filtroDocente" onAction="#aggiornaElenco" prefWidth="280.0" promptText="Tutti i docenti" />
+                        <ComboBox id="filtro-docente" fx:id="filtroDocenteCmb" onAction="#cerca" onShowing="#inizializzaComboBox" prefWidth="280.0" promptText="Tutti i docenti" />
 
-                        <Button onAction="#rimuoviFiltri" text="Rimuovi filtri" />
+                        <Button fx:id="rimuoviFiltriBtn" onAction="#rimuoviFiltri" text="Rimuovi filtri" />
                     </children>
                 </HBox>
 
                 <TableView id="tabella-prenotazioni" fx:id="tabella" VBox.vgrow="ALWAYS">
                     <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
                     <columns>
-                        <TableColumn fx:id="dataClm" prefWidth="110.0" sortable="false" text="Data">
+                        <TableColumn fx:id="dataClm" onEditCommit="#aggiornaData" prefWidth="110.0" sortable="false" text="Data">
                             <cellValueFactory>
                                 <PropertyValueFactory property="data" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn prefWidth="80.0" sortable="false" text="Ora inizio">
+                        <TableColumn fx:id="oraInizioClm" onEditCommit="#aggiornaOraInizio" prefWidth="80.0" sortable="false" text="Ora inizio">
                             <cellValueFactory>
                                 <PropertyValueFactory property="oraInizio" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn prefWidth="80.0" sortable="false" text="Ora fine">
+                        <TableColumn fx:id="oraFineClm" onEditCommit="#aggiornaOraFine" prefWidth="80.0" sortable="false" text="Ora fine">
                             <cellValueFactory>
                                 <PropertyValueFactory property="oraFine" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="aulaClm" prefWidth="90.0" sortable="false" text="Aula">
+                        <TableColumn fx:id="aulaClm" onEditCommit="#aggiornaAula" prefWidth="90.0" sortable="false" text="Aula">
                             <cellValueFactory>
                                 <PropertyValueFactory property="aula" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="docenteClm" prefWidth="170.0" sortable="false" text="Docente">
+                        <TableColumn fx:id="docenteClm" onEditCommit="#aggiornaDocente" prefWidth="170.0" sortable="false" text="Docente">
                             <cellValueFactory>
                                 <PropertyValueFactory property="docente" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn prefWidth="100.0" sortable="false" text="Tipo">
+                        <TableColumn fx:id="tipoClm" onEditCommit="#aggiornaTipo" prefWidth="100.0" sortable="false" text="Tipo">
                             <cellValueFactory>
                                 <PropertyValueFactory property="tipoAttivita" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn prefWidth="180.0" sortable="false" text="Attività">
+                        <TableColumn fx:id="attivitaClm" onEditCommit="#aggiornaAttivita" prefWidth="180.0" sortable="false" text="Attività">
                             <cellValueFactory>
                                 <PropertyValueFactory property="denominazioneAttivita" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn prefWidth="85.0" sortable="false" text="Ricorrente">
+                        <TableColumn fx:id="ricorrenteClm" editable="false" prefWidth="85.0" sortable="false" text="Ricorrente">
                             <cellValueFactory>
                                 <PropertyValueFactory property="ricorrente" />
                             </cellValueFactory>
@@ -103,11 +103,12 @@
 
                 <HBox spacing="8.0">
                     <children>
-                        <Button id="cancella-singola" onAction="#cancellaSingola" styleClass="danger" text="Cancella selezionata" />
+                        <Button id="cancella-singola" fx:id="cancellaSelezionataBtn" onAction="#eliminaPrenotazione" styleClass="danger" text="Cancella selezionata" />
 
-                        <Button id="cancella-future" fx:id="future" disable="true" onAction="#cancellaFuture" styleClass="danger" text="Cancella future della serie">
+                        <Button id="cancella-future" fx:id="cancellaFutureBtn" disable="true" onAction="#eliminaPrenotazione" styleClass="danger" text="Cancella future della serie">
                             <tooltip><Tooltip text="Attivo solo per prenotazioni ricorrenti" /></tooltip>
                         </Button>
+                  <Button id="salva-prenotazione" fx:id="salvaBtn" onAction="#salva" styleClass="primary" text="Salva" />
                     </children>
                 </HBox>
             </children>
@@ -133,39 +134,38 @@
                     <children>
                         <Label text="Aula" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                        <ComboBox id="prenotazione-aula" fx:id="aula" maxWidth="Infinity" promptText="Seleziona un'aula" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <ComboBox id="prenotazione-aula" fx:id="aulaCmb" maxWidth="Infinity" onShowing="#inizializzaComboBox" promptText="Seleziona un'aula" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                         <Label text="Docente" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
-                        <ComboBox id="prenotazione-docente" fx:id="docente" maxWidth="Infinity" promptText="Seleziona un docente" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        <ComboBox id="prenotazione-docente" fx:id="docenteCmb" maxWidth="Infinity" onShowing="#inizializzaComboBox" promptText="Seleziona un docente" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
                         <Label text="Tipo attività" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
-                        <TextField id="prenotazione-tipo" fx:id="tipo" promptText="es. Lezione, Esame" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField id="prenotazione-tipo" fx:id="tipoAttivitaTfd" promptText="es. Lezione, Esame" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                         <Label text="Denominazione" GridPane.columnIndex="2" GridPane.rowIndex="1" />
 
-                        <TextField id="prenotazione-titolo" fx:id="titolo" promptText="Nome dell'attività" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        <TextField id="prenotazione-titolo" fx:id="nomeAttivitaTfd" promptText="Nome dell'attività" GridPane.columnIndex="3" GridPane.rowIndex="1" />
 
                         <Label text="Data" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
-                        <DatePicker id="data-prenotazione" fx:id="data" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <DatePicker id="data-prenotazione" fx:id="dataDp" editable="false" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                         <Label text="Ora inizio" GridPane.columnIndex="0" GridPane.rowIndex="3" />
 
-                        <TextField id="ora-inizio" fx:id="oraInizio" promptText="HH:mm" text="09:00" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <TextField id="ora-inizio" fx:id="oraInizioTfd" promptText="HH:mm" text="09:00" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                         <Label text="Ora fine" GridPane.columnIndex="2" GridPane.rowIndex="3" />
 
-                        <TextField id="ora-fine" fx:id="oraFine" promptText="HH:mm" text="10:00" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                        <TextField id="ora-fine" fx:id="oraFineTfd" promptText="HH:mm" text="10:00" GridPane.columnIndex="3" GridPane.rowIndex="3" />
 
-                        <CheckBox id="settimanale" fx:id="settimanale" onAction="#cambiaRicorrenza" text="Ripeti ogni settimana" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                        <CheckBox id="settimanale" fx:id="ripetiOgniSettimanaChk" text="Ripeti ogni settimana" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
                             <tooltip><Tooltip text="Crea una prenotazione per ogni settimana fino alla data di termine" /></tooltip>
                         </CheckBox>
 
-                        <Label text="Termine incluso" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-
-                        <DatePicker id="termine-serie" fx:id="termine" disable="true" editable="false" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                        <Label text="Ripeti per" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                  <TextField id="prenotazione-titolo" fx:id="ripetiPerTfd" layoutX="666.0" layoutY="43.0" promptText="Nome dell'attività" GridPane.columnIndex="3" GridPane.rowIndex="4" />
                     </children>
                <rowConstraints>
                   <RowConstraints />
@@ -178,11 +178,11 @@
 
                 <HBox spacing="8.0">
                     <children>
-                        <Button id="salva-prenotazione" onAction="#salva" styleClass="primary" text="Prenota" />
+                        <Button id="salva-prenotazione" fx:id="prenotaBtn" onAction="#aggiungi" styleClass="primary" text="Prenota" />
 
-                        <Button id="annulla-prenotazione" onAction="#annulla" text="Annulla" />
+                        <Button id="annulla-prenotazione" fx:id="annullaBtn" onAction="#annulla" text="Annulla" />
 
-                        <Button id="cerca-disponibilita" onAction="#disponibilita" text="Cerca disponibilità aule" />
+                        <Button id="cerca-disponibilita" fx:id="cercaDisponibilitaAuleBtn" onAction="#disponibilita" text="Cerca disponibilità aule" />
                     </children>
                 </HBox>
             </children>
