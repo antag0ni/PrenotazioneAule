@@ -222,6 +222,7 @@ public class PrenotazioneAuleController implements Initializable {
             GestoreFile.salvaAule(aule, FILE_AULE);
             GestoreFile.salvaDocenti(docenti, FILE_DOCENTI);
             GestoreFile.salvaPrenotazioni(prenotazioni, FILE_PRENOTAZIONI);
+            mostraConferma("Archivio salvato correttamente.");
         } catch (IOException ex) {
             Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
             mostraErrore("Impossibile salvare l'archivio: " + ex.getMessage());
@@ -253,5 +254,17 @@ public class PrenotazioneAuleController implements Initializable {
             alert.setContentText(messaggio);
             alert.showAndWait();
         });
+    }
+
+    /**
+     * @brief Mostra a schermo una finestra di conferma.
+     *
+     * @param[in] messaggio Testo da mostrare all'utente.
+     */
+    private void mostraConferma(String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 }
