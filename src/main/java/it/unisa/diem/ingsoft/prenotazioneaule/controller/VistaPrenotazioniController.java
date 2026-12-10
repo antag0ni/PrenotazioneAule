@@ -771,6 +771,9 @@ public class VistaPrenotazioniController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(
                     "/it/unisa/diem/ingsoft/prenotazioneaule/VistaDisponibilita.fxml"));
             Parent root = loader.load();
+            
+            VistaDisponibilitaController controller = loader.getController();
+            controller.setGestore(gestore);
 
             Stage finestra = new Stage();
             finestra.setTitle("Ricerca aule disponibili");
