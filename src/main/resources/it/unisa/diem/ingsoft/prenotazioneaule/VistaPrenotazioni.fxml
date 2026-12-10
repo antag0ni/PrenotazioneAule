@@ -137,7 +137,7 @@
 
                         <Label text="Docente" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
-                        <ComboBox id="prenotazione-docente" fx:id="selezionaDocenteCmb" maxWidth="Infinity" promptText="Seleziona un docente" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        <ComboBox id="prenotazione-docente" fx:id="docenteCmb" maxWidth="Infinity" promptText="Seleziona un docente" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
                         <Label text="Tipo attività" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
