@@ -500,8 +500,9 @@ public class VistaPrenotazioniController implements Initializable {
                     Prenotazione prenotazioneRicorrente = new Prenotazione(data,oraInizio,oraFine,aula,docente,tipoAttivita,denominazioneAttivita,true);
                     try {
                         gestore.elencoPrenotazioni.inserisciPrenotazione(prenotazioneRicorrente, numeroRicorrenza);
-                    } catch (SovrapposizioneException ex) {
-                        mostraErrore("Una o più delle fasce orarie delle ricorrenze della prenotazione si sovrappongono con una o più fasce orarie di prenotazioni presenti in elenco!");
+                    } catch (SovrapposizioneException | ElementoInUsoException ex) {
+                        if(ex instanceof SovrapposizioneException)mostraErrore("Una o più delle fasce orarie delle ricorrenze della prenotazione si sovrappongono con una o più fasce orarie di prenotazioni presenti in elenco!");
+                        else mostraErrore("Il docente risulta impegnato in un'altra aula.");
                         return;
                     } catch (ElementoDuplicatoException ex) {
                         mostraErrore("Una o più ricorrenze della prenotazione sono già presenti in elenco!");
@@ -521,8 +522,9 @@ public class VistaPrenotazioniController implements Initializable {
             Prenotazione prenotazione = new Prenotazione(data,oraInizio,oraFine,aula,docente,tipoAttivita,denominazioneAttivita,false);
             try {
                 gestore.elencoPrenotazioni.inserisciPrenotazione(prenotazione);
-            } catch (SovrapposizioneException ex) {
-                mostraErrore("La fascia oraria della prenotazione si sovrappone con la fascia oraria di una prenotazione presente in elenco!");
+            } catch (SovrapposizioneException | ElementoInUsoException ex) {
+                if(ex instanceof SovrapposizioneException) mostraErrore("La fascia oraria della prenotazione si sovrappone con la fascia oraria di una prenotazione presente in elenco!");
+                else mostraErrore("Il docente risulta impegnato in un'altra aula.");
                 return;
             } catch (ElementoDuplicatoException ex) {
                 mostraErrore("La prenotazione è già presente in elenco!");
@@ -590,8 +592,9 @@ public class VistaPrenotazioniController implements Initializable {
     private void applicaModifica(Prenotazione prenotazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine, Aula aula, Docente docente, String tipoAttivita, String denominazioneAttivita) {  
         try {
             gestore.elencoPrenotazioni.modificaPrenotazione(prenotazione, data, oraInizio, oraFine, aula, docente, tipoAttivita, denominazioneAttivita);
-        } catch (SovrapposizioneException ex) {
-            mostraErrore("La fascia oraria della prenotazione si sovrappone con la fascia oraria di una prenotazione presente in elenco!");
+        } catch (SovrapposizioneException | ElementoInUsoException ex) {
+            if(ex instanceof SovrapposizioneException) mostraErrore("La fascia oraria della prenotazione si sovrappone con la fascia oraria di una prenotazione presente in elenco!");
+            else mostraErrore("Il docente risulta impegnato in un'altra aula.");
             tabella.refresh();
             return;
         } catch (ElementoDuplicatoException ex) {
