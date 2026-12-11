@@ -35,9 +35,9 @@ PrenotazioneAule è un’applicazione desktop pensata per supportare la gestione
 - Controllo automatico dei conflitti su aula e docente
  
 ### Persistenza e affidabilità
-- L'archivio (aule, docenti, prenotazioni) viene salvato su file dopo ogni operazione confermata e ripristinato all'avvio
-- Se il salvataggio fallisce, l'operazione non viene presentata come confermata e l'archivio resta invariato
-- Se il file non è leggibile o contiene dati non validi, l'errore viene segnalato e il file non viene sostituito con un archivio vuoto
+- L'archivio (aule, docenti, prenotazioni) viene salvato su file e ripristinato all'avvio
+- Se il salvataggio fallisce, l'operazione non viene presentata come confermata
+- Se il file non è leggibile o contiene dati non validi, l'errore viene segnalato
  
 ## Architettura
  
