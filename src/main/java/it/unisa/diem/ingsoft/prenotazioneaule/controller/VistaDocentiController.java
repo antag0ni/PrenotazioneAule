@@ -25,6 +25,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.cell.TextFieldTableCell;
 
 /**
@@ -86,28 +87,36 @@ public class VistaDocentiController implements Initializable {
     /**
      * Initializes the controller class.
      */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-       tabella.getSelectionModel().selectedItemProperty().addListener(
-       (proprietaOsservata, vecchioDocenteSelezionato, nuovoDocenteSelezionato)->{
-           if(nuovoDocenteSelezionato!=null){
-               nome.setText(nuovoDocenteSelezionato.getNome());
-               cognome.setText(nuovoDocenteSelezionato.getCognome());
-               email.setText(nuovoDocenteSelezionato.getEmail());
-               //importante: l'email non è modificabile!
-               email.setDisable(true);
-               //funzioni per modificare da interfaccia in line
-               nomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
-               cognomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
+   @Override
+public void initialize(URL url, ResourceBundle rb) {
+    tabella.setEditable(true);
 
-               nomeClmn.setOnEditCommit(ev ->
-               modificaInline(ev.getRowValue(), ev.getNewValue(), ev.getRowValue().getCognome()));
-               cognomeClmn.setOnEditCommit(ev ->
-               modificaInline(ev.getRowValue(), ev.getRowValue().getNome(), ev.getNewValue()));
-                }
-       }
-       );
-    }    
+    nomeClmn.setCellValueFactory(new PropertyValueFactory<>("nome"));
+    cognomeClmn.setCellValueFactory(new PropertyValueFactory<>("cognome"));
+    emailClmn.setCellValueFactory(new PropertyValueFactory<>("email"));
+
+    nomeClmn.setEditable(true);
+    cognomeClmn.setEditable(true);
+    emailClmn.setEditable(false);   // l'email non è modificabile
+
+    nomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
+    cognomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
+
+    nomeClmn.setOnEditCommit(ev ->
+        modificaInline(ev.getRowValue(), ev.getNewValue(), ev.getRowValue().getCognome()));
+    cognomeClmn.setOnEditCommit(ev ->
+        modificaInline(ev.getRowValue(), ev.getRowValue().getNome(), ev.getNewValue()));
+
+    tabella.getSelectionModel().selectedItemProperty().addListener(
+        (obs, vecchio, nuovo) -> {
+            if (nuovo != null) {
+                nome.setText(nuovo.getNome());
+                cognome.setText(nuovo.getCognome());
+                email.setText(nuovo.getEmail());
+                email.setDisable(true);
+            }
+        });
+}   
     /**
      * @brief Funzione per la modifica in line dei docenti.
      * @param d Il docente da modificare.
