@@ -153,13 +153,13 @@
 
                         <Label text="Ora inizio" GridPane.columnIndex="0" GridPane.rowIndex="3" />
 
-                        <TextField id="ora-inizio" fx:id="oraInizioTfd" promptText="HH:mm" text="09:00" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <TextField id="ora-inizio" fx:id="oraInizioTfd" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                         <Label text="Ora fine" GridPane.columnIndex="2" GridPane.rowIndex="3" />
 
-                        <TextField id="ora-fine" fx:id="oraFineTfd" promptText="HH:mm" text="10:00" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                        <TextField id="ora-fine" fx:id="oraFineTfd" promptText="HH:mm" GridPane.columnIndex="3" GridPane.rowIndex="3" />
 
-                        <CheckBox id="settimanale" fx:id="ripetiOgniSettimanaChk" text="Ripeti ogni settimana" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                        <CheckBox id="settimanale" fx:id="ripetiOgniSettimanaChk" text="Occorrenza settimanale" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
                             <tooltip><Tooltip text="Crea una prenotazione per ogni settimana fino alla data di termine" /></tooltip>
                         </CheckBox>
 

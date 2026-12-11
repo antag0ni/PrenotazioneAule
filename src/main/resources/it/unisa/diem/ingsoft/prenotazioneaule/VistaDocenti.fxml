@@ -64,9 +64,9 @@
             </rowConstraints>
             <children>
                 <Label text="Nome" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                <TextField id="docente-nome" fx:id="nome" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <TextField id="docente-nome" fx:id="nome" promptText="Nome" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                 <Label text="Cognome" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                <TextField id="docente-cognome" fx:id="cognome" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                <TextField id="docente-cognome" fx:id="cognome" promptText="Cognome" GridPane.columnIndex="3" GridPane.rowIndex="0" />
                 <Label text="E-mail" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                 <TextField id="docente-email" fx:id="email" promptText="nome.cognome@unisa.it" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
             </children>
