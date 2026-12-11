@@ -147,7 +147,16 @@ public class VistaPrenotazioniController implements Initializable {
         })
         );
 
-        aulaClm.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAula().getNome()));
+        aulaClm.setCellValueFactory(cellData -> {
+            Aula a = cellData.getValue().getAula();
+
+            Aula aggiornata = gestore.elencoAule.cercaPerCodice(a.getCodice());
+            if (aggiornata != null) {
+                a = aggiornata;
+            }
+
+            return new SimpleStringProperty(a.getNome());
+        });
         docenteClm.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDocente().getNome() + " " + cellData.getValue().getDocente().getCognome()));
 
         oraInizioClm.setCellFactory(TextFieldTableCell.forTableColumn(new StringConverter<LocalTime>() {
@@ -197,17 +206,17 @@ public class VistaPrenotazioniController implements Initializable {
         tipoClm.setCellFactory(TextFieldTableCell.forTableColumn());
         attivitaClm.setCellFactory(TextFieldTableCell.forTableColumn());
         ricorrenteClm.setCellFactory(TextFieldTableCell.forTableColumn(new StringConverter<Boolean>() {
-    @Override
-    public String toString(Boolean valore) {
-        return valore != null && valore ? "Sì" : "No";
-    }
+            @Override
+            public String toString(Boolean valore) {
+                return valore != null && valore ? "Sì" : "No";
+            }
 
-    @Override
-    public Boolean fromString(String testo) {
-        return testo != null && testo.trim().equalsIgnoreCase("sì")
-            || testo != null && testo.trim().equalsIgnoreCase("si");
-    }
-}));
+            @Override
+            public Boolean fromString(String testo) {
+                return testo != null && testo.trim().equalsIgnoreCase("sì")
+                        || testo != null && testo.trim().equalsIgnoreCase("si");
+            }
+        }));
         dataClm.setOnEditCommit(this::aggiornaData);
         oraInizioClm.setOnEditCommit(this::aggiornaOraInizio);
         oraFineClm.setOnEditCommit(this::aggiornaOraFine);
@@ -804,7 +813,6 @@ public class VistaPrenotazioniController implements Initializable {
         aggiorna();
     }
 
-   
     @FXML
     private void disponibilita(ActionEvent event) {
         try {

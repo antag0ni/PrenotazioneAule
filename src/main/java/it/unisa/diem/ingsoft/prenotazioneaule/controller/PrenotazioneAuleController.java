@@ -142,6 +142,12 @@ public class PrenotazioneAuleController implements Initializable {
         auleController.setGestore(gestoreElenchi);
         docentiController.setGestore(gestoreElenchi);
         prenotazioniController.setGestore(gestoreElenchi);
+
+        schedaPrenotazioni.setOnSelectionChanged(e -> {
+            if (schedaPrenotazioni.isSelected()) {
+                prenotazioniController.aggiorna();
+            }
+        });
     }
 
     /**
