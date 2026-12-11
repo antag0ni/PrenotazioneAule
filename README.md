@@ -67,7 +67,7 @@ Le classi sono documentate con **Doxygen**. Per generare la documentazione HTML:
 doxygen Doxyfile
 ```
  
-L'output viene creato nella cartella `docs/doxygen/html`.
+L'output viene creato nella cartella `output/html/`.
 
  ## Requisiti
 
