@@ -224,13 +224,13 @@ public class VistaPrenotazioniController implements Initializable {
         attivitaClm.setOnEditCommit(this::aggiornaAttivita);
 
         aulaClm.setCellFactory(TextFieldTableCell.forTableColumn());
+        docenteClm.setCellFactory(TextFieldTableCell.forTableColumn());
         docenteClm.setCellValueFactory(cellData -> {
             Docente d = cellData.getValue().getDocente();
             try {
-                // docente "vivo" dall'elenco, indipendente dall'istanza salvata nella prenotazione
                 d = gestore.elencoDocenti.cercaPerEmail(d.getEmail());
             } catch (ElementoNonTrovatoException | IllegalArgumentException ex) {
-                // se non lo trova, mostra i dati salvati nella prenotazione
+                
             }
             return new SimpleStringProperty(d.getNome() + " " + d.getCognome());
         });
