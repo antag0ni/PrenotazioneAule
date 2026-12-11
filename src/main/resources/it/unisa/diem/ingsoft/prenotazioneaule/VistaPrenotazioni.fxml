@@ -108,7 +108,6 @@
                         <Button id="cancella-future" fx:id="cancellaFutureBtn" disable="true" onAction="#eliminaPrenotazione" styleClass="danger" text="Cancella future della serie">
                             <tooltip><Tooltip text="Attivo solo per prenotazioni ricorrenti" /></tooltip>
                         </Button>
-                  <Button id="salva-prenotazione" fx:id="salvaBtn" onAction="#salva" styleClass="primary" text="Salva" />
                     </children>
                 </HBox>
             </children>
