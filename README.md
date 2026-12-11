@@ -7,6 +7,9 @@
   Progetto del corso di Ingegneria del Software · Ingegneria Informatica · Università degli Studi di Salerno
 </div>
 
+<p align="center">
+  <img src="src/main/resources/it/unisa/diem/ingsoft/prenotazioneaule/images/screenshot.png" alt="Screenshot dell'applicazione" width="900">
+</p>
 
 ## Panoramica
 
