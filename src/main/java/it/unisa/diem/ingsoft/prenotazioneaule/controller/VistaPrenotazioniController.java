@@ -283,6 +283,13 @@ public class VistaPrenotazioniController implements Initializable {
         
     }
     
+    /**
+     * @brief aggiorna la visibilità del bottone cancella prenotazioni
+     * future basandosi sul se si ha selezionato
+     * una prenotazione ricorrente(bottone interagibile) o meno (bottone non interagibile).
+     * 
+     * @param prenotazione Prenotazione selezionata
+     */
     private void aggiornaBottone(Prenotazione prenotazione) {
         if (prenotazione != null && prenotazione.isRicorrente()) {
             cancellaFutureBtn.setDisable(false);
