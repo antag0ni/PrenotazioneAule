@@ -196,8 +196,18 @@ public class VistaPrenotazioniController implements Initializable {
 
         tipoClm.setCellFactory(TextFieldTableCell.forTableColumn());
         attivitaClm.setCellFactory(TextFieldTableCell.forTableColumn());
-        ricorrenteClm.setCellFactory(TextFieldTableCell.forTableColumn(new BooleanStringConverter()));
+        ricorrenteClm.setCellFactory(TextFieldTableCell.forTableColumn(new StringConverter<Boolean>() {
+    @Override
+    public String toString(Boolean valore) {
+        return valore != null && valore ? "Sì" : "No";
+    }
 
+    @Override
+    public Boolean fromString(String testo) {
+        return testo != null && testo.trim().equalsIgnoreCase("sì")
+            || testo != null && testo.trim().equalsIgnoreCase("si");
+    }
+}));
         dataClm.setOnEditCommit(this::aggiornaData);
         oraInizioClm.setOnEditCommit(this::aggiornaOraInizio);
         oraFineClm.setOnEditCommit(this::aggiornaOraFine);
