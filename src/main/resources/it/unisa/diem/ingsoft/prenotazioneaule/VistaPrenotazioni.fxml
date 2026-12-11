@@ -47,25 +47,25 @@
                 <TableView id="tabella-prenotazioni" fx:id="tabella" VBox.vgrow="ALWAYS">
                     <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
                     <columns>
-                        <TableColumn fx:id="dataClm" onEditCommit="#aggiornaData" prefWidth="110.0" sortable="false" text="Data">
+                        <TableColumn fx:id="dataClm" onEditCommit="#aggiornaData" prefWidth="110.0" text="Data">
                             <cellValueFactory>
                                 <PropertyValueFactory property="data" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="oraInizioClm" onEditCommit="#aggiornaOraInizio" prefWidth="80.0" sortable="false" text="Ora inizio">
+                        <TableColumn fx:id="oraInizioClm" onEditCommit="#aggiornaOraInizio" prefWidth="80.0" text="Ora inizio">
                             <cellValueFactory>
                                 <PropertyValueFactory property="oraInizio" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="oraFineClm" onEditCommit="#aggiornaOraFine" prefWidth="80.0" sortable="false" text="Ora fine">
+                        <TableColumn fx:id="oraFineClm" onEditCommit="#aggiornaOraFine" prefWidth="80.0" text="Ora fine">
                             <cellValueFactory>
                                 <PropertyValueFactory property="oraFine" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="aulaClm" onEditCommit="#aggiornaAula" prefWidth="90.0" sortable="false" text="Aula">
+                        <TableColumn fx:id="aulaClm" onEditCommit="#aggiornaAula" prefWidth="90.0" text="Aula">
                             <cellValueFactory>
                                 <PropertyValueFactory property="aula" />
                             </cellValueFactory>
@@ -77,13 +77,13 @@
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="tipoClm" onEditCommit="#aggiornaTipo" prefWidth="100.0" sortable="false" text="Tipo">
+                        <TableColumn fx:id="tipoClm" onEditCommit="#aggiornaTipo" prefWidth="100.0" text="Tipo">
                             <cellValueFactory>
                                 <PropertyValueFactory property="tipoAttivita" />
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="attivitaClm" onEditCommit="#aggiornaAttivita" prefWidth="180.0" sortable="false" text="Attività">
+                        <TableColumn fx:id="attivitaClm" onEditCommit="#aggiornaAttivita" prefWidth="180.0" text="Attività">
                             <cellValueFactory>
                                 <PropertyValueFactory property="denominazioneAttivita" />
                             </cellValueFactory>

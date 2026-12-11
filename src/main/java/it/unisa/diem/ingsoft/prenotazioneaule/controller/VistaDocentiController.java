@@ -127,7 +127,8 @@ public void initialize(URL url, ResourceBundle rb) {
     try {
         gestore.elencoDocenti.modificaDocente(d.getEmail(), nuovoNome, nuovoCognome);
     } catch (IllegalArgumentException | ElementoNonTrovatoException ex) {
-        mostraErrore("Si è verificato un errore.");
+        if(ex instanceof IllegalArgumentException) mostraErrore("I dati inseriti non risultano validi.");
+        else mostraErrore("Il docente non esiste.");
     }
     tabella.refresh();   // se la modifica è stata rifiutata, ripristina il vecchio valore
     if (tabella.getSelectionModel().getSelectedItem() == d) {   // tiene allineato il form
@@ -181,7 +182,10 @@ public void initialize(URL url, ResourceBundle rb) {
             mostraTutti(null);
             annulla(null);
         } catch (IllegalArgumentException | ElementoDuplicatoException | ElementoNonTrovatoException ex){
-        mostraErrore("Attenzione! I dati inseriti non risultano validi.");}
+        if(ex instanceof IllegalArgumentException) mostraErrore("Attenzione! I dati inseriti non risultano validi.");
+        else if(ex instanceof ElementoDuplicatoException) mostraErrore("Attenzione! I dati relativi al docente inserito o modificato risultano già presenti a sistema.");
+        else mostraErrore("Attenzione! Non è stato trovato l'elemento richiesto.");
+        }
     }
 
     
@@ -199,7 +203,8 @@ public void initialize(URL url, ResourceBundle rb) {
             mostraTutti(null);
             annulla(null);
         } catch (ElementoInUsoException | ElementoNonTrovatoException ex) {
-            mostraErrore("Non è stato possibile rimuovere questo docente.");
+            if(ex instanceof ElementoInUsoException) mostraErrore("Non è stato possibile rimuovere questo docente: " +d+" perchè ha prenotazioni associate. Elimina prima le prenotazioni di "+d+" e riprova");
+            else mostraErrore("Non è stato possibile rimuovere questo docente: " +d+" perchè non esiste.");
         }
     }
 
