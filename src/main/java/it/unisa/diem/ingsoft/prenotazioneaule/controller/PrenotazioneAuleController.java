@@ -21,6 +21,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Tab;
+import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 
 /**
  * @brief Controller della finestra principale.
@@ -205,6 +207,12 @@ public class PrenotazioneAuleController implements Initializable {
             return new ElencoPrenotazioni();
         }
     }
+    
+    public void salvaArchivio() throws IOException {
+        GestoreFile.salvaAule(aule, FILE_AULE);
+        GestoreFile.salvaDocenti(docenti, FILE_DOCENTI);
+        GestoreFile.salvaPrenotazioni(prenotazioni, FILE_PRENOTAZIONI);
+    }
 
     /**
      * @brief Salva l'archivio su file.
@@ -218,9 +226,7 @@ public class PrenotazioneAuleController implements Initializable {
     @FXML
     private void onSalva(ActionEvent event) {
         try {
-            GestoreFile.salvaAule(aule, FILE_AULE);
-            GestoreFile.salvaDocenti(docenti, FILE_DOCENTI);
-            GestoreFile.salvaPrenotazioni(prenotazioni, FILE_PRENOTAZIONI);
+            this.salvaArchivio();
             mostraConferma("Archivio salvato correttamente.");
         } catch (IOException ex) {
             Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
@@ -235,7 +241,8 @@ public class PrenotazioneAuleController implements Initializable {
      */
     @FXML
     private void onEsci(ActionEvent event) {
-        Platform.exit();
+        Stage stage = (Stage) schedaAule.getTabPane().getScene().getWindow();
+        stage.fireEvent(new WindowEvent(stage, WindowEvent.WINDOW_CLOSE_REQUEST));
     }
 
     /**
