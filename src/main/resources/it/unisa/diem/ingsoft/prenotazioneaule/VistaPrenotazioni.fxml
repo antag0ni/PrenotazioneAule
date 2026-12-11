@@ -71,7 +71,7 @@
                             </cellValueFactory>
                         </TableColumn>
 
-                        <TableColumn fx:id="docenteClm" onEditCommit="#aggiornaDocente" prefWidth="170.0" sortable="false" text="Docente">
+                        <TableColumn fx:id="docenteClm" onEditCommit="#aggiornaDocente" prefWidth="170.0" text="Docente">
                             <cellValueFactory>
                                 <PropertyValueFactory property="docente" />
                             </cellValueFactory>
