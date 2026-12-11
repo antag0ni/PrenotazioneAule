@@ -56,7 +56,7 @@ La classe `GestioneElenchi` funge da aggregato che raccoglie gli elenchi di aule
 - Maven
 - JUnit 5
 
-# Documentazione
+## Documentazione
  
 Le classi sono documentate con **Doxygen**. Per generare la documentazione HTML:
  
@@ -66,18 +66,53 @@ doxygen Doxyfile
  
 L'output viene creato nella cartella `docs/doxygen/html`.
 
- 
+ ## Requisiti
+
+- JDK 11 o superiore (consigliato JDK 17 o 21)
+- Apache Maven 3.8 o superiore
+
+Verificare l'installazione con:
+
+```bash
+java -version
+mvn -version
+```
+
+## Compilazione
+
+Dalla directory principale del progetto eseguire:
+
+```bash
+mvn clean package
+```
+
+Per saltare l'esecuzione dei test:
+
+```bash
+mvn clean package -DskipTests
+```
+
+Il file JAR verrà generato nella directory:
+
+```
+target/
+```
+
+## Avvio dell'applicazione
+
+Poiché il progetto utilizza **JavaFX**, l'applicazione va avviata tramite il plugin Maven:
+
+```bash
+mvn javafx:run
+```
+
+> **Nota:** il comando `java -jar target/PrenotazioneAule-<versione>.jar` non funziona perché il JAR non contiene le librerie JavaFX necessarie all'esecuzione.
  
 ## Team
  
-**Gruppo 27**
- 
-| Nome | Cognome |
-|---|---|
-| Gionatan | Conti |
-| Vincenzo | Barra |
-| Andrea | Ferrandino |
-| Christian | Guadagno |
+**GRUPPO 27**
+
+Gionatan Conti • Vincenzo Barra • Christian Guadagno • Andrea Ferrandino
  
 ## Contesto accademico
  
