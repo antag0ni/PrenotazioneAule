@@ -804,11 +804,7 @@ public class VistaPrenotazioniController implements Initializable {
         aggiorna();
     }
 
-    @FXML
-    private void salva(ActionEvent event) {
-
-    }
-
+   
     @FXML
     private void disponibilita(ActionEvent event) {
         try {
