@@ -21,6 +21,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Tab;
+import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 
 /**
  * @brief Controller della finestra principale.
@@ -36,7 +38,7 @@ public class PrenotazioneAuleController implements Initializable {
     /**
      * @brief Cartella che contiene i file dell'archivio.
      */
-    private static final Path DIR_DATI =  Paths.get(System.getProperty("user.home"), "PrenotazioneAule", "data");
+    private static final Path DIR_DATI = Paths.get(System.getProperty("user.home"), "PrenotazioneAule", "data");
     /**
      * @brief Percorso del file di archivio delle aule.
      */
@@ -140,6 +142,12 @@ public class PrenotazioneAuleController implements Initializable {
         auleController.setGestore(gestoreElenchi);
         docentiController.setGestore(gestoreElenchi);
         prenotazioniController.setGestore(gestoreElenchi);
+
+        schedaPrenotazioni.setOnSelectionChanged(e -> {
+            if (schedaPrenotazioni.isSelected()) {
+                prenotazioniController.aggiorna();
+            }
+        });
     }
 
     /**
@@ -207,6 +215,22 @@ public class PrenotazioneAuleController implements Initializable {
     }
 
     /**
+     * @brief Salva gli elenchi dell'archivio su file.
+     *
+     * Scrive gli elenchi di aule, docenti e prenotazioni nei rispettivi file
+     * presenti nella cartella dati. Eventuali errori di scrittura vengono
+     * propagati al chiamante.
+     *
+     * @throws IOException Se si verifica un errore durante il salvataggio di
+     * uno o più file dell'archivio.
+     */
+    public void salvaArchivio() throws IOException {
+        GestoreFile.salvaAule(aule, FILE_AULE);
+        GestoreFile.salvaDocenti(docenti, FILE_DOCENTI);
+        GestoreFile.salvaPrenotazioni(prenotazioni, FILE_PRENOTAZIONI);
+    }
+
+    /**
      * @brief Salva l'archivio su file.
      *
      * Scrive gli elenchi di aule, docenti e prenotazioni nei rispettivi file
@@ -218,9 +242,7 @@ public class PrenotazioneAuleController implements Initializable {
     @FXML
     private void onSalva(ActionEvent event) {
         try {
-            GestoreFile.salvaAule(aule, FILE_AULE);
-            GestoreFile.salvaDocenti(docenti, FILE_DOCENTI);
-            GestoreFile.salvaPrenotazioni(prenotazioni, FILE_PRENOTAZIONI);
+            this.salvaArchivio();
             mostraConferma("Archivio salvato correttamente.");
         } catch (IOException ex) {
             Logger.getLogger(PrenotazioneAuleController.class.getName()).log(Level.SEVERE, null, ex);
@@ -235,7 +257,8 @@ public class PrenotazioneAuleController implements Initializable {
      */
     @FXML
     private void onEsci(ActionEvent event) {
-        Platform.exit();
+        Stage stage = (Stage) schedaAule.getTabPane().getScene().getWindow();
+        stage.fireEvent(new WindowEvent(stage, WindowEvent.WINDOW_CLOSE_REQUEST));
     }
 
     /**
@@ -266,4 +289,28 @@ public class PrenotazioneAuleController implements Initializable {
         alert.setContentText(messaggio);
         alert.showAndWait();
     }
+
+    /**
+     * @brief Svuota l'archivio corrente.
+     *
+     * Crea nuovi elenchi vuoti di aule, docenti e prenotazioni, inizializza un
+     * nuovo GestoreElenchi con tali elenchi e lo assegna ai controller delle
+     * viste. I dati precedentemente caricati rimangono in memoria solo fino al
+     * successivo salvataggio o alla chiusura dell'applicazione.
+     *
+     * @param[in] event Evento generato dalla voce di menu.
+     */
+    @FXML
+    private void svuota(ActionEvent event) {
+        aule = new ElencoAule();
+        docenti = new ElencoDocenti();
+        prenotazioni = new ElencoPrenotazioni();
+
+        gestoreElenchi = new GestoreElenchi(aule, docenti, prenotazioni);
+
+        auleController.setGestore(gestoreElenchi);
+        docentiController.setGestore(gestoreElenchi);
+        prenotazioniController.setGestore(gestoreElenchi);
+    }
+
 }

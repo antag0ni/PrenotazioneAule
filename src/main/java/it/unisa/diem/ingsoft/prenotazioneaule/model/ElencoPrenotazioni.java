@@ -1,6 +1,7 @@
 package it.unisa.diem.ingsoft.prenotazioneaule.model;
 
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoDuplicatoException;
+import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoInUsoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.ElementoNonTrovatoException;
 import it.unisa.diem.ingsoft.prenotazioneaule.exceptions.SovrapposizioneException;
 import java.io.Serializable;
@@ -57,9 +58,10 @@ public class ElencoPrenotazioni implements Serializable {
      * @param[in] prenotazione Prenotazione da aggiungere.
      * @throws ElementoDuplicatoException Se esiste gia' una prenotazione.
      * @throws SovrapposizioneException Se esiste gia' una prenotazione nella fascia oraria di una delle occorrenze.
+     * @throws ElementoInUsoException Se esiste già una prenotazione a nome del Docente nella fascia oraria.
      */
     public void inserisciPrenotazione(Prenotazione prenotazione) throws 
-            ElementoDuplicatoException, SovrapposizioneException {
+            ElementoDuplicatoException, SovrapposizioneException, ElementoInUsoException {
         
         // #CONTROLLO IAExc
         if(prenotazione == null) 
@@ -78,6 +80,8 @@ public class ElencoPrenotazioni implements Serializable {
             throw new SovrapposizioneException(
                 "Esiste già una prenotazione in questo intervallo orario!"
             );
+        // #CONTROLLO DOCENTE
+        this.verificaSovrapposizioneDocente(prenotazione);
         
         // CONTROLLI PASSATI, SI PROSEGUE ALL'AGGIUNTA
         elencoPrenotazioni.add(prenotazione);
@@ -101,9 +105,10 @@ public class ElencoPrenotazioni implements Serializable {
      * @param[in] numeroRicorrenze Numero di occorrenze della prenotazione ricorrente.
      * @throws SovrapposizioneException Se esiste gia' una prenotazione nella fascia oraria di una delle occorrenze.
      * @throws ElementoDuplicatoException Se esiste gia' una prenotazione identica nella fascia oraria di una delle occorrenze.
+     * @throws ElementoInUsoException Se esiste già una prenotazione a nome del Docente nella fasca oraria di una delle occorrenze.
      */
     public void inserisciPrenotazione(Prenotazione prenotazione, int numeroRicorrenze) throws
-            ElementoDuplicatoException, SovrapposizioneException{
+            ElementoDuplicatoException, SovrapposizioneException, ElementoInUsoException{
         // #CONTROLLO Null
         if(prenotazione == null) 
             throw new IllegalArgumentException(
@@ -139,7 +144,7 @@ public class ElencoPrenotazioni implements Serializable {
                 throw new SovrapposizioneException(
                     "Esiste già una prenotazione sovrapposta."
                 );
-
+            this.verificaSovrapposizioneDocente(nextPrenotazione);
             ricorrenze.add(nextPrenotazione);
         }
         
@@ -164,13 +169,14 @@ public class ElencoPrenotazioni implements Serializable {
      * esiste.
      * @throws IllegalArgumentException Se mancano dati obbligatori,
      * l'ora finale non segue quella iniziale o il tipo di attività è vuoto.
-     * @throws SovrapposizioneException Se esiste gia' una prenotazione nella fascia oraria.
+     * @throws SovrapposizioneException Se esiste già una prenotazione nella fascia oraria.
+     * @throws ElementoInUsoException Se esiste già una prenotazione a nome del docente nella fascia oraria.
      */
     public void modificaPrenotazione(Prenotazione prenotazione,
             LocalDate nuovaData,
             LocalTime nuovaOraInizio, LocalTime nuovaOraFine, Aula nuovaAula, Docente nuovoDocente,
             String nuovoTipoAttivita, String descrizioneAttivita)
-            throws SovrapposizioneException, ElementoNonTrovatoException, ElementoDuplicatoException {
+            throws SovrapposizioneException, ElementoNonTrovatoException, ElementoDuplicatoException, ElementoInUsoException {
         // #CONTROLLO Null
         if(prenotazione == null) 
             throw new IllegalArgumentException(
@@ -182,6 +188,7 @@ public class ElencoPrenotazioni implements Serializable {
                 "La prenotazione non esiste in elenco!"
             );
         
+        
         ElencoPrenotazioni ep = new ElencoPrenotazioni(this);
         
         ep.rimuoviPrenotazione(prenotazione,false);
@@ -191,7 +198,7 @@ public class ElencoPrenotazioni implements Serializable {
             nuovoTipoAttivita, descrizioneAttivita,false);
         
         // #CONTROLLO DUPLICATO
-        if(elencoPrenotazioni.contains(nuovaPrenotazione))
+        if(ep.getElencoPrenotazioni().contains(nuovaPrenotazione))
             throw new ElementoDuplicatoException(
                 "La prenotazione da modificata coinciderebbe con una prenotazione già esistente!"
             );
@@ -201,6 +208,8 @@ public class ElencoPrenotazioni implements Serializable {
             throw new SovrapposizioneException(
                 "Esiste già una prenotazione in questo intervallo orario!"
             );
+        // #CONTROLLO DOCENTE
+        ep.verificaSovrapposizioneDocente(nuovaPrenotazione);
         
         int indice = elencoPrenotazioni.indexOf(prenotazione);
 
@@ -226,7 +235,7 @@ public class ElencoPrenotazioni implements Serializable {
                 "La prenotazione non esiste in elenco!"
             );
         if(rimuoviRicorrenze){
-            elencoPrenotazioni.removeIf(p -> p.getSerieID().equals(prenotazione.getSerieID()));
+            elencoPrenotazioni.removeIf(p -> p.getSerieID().equals(prenotazione.getSerieID())&& !p.getData().isBefore(prenotazione.getData()));
             return;
         }
         elencoPrenotazioni.remove(prenotazione);
@@ -296,6 +305,25 @@ public class ElencoPrenotazioni implements Serializable {
         return elencoDiDocente;
         
     }
+    
+    /**
+     * @brief Funzione che verifica che un Docente non possa prenotare più aule contemporaneamente.
+     * @param prenotazione La Prenotazione da effettuare.
+     * @throws ElementoInUsoException Qualora il docente abbia effettuato una prenotazione nella fascia oraria, il sistema lancia una ElementoInUsoException.
+     * @throws IllegalArgumentException Qualora l'aula sia null.
+     */
+    public void verificaSovrapposizioneDocente(Prenotazione prenotazione) throws ElementoInUsoException{
+        if(prenotazione==null) throw new IllegalArgumentException("Prenotazione e/o docente non possono essere null!");
+        Docente docente=prenotazione.getDocente();
+        List<Prenotazione> prenotate=this.cercaPerDocente(docente);
+        for(Prenotazione p: prenotate){
+            if(p.getData().equals(prenotazione.getData()) &&    //primo check: stessa data
+               p.getOraInizio().isBefore(prenotazione.getOraFine()) && //secondo check: inizio nuova prenotazione precede la fine della prenotazione esistente
+               p.getOraFine().isAfter(prenotazione.getOraInizio())){ //terzo check: la fine della nuova prenotazione segue l'inizio della sovrapposizione => si sovrappongono o sono uguali
+                throw new ElementoInUsoException("Il docente risulta presente in aula:"+p.getAula().getNome()+" nella fascia oraria"+p.getOraInizio()+" - " +p.getOraFine()+" in data: "+p.getData());
+            }
+        }
+    }
 
     /**
      * @brief Cerca tutte le prenotazioni associate a un'aula.
@@ -305,8 +333,7 @@ public class ElencoPrenotazioni implements Serializable {
      * l'aula non ha alcuna prenotazione.
      * @throws IllegalArgumentException Se l'aula è null.
      */
-    public List<Prenotazione> cercaPerAula(Aula aula)
-            throws ElementoNonTrovatoException {
+    public List<Prenotazione> cercaPerAula(Aula aula){
         
         // #CONTROLLO Null
         if(aula == null)

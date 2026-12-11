@@ -20,6 +20,7 @@
                                 <KeyCodeCombination alt="UP" code="S" control="UP" meta="UP" shift="UP" shortcut="DOWN" />
                             </accelerator>
                         </MenuItem>
+                  <MenuItem fx:id="svuotaElenco" onAction="#svuota" text="Svuota Elenco" />
                         <SeparatorMenuItem />
                         <MenuItem fx:id="esci" onAction="#onEsci" text="Esci">
                      <accelerator>

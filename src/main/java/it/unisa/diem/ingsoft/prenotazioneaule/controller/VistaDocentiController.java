@@ -25,6 +25,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.cell.TextFieldTableCell;
 
 /**
@@ -86,28 +87,36 @@ public class VistaDocentiController implements Initializable {
     /**
      * Initializes the controller class.
      */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-       tabella.getSelectionModel().selectedItemProperty().addListener(
-       (proprietaOsservata, vecchioDocenteSelezionato, nuovoDocenteSelezionato)->{
-           if(nuovoDocenteSelezionato!=null){
-               nome.setText(nuovoDocenteSelezionato.getNome());
-               cognome.setText(nuovoDocenteSelezionato.getCognome());
-               email.setText(nuovoDocenteSelezionato.getEmail());
-               //importante: l'email non è modificabile!
-               email.setDisable(true);
-               //funzioni per modificare da interfaccia in line
-               nomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
-               cognomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
+   @Override
+public void initialize(URL url, ResourceBundle rb) {
+    tabella.setEditable(true);
 
-               nomeClmn.setOnEditCommit(ev ->
-               modificaInline(ev.getRowValue(), ev.getNewValue(), ev.getRowValue().getCognome()));
-               cognomeClmn.setOnEditCommit(ev ->
-               modificaInline(ev.getRowValue(), ev.getRowValue().getNome(), ev.getNewValue()));
-                }
-       }
-       );
-    }    
+    nomeClmn.setCellValueFactory(new PropertyValueFactory<>("nome"));
+    cognomeClmn.setCellValueFactory(new PropertyValueFactory<>("cognome"));
+    emailClmn.setCellValueFactory(new PropertyValueFactory<>("email"));
+
+    nomeClmn.setEditable(true);
+    cognomeClmn.setEditable(true);
+    emailClmn.setEditable(false);   // l'email non è modificabile
+
+    nomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
+    cognomeClmn.setCellFactory(TextFieldTableCell.forTableColumn());
+
+    nomeClmn.setOnEditCommit(ev ->
+        modificaInline(ev.getRowValue(), ev.getNewValue(), ev.getRowValue().getCognome()));
+    cognomeClmn.setOnEditCommit(ev ->
+        modificaInline(ev.getRowValue(), ev.getRowValue().getNome(), ev.getNewValue()));
+
+    tabella.getSelectionModel().selectedItemProperty().addListener(
+        (obs, vecchio, nuovo) -> {
+            if (nuovo != null) {
+                nome.setText(nuovo.getNome());
+                cognome.setText(nuovo.getCognome());
+                email.setText(nuovo.getEmail());
+                email.setDisable(true);
+            }
+        });
+}   
     /**
      * @brief Funzione per la modifica in line dei docenti.
      * @param d Il docente da modificare.
@@ -118,7 +127,8 @@ public class VistaDocentiController implements Initializable {
     try {
         gestore.elencoDocenti.modificaDocente(d.getEmail(), nuovoNome, nuovoCognome);
     } catch (IllegalArgumentException | ElementoNonTrovatoException ex) {
-        mostraErrore("Si è verificato un errore.");
+        if(ex instanceof IllegalArgumentException) mostraErrore("I dati inseriti non risultano validi.");
+        else mostraErrore("Il docente non esiste.");
     }
     tabella.refresh();   // se la modifica è stata rifiutata, ripristina il vecchio valore
     if (tabella.getSelectionModel().getSelectedItem() == d) {   // tiene allineato il form
@@ -172,7 +182,10 @@ public class VistaDocentiController implements Initializable {
             mostraTutti(null);
             annulla(null);
         } catch (IllegalArgumentException | ElementoDuplicatoException | ElementoNonTrovatoException ex){
-        mostraErrore("Attenzione! I dati inseriti non risultano validi.");}
+        if(ex instanceof IllegalArgumentException) mostraErrore("Attenzione! I dati inseriti non risultano validi.");
+        else if(ex instanceof ElementoDuplicatoException) mostraErrore("Attenzione! I dati relativi al docente inserito o modificato risultano già presenti a sistema.");
+        else mostraErrore("Attenzione! Non è stato trovato l'elemento richiesto.");
+        }
     }
 
     
@@ -190,7 +203,8 @@ public class VistaDocentiController implements Initializable {
             mostraTutti(null);
             annulla(null);
         } catch (ElementoInUsoException | ElementoNonTrovatoException ex) {
-            mostraErrore("Non è stato possibile rimuovere questo docente.");
+            if(ex instanceof ElementoInUsoException) mostraErrore("Non è stato possibile rimuovere questo docente: " +d+" perchè ha prenotazioni associate. Elimina prima le prenotazioni di "+d+" e riprova");
+            else mostraErrore("Non è stato possibile rimuovere questo docente: " +d+" perchè non esiste.");
         }
     }
 
