@@ -68,13 +68,13 @@
             </columnConstraints>
             <children>
                 <Label text="Codice" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                <TextField id="aula-codice" fx:id="codice" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <TextField id="aula-codice" fx:id="codice" promptText="Codice" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                 <Label text="Nome" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                <TextField id="aula-nome" fx:id="nome" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                <TextField id="aula-nome" fx:id="nome" promptText="Nome" GridPane.columnIndex="3" GridPane.rowIndex="0" />
                 <Label text="Edificio" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                <TextField id="aula-edificio" fx:id="edificio" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <TextField id="aula-edificio" fx:id="edificio" promptText="Edificio" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                 <Label text="Piano" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                <TextField id="aula-piano" fx:id="piano" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                <TextField id="aula-piano" fx:id="piano" promptText="Piano" GridPane.columnIndex="3" GridPane.rowIndex="1" />
                 <Label text="Capienza" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                 <TextField id="aula-capienza" fx:id="capienza" promptText="Numero di posti" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             </children>
