@@ -53,7 +53,7 @@ public class ElencoDocenti implements Serializable {
         if (elenco.containsKey(docente.getEmail())) {
             throw new ElementoDuplicatoException();
         }
-        elenco.put(docente.getEmail(), docente);
+        elenco.put(docente.getEmail().trim().toLowerCase(), docente);
     }
 
     /**
