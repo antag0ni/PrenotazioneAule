@@ -310,6 +310,14 @@ public class VistaPrenotazioniController implements Initializable {
             aggiornaBottone(newValue);
         });
 
+        ripetiPerTfd.disableProperty().bind(ripetiOgniSettimanaChk.selectedProperty().not());
+
+        ripetiOgniSettimanaChk.selectedProperty().addListener((obs, oldValue, selected) -> {
+            if (!selected) {
+                ripetiPerTfd.clear();
+            }
+        });
+
     }
 
     public void aggiorna() {
