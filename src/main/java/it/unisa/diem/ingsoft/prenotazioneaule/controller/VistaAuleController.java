@@ -297,7 +297,7 @@ public class VistaAuleController implements Initializable {
             gestore.elencoAule.rimuoviAula(a.getCodice());
             elencoAuleOsservabile.remove(a);   // mantiene il filtro di ricerca attivo
         } catch (ElementoInUsoException ex) {
-            mostraErrore("Impossibile rimuovere un'aula associata ad una preonotazione");
+            mostraErrore("Impossibile rimuovere l'aula: "+a.getNome()+"perchè risulta associata ad almeno una preonotazione. Rimuovi tutte le prenotazioni associate all'aula "+a.getNome()+" e riprova.");
         } catch (ElementoNonTrovatoException ex) {
             mostraErrore("Aula non trovata");
         }
