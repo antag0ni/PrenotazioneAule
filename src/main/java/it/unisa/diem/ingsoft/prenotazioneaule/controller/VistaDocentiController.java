@@ -203,7 +203,7 @@ public void initialize(URL url, ResourceBundle rb) {
             mostraTutti(null);
             annulla(null);
         } catch (ElementoInUsoException | ElementoNonTrovatoException ex) {
-            if(ex instanceof ElementoInUsoException) mostraErrore("Non è stato possibile rimuovere questo docente: " +d.getNome()+" "+d.getCognome()+" perchè ha prenotazioni associate. Elimina prima le prenotazioni di "+d.getNome()+" "+d.getCognome()+" e riprova");
+            if(ex instanceof ElementoInUsoException) mostraErrore("Non è stato possibile rimuovere questo docente: " +d.getNome()+" "+d.getCognome()+" perchè ha prenotazioni associate. Elimina prima le prenotazioni di "+d.getNome()+" "+d.getCognome()+" e riprova.");
             else mostraErrore("Non è stato possibile rimuovere questo docente: " +d+" perchè non esiste.");
         }
     }
