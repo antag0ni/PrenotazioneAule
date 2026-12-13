@@ -523,48 +523,51 @@ public class VistaPrenotazioniController implements Initializable {
             mostraErrore("L'ora di fine non è in formato HH:mm");
             return;
         }
-
+        
         if (!oraFine.isAfter(oraInizio)) {
             mostraErrore("L'ora di fine deve essere successiva all'ora di inizio!");
             return;
         }
-
+        
         if (ripetiOgniSettimanaChk.isSelected()) {
-            try {
-                if (ripetiPerTfd.getText() == null || ripetiPerTfd.getText().trim().isEmpty()) {
-                    mostraErrore("Inserire il numero di ricorrenze o deselezionare la ricorrenza settimanale!");
-                    return;
-                }
-                int numeroRicorrenza = Integer.parseInt(ripetiPerTfd.getText().trim());
-                if (numeroRicorrenza <= 0) {
-                    mostraErrore("Come numero di ricorrenze inserire un numero intero maggiore di 0 o deselezionare la ricorrenza settimanale!");
-                    return;
-                }
-
-                Prenotazione prenotazioneRicorrente = new Prenotazione(data, oraInizio, oraFine, aula, docente, tipoAttivita, denominazioneAttivita, true);
-                try {
-                    gestore.elencoPrenotazioni.inserisciPrenotazione(prenotazioneRicorrente, numeroRicorrenza);
-                } catch (SovrapposizioneException | ElementoInUsoException ex) {
-                    if (ex instanceof SovrapposizioneException) {
-                        mostraErrore("Una o più delle fasce orarie delle ricorrenze della prenotazione si sovrappongono con una o più fasce orarie di prenotazioni presenti in elenco!");
-                    } else {
-                        mostraErrore("Il docente risulta impegnato in un'altra aula.");
-                    }
-                    return;
-                } catch (ElementoDuplicatoException ex) {
-                    mostraErrore("Una o più ricorrenze della prenotazione sono già presenti in elenco!");
-                    return;
-                }
-                aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
-                clearFieldsInserimento();
-                return;
-
-            } catch (NumberFormatException e) {
-                mostraErrore("Per il numero di ricorrenze settimanali inserire un numero intero valido, senza lettere o caratteri speciali");
-                return;
-
-            }
-        }
+    String testo = ripetiPerTfd.getText() == null ? "" : ripetiPerTfd.getText().trim();
+    if (testo.isEmpty()) {
+        mostraErrore("Inserire il numero di ricorrenze o deselezionare la ricorrenza settimanale!");
+        return;
+    }
+    int numeroRicorrenza;
+    try {
+        numeroRicorrenza = Integer.parseInt(testo);
+    } catch (NumberFormatException e) {
+        mostraErrore("Per il numero di ricorrenze inserire un numero intero valido.");
+        return;
+    }
+    if (numeroRicorrenza <= 0) {
+        mostraErrore("Il numero di ricorrenze deve essere maggiore di zero!");
+        return;
+    }
+    try {
+        Prenotazione p = new Prenotazione(data, oraInizio, oraFine, aula, docente,
+                tipoAttivita, denominazioneAttivita, true);
+        gestore.elencoPrenotazioni.inserisciPrenotazione(p, numeroRicorrenza);
+    } catch (SovrapposizioneException ex) {
+        mostraErrore("Una o più ricorrenze si sovrappongono a prenotazioni già presenti!");
+        return;
+    } catch (ElementoInUsoException ex) {
+        mostraErrore(ex.getMessage());   // contiene aula, orario e data del conflitto
+        return;
+    } catch (ElementoDuplicatoException ex) {
+        mostraErrore("Una o più ricorrenze sono già presenti in elenco!");
+        return;
+    } catch (IllegalArgumentException ex) {
+        mostraErrore(ex.getMessage());   // ad esempio orari invertiti
+        return;
+    }
+    aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
+    clearFieldsInserimento();
+    return;
+}
+        
 
         Prenotazione prenotazione = new Prenotazione(data, oraInizio, oraFine, aula, docente, tipoAttivita, denominazioneAttivita, false);
         try {
