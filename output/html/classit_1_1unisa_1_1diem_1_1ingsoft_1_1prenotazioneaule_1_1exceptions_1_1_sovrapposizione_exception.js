@@ -1,0 +1,5 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_sovrapposizione_exception =
+[
+    [ "SovrapposizioneException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_sovrapposizione_exception.html#a342888da8bc228d4994ffeb2d148609e", null ],
+    [ "SovrapposizioneException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_sovrapposizione_exception.html#a45d0c9c18d2d6630472f0adcc03d34df", null ]
+];

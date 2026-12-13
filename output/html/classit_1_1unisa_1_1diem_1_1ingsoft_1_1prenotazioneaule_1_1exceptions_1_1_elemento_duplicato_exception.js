@@ -1,0 +1,5 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_elemento_duplicato_exception =
+[
+    [ "ElementoDuplicatoException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_elemento_duplicato_exception.html#ada8fd21e62f91acac572272b83e4efc1", null ],
+    [ "ElementoDuplicatoException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_elemento_duplicato_exception.html#a0baf8908977c72b1aa8e9d6e18b52e7f", null ]
+];

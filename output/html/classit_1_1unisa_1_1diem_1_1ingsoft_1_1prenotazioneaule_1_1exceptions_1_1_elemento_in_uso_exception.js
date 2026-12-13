@@ -1,0 +1,5 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_elemento_in_uso_exception =
+[
+    [ "ElementoInUsoException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_elemento_in_uso_exception.html#a144a1ac65b14c1a97369d08d0f2ef7c8", null ],
+    [ "ElementoInUsoException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1exceptions_1_1_elemento_in_uso_exception.html#ab3ff6c555047a34b8191b75315513d2b", null ]
+];

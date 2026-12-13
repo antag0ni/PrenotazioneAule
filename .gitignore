@@ -27,9 +27,9 @@ hs_err_pid*
 replay_pid*
 
 # Doxygen generated output (lascia tracciato solo il Doxyfile!)
-output/
-docs/output/
-doxygen/output/
+# output/
+# docs/output/
+# doxygen/output/
 
 # File di dati generati durante i test locali dell'app
 data/

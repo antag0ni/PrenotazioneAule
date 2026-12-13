@@ -1,0 +1,4 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1controller_1_1_vista_disponibilita_controller =
+[
+    [ "initialize", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1prenotazioneaule_1_1controller_1_1_vista_disponibilita_controller.html#a2619888c83d04a56bc4ee9a5f9ceea1a", null ]
+];
