@@ -623,6 +623,7 @@ public class VistaPrenotazioniController implements Initializable {
         }
 
         aggiornaTabella(gestore.elencoPrenotazioni.getElencoPrenotazioni());
+        this.rimuoviFiltri();
 
     }
 
