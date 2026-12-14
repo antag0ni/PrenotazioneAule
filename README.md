@@ -113,7 +113,7 @@ mvn javafx:run
  
 ## Team
  
-**GRUPPO 27**
+**GRUPPO 25**
 
 Gionatan Conti • Vincenzo Barra • Christian Guadagno • Andrea Ferrandino
  
